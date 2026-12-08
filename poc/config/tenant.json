@@ -1,0 +1,30 @@
+{
+  "_note": "Everything that makes this site one business's site lives here. Copy this file to launch the same code for another brokerage.",
+  "brandName": "JW Group",
+  "tagline": "Telluride real estate",
+  "brokerage": "Telluride Properties",
+  "phone": "(970) 708-1495",
+  "colors": {
+    "ink": "#14232b",
+    "accent": "#2c6e8e",
+    "paper": "#f3f5f4"
+  },
+  "areas": [
+    "Telluride",
+    "Mountain Village",
+    "Ski Ranches",
+    "Aldasoro",
+    "Lawson Hill",
+    "Placerville",
+    "Ophir",
+    "Sawpit",
+    "Norwood"
+  ],
+  "defaultStatus": "Active",
+  "pageSize": 24,
+  "idx": {
+    "mlsName": "Telluride Association of REALTORS® MLS",
+    "disclaimer": "Listing information is deemed reliable but not guaranteed and should be independently verified. Listings shown are provided courtesy of the MLS and may not be listed by the site owner.",
+    "showListingOffice": true
+  }
+}

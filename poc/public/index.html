@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telluride listings: MLS proof of concept</title>
+  <meta name="description" content="Search Telluride and Mountain Village listings straight from the MLS.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M2 28 12 10l6 9 4-5 8 14z%27 fill=%27%231d2a2f%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" id="brand">JW Group</a>
+      <span class="source" id="source" title="Where these listings come from">Loading…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow" id="tagline">Telluride real estate</p>
+        <h1>Find your place in the box canyon.</h1>
+        <form id="search" class="search" role="search" autocomplete="off">
+          <label class="sr-only" for="q">Search listings</label>
+          <input id="q" name="q" type="search" placeholder="Try “3 bed ski-in Mountain Village under $5M”">
+          <button type="submit">Search</button>
+        </form>
+        <p class="understood" id="understood" aria-live="polite"></p>
+        <div class="examples" id="examples">
+          <button type="button" data-q="ski-in condo Mountain Village">Ski-in condos</button>
+          <button type="button" data-q="4 bed home in Telluride">4+ bed in town</button>
+          <button type="button" data-q="land under $2M">Land under $2M</button>
+          <button type="button" data-q="sold homes">Recent sales</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap filters" aria-label="Filters">
+      <label>Area
+        <select name="area" id="f-area"><option value="">Anywhere</option></select>
+      </label>
+      <label>Type
+        <select name="type" id="f-type">
+          <option value="">Any</option>
+          <option>Single Family</option>
+          <option>Condo</option>
+          <option>Land</option>
+        </select>
+      </label>
+      <label>Beds
+        <select name="beds" id="f-beds">
+          <option value="">Any</option>
+          <option value="1">1+</option><option value="2">2+</option><option value="3">3+</option>
+          <option value="4">4+</option><option value="5">5+</option>
+        </select>
+      </label>
+      <label>Max price
+        <select name="maxPrice" id="f-max">
+          <option value="">No max</option>
+          <option value="1000000">$1M</option><option value="2000000">$2M</option>
+          <option value="3000000">$3M</option><option value="5000000">$5M</option>
+          <option value="10000000">$10M</option>
+        </select>
+      </label>
+      <label>Status
+        <select name="status" id="f-status">
+          <option value="">For sale</option>
+          <option value="Pending">Pending</option>
+          <option value="Closed">Sold</option>
+        </select>
+      </label>
+      <label>Sort
+        <select name="sort" id="f-sort">
+          <option value="newest">Newest</option>
+          <option value="price-desc">Price, high to low</option>
+          <option value="price-asc">Price, low to high</option>
+        </select>
+      </label>
+      <button type="button" class="reset" id="reset">Clear</button>
+    </section>
+
+    <section class="wrap results" aria-live="polite">
+      <p class="count" id="count"></p>
+      <div class="grid" id="grid"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="d-title">
+    <button class="close" id="d-close" aria-label="Close">×</button>
+    <div id="d-body"></div>
+  </dialog>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p id="disclaimer"></p>
+      <p class="small" id="fetched"></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

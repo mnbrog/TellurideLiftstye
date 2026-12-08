@@ -1,5 +1,10 @@
 # Buildout prompt for Claude Code
 
+> **Note (Dec 2026):** this was the original prompt for the JW Group site. The
+> direction has since widened to a platform for many realtors, with JW Group as
+> the first. Where this prompt and [`PLAN.md`](PLAN.md) differ (realtor setup,
+> content in the database, `/admin` editor, MVP scope), `PLAN.md` wins.
+
 Paste everything below the line into Claude Code, run from the root of this repo.
 Before you start, make sure `.claude/skills/` and `CLAUDE.md` are in the repo:
 Claude Code loads them automatically.

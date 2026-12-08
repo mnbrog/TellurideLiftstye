@@ -1,20 +1,30 @@
 # Open questions
 
 Everything below has a default, so work continues on sample data. Each item
-names what it blocks.
+names what it blocks. The MVP is milestones M0 to M3 (see [PLAN.md](PLAN.md)).
 
-## Blocking a real launch (credentials and accounts)
+## Platform (for every realtor)
 
 | # | Question | Blocks | Default until answered |
 |---|---|---|---|
-| 1 | **MLS feed.** Has the Telluride Association of REALTORS® approved a RESO Web API feed for this site? The old site's slugs (`spark_tel-…`) point to Spark/Flexmls. We need the base URL, the token or OAuth client, and whether replication is allowed. | Live listings (M1) | Sample data + fake RESO server |
-| 2 | **Hosting:** a Vercel team/project and a Neon (or Vercel Postgres) database. | Deploys, previews, cron | PGlite locally |
-| 3 | **Map tiles key** (MapTiler or Stadia), plus a routing key (OpenRouteService) for travel times. | Production basemap, satellite, travel times (M2/M3) | AWS terrain + minimal GeoJSON style; fixture travel times |
-| 4 | **Anthropic API key** for the concierge and agents. | Live concierge, running evals for real (M4/M5) | Recorded fixtures |
-| 5 | **GitHub token or App** for agents to open PRs, plus an email/SMS sender (e.g. Resend, Twilio) for approval links and saved-search alerts. | M5 | Local change proposer; emails logged |
-| 6 | **CRM:** which one do leads go to (Follow Up Boss, Lofty, kvCORE, other)? | M4 lead routing | Signed webhook stub; leads stored in DB |
+| P1 | **Who owns the hosting for a standalone realtor:** your Vercel/Neon account, or the realtor's own? | Standalone deploys | Your account |
+| P2 | **Domains:** will each realtor bring their own domain, or also get a subdomain of a platform domain (and which one)? | Shared deploy routing | Own domain; `<slug>.localhost` locally |
+| P3 | **Platform name** for the operator docs and the `/admin` login screen. | Nothing (a label) | "Realtor Sites" |
+| P4 | **Theme presets:** are editorial and modern the right first two, or do you have realtors in mind who need something else? | M0 presets | Editorial + modern |
+| P5 | **Email sender** for magic links and lead notifications (e.g. Resend, Postmark), one account for all realtors. | Realtor login and lead emails (M3) | Emails logged to the console |
 
-## MLS rules (ask the MLS in writing; record answers in `tenants/jw-group/compliance.md`)
+## First realtor, JW Group: blocking a real launch (credentials and accounts)
+
+| # | Question | Blocks | Default until answered |
+|---|---|---|---|
+| 1 | **MLS feed.** Has the Telluride Association of REALTORS® approved a RESO Web API feed for this site? The old site's slugs (`spark_tel-…`) point to Spark/Flexmls. We need the base URL, the token or OAuth client, and whether replication is allowed. | Live listings for JW Group (M1) | Sample data + fake RESO server |
+| 2 | **Hosting:** a Vercel team/project and a Neon (or Vercel Postgres) database. | Deploys, previews, cron | PGlite locally |
+| 3 | **Map tiles key** (MapTiler or Stadia), plus a routing key (OpenRouteService) for travel times. | Production basemap and satellite (M2); travel times (M6, post-MVP) | AWS terrain + minimal GeoJSON style; fixture travel times |
+| 4 | **Anthropic API key** for the concierge and agents. | Live concierge and AI agents (M4/M5, post-MVP) | Recorded fixtures |
+| 5 | **SMS sender** (e.g. Twilio) for one-tap approval links and saved-search alerts. Email is P5 above. | M5/M6, post-MVP | Links shown in `/admin` only |
+| 6 | **CRM:** which one do leads go to (Follow Up Boss, Lofty, kvCORE, other)? | M3 lead routing | Signed webhook stub; leads stored in DB |
+
+## JW Group: MLS rules (ask the MLS in writing; record answers in `tenants/jw-group/compliance.md`)
 
 7. Exact IDX disclaimer wording, and whether an MLS logo or icon is required, and where.
 8. Can **Closed/sold** data and price history be shown publicly? For how long? Only our own sales, or all of them?
@@ -23,7 +33,7 @@ names what it blocks.
 11. Rules on showing the listing agent's name, and on co-mingling our listings with others'.
 12. Does the feed carry room captions, `VirtualTourURLUnbranded`, HOA and tax fields?
 
-## Brand and content (from the JW Group team)
+## JW Group: brand and content (from the team)
 
 13. **Logo files:** SVG or high-res PNG of the JW Group mark and the
     JW Group / Telluride Properties / Forbes Global Properties lockup, dark and light.
@@ -44,11 +54,12 @@ names what it blocks.
 24. **Three spam posts are live on the current blog** (Huawei firmware, term papers,
     essay services). Someone should remove them in Luxury Presence and check who
     has CMS access. See [AUDIT.md](existing-site/AUDIT.md) #1.
-25. **The new repo `mnbrog/tellurideliftstye` is public.** It will hold business
-    plans, prompts and admin code. Making it private is recommended. Only
-    already-public site text is in it today; no emails or secrets.
+25. **The repo `mnbrog/tellurideliftstye` is public.** It will hold the platform,
+    every realtor's config, prompts and admin code. Keeping it private is
+    recommended. Only already-public site text is in it today; no emails or secrets.
+    A neutral repo name may also fit better now that it serves many realtors.
 
-## County data (M6)
+## County data (M7, post-MVP)
 
 26. San Miguel County assessor/treasurer: which public source (bulk export, GIS
     REST service or search site) is allowed for automated use, and on what terms?

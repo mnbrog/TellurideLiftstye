@@ -1,13 +1,23 @@
 {
   "hero": {
     "heading": "Telluride real estate",
-    "subheading": "Homes, condos and land in Telluride, Mountain Village and the valleys around them, from a team that has lived here for decades."
+    "subheading": "Homes, condos and land in Telluride, Mountain Village and the valleys around them, from a team that has lived here for decades.",
+    "photo": "aspens-and-peaks"
   },
   "intro": "JW Group is a Telluride real estate team led by Ben Jackson and Andrew “Drufur” Williamson, with Telluride Properties, an affiliate of Forbes Global Properties. Tell us what you're looking for and we'll send you the homes that fit.",
   "stats": [
-    { "value": "$282M", "label": "in sales since 2020" },
-    { "value": "135", "label": "closed sales since 2020" },
-    { "value": "40 years", "label": "connecting clients to Telluride" }
+    {
+      "value": "$282M",
+      "label": "in sales since 2020"
+    },
+    {
+      "value": "135",
+      "label": "closed sales since 2020"
+    },
+    {
+      "value": "40 years",
+      "label": "connecting clients to Telluride"
+    }
   ],
   "credentials": ["Telluride Properties", "An exclusive affiliate of Forbes Global Properties"],
   "services": [
@@ -37,5 +47,14 @@
       "quote": "He has been in the area since the 1980s and truly knows the market. He and his team have been excellent to work with and we have referred several other purchasers to him.",
       "name": "Tim Y."
     }
-  ]
+  ],
+  "featuredAreas": [
+    "telluride",
+    "mountain-village-core",
+    "mountain-village",
+    "east-telluride-valley",
+    "aldasoro-gray-head-airport",
+    "wilson-mesa"
+  ],
+  "storyPhoto": "telluride-main-street-summer"
 }

@@ -28,22 +28,55 @@ const config = {
     state: "CO",
     timezone: "America/Denver",
   },
+  // Centers and elevations are approximate (used for maps, sample listings and
+  // the elevation detail on area pages). Confirm before launch.
   areas: [
-    { slug: "telluride", name: "Telluride" },
-    { slug: "mountain-village-core", name: "Mountain Village Core" },
-    { slug: "mountain-village", name: "Mountain Village" },
-    { slug: "east-telluride-valley", name: "East Telluride Valley" },
-    { slug: "lawson-hill", name: "Lawson Hill" },
-    { slug: "aldasoro-gray-head-airport", name: "Aldasoro, Gray Head and Airport" },
-    { slug: "wilson-mesa", name: "Wilson Mesa" },
-    { slug: "turkey-creek", name: "Turkey Creek Mesa" },
-    { slug: "placerville-sawpit", name: "Placerville and Sawpit" },
-    { slug: "ophir-valley", name: "Ophir Valley" },
-    { slug: "norwood", name: "Norwood" },
-    { slug: "ridgway", name: "Ridgway" },
-    { slug: "log-hill-mesa", name: "Log Hill Mesa" },
-    { slug: "ouray", name: "Ouray" },
+    { slug: "telluride", name: "Telluride", center: [-107.8123, 37.9375], elevationFt: 8750 },
+    {
+      slug: "mountain-village-core",
+      name: "Mountain Village Core",
+      center: [-107.8462, 37.9367],
+      elevationFt: 9545,
+    },
+    {
+      slug: "mountain-village",
+      name: "Mountain Village",
+      center: [-107.856, 37.929],
+      elevationFt: 9500,
+    },
+    {
+      slug: "east-telluride-valley",
+      name: "East Telluride Valley",
+      center: [-107.783, 37.93],
+      elevationFt: 8850,
+    },
+    { slug: "lawson-hill", name: "Lawson Hill", center: [-107.871, 37.947], elevationFt: 8650 },
+    {
+      slug: "aldasoro-gray-head-airport",
+      name: "Aldasoro, Gray Head and Airport",
+      center: [-107.898, 37.953],
+      elevationFt: 9070,
+    },
+    { slug: "wilson-mesa", name: "Wilson Mesa", center: [-107.99, 37.969], elevationFt: 8400 },
+    {
+      slug: "turkey-creek",
+      name: "Turkey Creek Mesa",
+      center: [-107.932, 37.988],
+      elevationFt: 9000,
+    },
+    {
+      slug: "placerville-sawpit",
+      name: "Placerville and Sawpit",
+      center: [-108.0, 38.006],
+      elevationFt: 7320,
+    },
+    { slug: "ophir-valley", name: "Ophir Valley", center: [-107.832, 37.856], elevationFt: 9700 },
+    { slug: "norwood", name: "Norwood", center: [-108.291, 38.131], elevationFt: 7010 },
+    { slug: "ridgway", name: "Ridgway", center: [-107.756, 38.1525], elevationFt: 6985 },
+    { slug: "log-hill-mesa", name: "Log Hill Mesa", center: [-107.81, 38.19], elevationFt: 7800 },
+    { slug: "ouray", name: "Ouray", center: [-107.6714, 38.0228], elevationFt: 7792 },
   ],
+
   theme: {
     preset: "editorial",
     colors: {
@@ -51,6 +84,8 @@ const config = {
       // The brand bronze #897451 is 3.8:1 on paper; this darker bronze passes AA.
       accent: "#735f40",
       paper: "#eeede9",
+      // The brand champagne, for labels and numbers on dark bands (8.9:1 on ink).
+      highlight: "#ccb091",
     },
     fonts: {},
   },

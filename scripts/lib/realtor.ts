@@ -6,12 +6,20 @@ import { format } from "prettier";
 import {
   SLUG_PATTERN,
   checkTenantConfig,
+  areasSeedSchema,
   homeSeedSchema,
+  pagesSeedSchema,
+  photosSeedSchema,
   teamSeedSchema,
   slugToEnvPrefix,
   tenantConfigSchema,
   themePresetNames,
+  type AreaGuideSeed,
   type CheckResult,
+  type HomeSeed,
+  type PagesSeed,
+  type PhotoSeed,
+  type TeamSeed,
   type TenantConfig,
   type TenantConfigInput,
   type ThemePresetName,
@@ -194,9 +202,11 @@ export async function createRealtor(
     city: config.region.city,
     areaList: listInWords(config.areas.map((a) => a.name)),
     mlsName: config.mls.name,
+    state: config.region.state,
   };
   for (const [file, asJson] of [
     ["seed/home.json", true],
+    ["seed/pages.json", true],
     ["compliance.md", false],
   ] as const) {
     const p = path.join(dir, file);
@@ -245,30 +255,8 @@ export async function checkRealtor(
   }
   const result = checkTenantConfig(raw, { folderSlug: slug, env: opts.env ?? process.env });
 
-  const seedPath = path.join(dir, "seed/home.json");
-  if (!existsSync(seedPath)) {
-    result.errors.push("Add seed/home.json (copy it from tenants/_template/seed).");
-  } else {
-    const text = await readFile(seedPath, "utf8");
-    if (/\{\{\s*\w+\s*\}\}/.test(text))
-      result.errors.push("seed/home.json still has {{placeholders}}.");
-    try {
-      const seed = homeSeedSchema.safeParse(JSON.parse(text));
-      if (!seed.success) result.errors.push(...seed.error.issues.map((i) => i.message));
-    } catch {
-      result.errors.push("seed/home.json isn't valid JSON.");
-    }
-  }
-
-  const teamPath = path.join(dir, "seed/team.json");
-  if (existsSync(teamPath)) {
-    try {
-      const team = teamSeedSchema.safeParse(JSON.parse(await readFile(teamPath, "utf8")));
-      if (!team.success) result.errors.push(...team.error.issues.map((i) => i.message));
-    } catch {
-      result.errors.push("seed/team.json isn't valid JSON.");
-    }
-  }
+  const seeds = await readSeeds(dir, result.errors);
+  if (seeds && result.config) crossCheckSeeds(result.config, seeds, dir, result);
 
   for (const file of logoFiles(result.config)) {
     if (!existsSync(path.join(dir, file))) {
@@ -299,6 +287,111 @@ export function logoFiles(config: TenantConfig | undefined): string[] {
   const logo = config?.logo;
   if (!logo) return [];
   return [logo.src, logo.onDark?.src, logo.lockup?.src].filter((f): f is string => !!f);
+}
+
+/** The seed files every realtor has, in tenants/<slug>/seed/<name>.json. */
+export const SEED_FILES = ["home", "team", "areas", "pages", "photos"] as const;
+export type SeedName = (typeof SEED_FILES)[number];
+
+const seedSchemas = {
+  home: homeSeedSchema,
+  team: teamSeedSchema,
+  areas: areasSeedSchema,
+  pages: pagesSeedSchema,
+  photos: photosSeedSchema,
+} as const;
+
+interface Seeds {
+  home: HomeSeed;
+  team: TeamSeed;
+  areas: AreaGuideSeed[];
+  pages: PagesSeed;
+  photos: PhotoSeed[];
+}
+
+/** Reads and validates every seed file. Returns undefined when any is missing or invalid. */
+async function readSeeds(dir: string, errors: string[]): Promise<Seeds | undefined> {
+  const out: Partial<Record<SeedName, unknown>> = {};
+  let ok = true;
+  for (const name of SEED_FILES) {
+    const file = `seed/${name}.json`;
+    const p = path.join(dir, file);
+    if (!existsSync(p)) {
+      errors.push(`Add ${file} (copy it from tenants/_template/seed).`);
+      ok = false;
+      continue;
+    }
+    const text = await readFile(p, "utf8");
+    if (/\{\{\s*\w+\s*\}\}/.test(text)) {
+      errors.push(`${file} still has {{placeholders}}.`);
+      ok = false;
+    }
+    let json: unknown;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      errors.push(`${file} isn't valid JSON.`);
+      ok = false;
+      continue;
+    }
+    const parsed = seedSchemas[name].safeParse(json);
+    if (!parsed.success) {
+      errors.push(...parsed.error.issues.map((i) => `${i.message} (${file})`));
+      ok = false;
+    } else out[name] = parsed.data;
+  }
+  return ok ? (out as Seeds) : undefined;
+}
+
+/** Checks that seed files point at things that exist: photos, photo files and areas. */
+function crossCheckSeeds(config: TenantConfig, seeds: Seeds, dir: string, result: CheckResult) {
+  const photoIds = new Set<string>();
+  for (const photo of seeds.photos) {
+    if (photoIds.has(photo.id))
+      result.errors.push(`The photo id "${photo.id}" is used twice in seed/photos.json.`);
+    photoIds.add(photo.id);
+    if (!existsSync(path.join(dir, photo.file))) {
+      result.errors.push(
+        `The photo file ${photo.file} isn't in tenants/${config.slug}/. Add it or fix the path.`,
+      );
+    }
+  }
+  const needPhoto = (id: string | undefined, where: string) => {
+    if (id && !photoIds.has(id)) {
+      result.errors.push(`${where} uses the photo "${id}", which isn't in seed/photos.json.`);
+    }
+  };
+  needPhoto(seeds.home.hero.photo, "seed/home.json (hero)");
+  needPhoto(seeds.home.storyPhoto, "seed/home.json (storyPhoto)");
+  seeds.team.forEach((p) => needPhoto(p.photo, `seed/team.json (${p.name})`));
+  for (const key of Object.keys(seeds.pages) as Array<keyof Seeds["pages"]>) {
+    needPhoto(seeds.pages[key].hero, `seed/pages.json (${key})`);
+  }
+
+  const areaSlugs = new Set(config.areas.map((a) => a.slug));
+  for (const guide of seeds.areas) {
+    if (!areaSlugs.has(guide.slug)) {
+      result.errors.push(
+        `seed/areas.json has a guide for "${guide.slug}", which isn't an area in config.ts.`,
+      );
+    }
+    needPhoto(guide.hero, `seed/areas.json (${guide.slug})`);
+    guide.gallery.forEach((id) => needPhoto(id, `seed/areas.json (${guide.slug} gallery)`));
+  }
+  for (const slug of seeds.home.featuredAreas) {
+    if (!areaSlugs.has(slug)) {
+      result.errors.push(`seed/home.json features the area "${slug}", which isn't in config.ts.`);
+    }
+  }
+  const guided = new Set(seeds.areas.map((g) => g.slug));
+  const missing = config.areas.filter((a) => !guided.has(a.slug)).map((a) => a.name);
+  if (missing.length) {
+    result.beforeLaunch.push(`Write area guides in seed/areas.json for: ${missing.join(", ")}.`);
+  }
+  const noPhoto = seeds.areas.filter((g) => !g.hero).map((g) => g.slug);
+  if (noPhoto.length) {
+    result.beforeLaunch.push(`Add a hero photo to these area guides: ${noPhoto.join(", ")}.`);
+  }
 }
 
 export function printCheck(slug: string, r: CheckResult): void {

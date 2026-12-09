@@ -58,7 +58,11 @@ export function checkTenantConfig(
     ["Secondary text (a mix of ink and paper) on the page background", d.muted, paper],
     ["Secondary text on the shaded bands", d.muted, d.sunken],
     ["Labels (accent) on the shaded bands", accent, d.sunken],
-    ["Labels on dark bands (accent lightened toward paper) on ink", d.accentOnInk, ink],
+    [
+      "Labels on dark bands (the highlight color) on ink",
+      config.theme.colors.highlight ?? d.accentOnInk,
+      ink,
+    ],
     ["Small text on dark bands (paper at 75%) on ink", d.paperMutedOnInk, ink],
   ];
   for (const [label, fg, bg] of pairs) {

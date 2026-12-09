@@ -1,7 +1,14 @@
 import type { StaticImageData } from "next/image";
-import type { HomeSeed, TeamSeed, TenantConfig } from "@realtor/config";
+import type {
+  AreaGuideSeed,
+  HomeSeed,
+  PagesSeed,
+  PhotoSeed,
+  TeamMemberSeed,
+  TenantConfig,
+} from "@realtor/config";
 
-/** Images from the tenant's assets/ folder, imported by the generated registry. */
+/** Logos from the tenant's assets/ folder, imported by the generated registry. */
 export interface TenantImages {
   /** For light backgrounds (the header). */
   logo?: StaticImageData;
@@ -11,9 +18,31 @@ export interface TenantImages {
   logoLockup?: StaticImageData;
 }
 
+/** A library photo: its file (with size and blur placeholder) plus credit and alt text. */
+export interface TenantPhoto extends PhotoSeed {
+  image: StaticImageData;
+}
+
+export interface TeamMember extends TeamMemberSeed {
+  /** URL slug for /team/<slug>, made from the name. */
+  slug: string;
+}
+
+/** An area from config, with its guide from seed/areas.json when there is one. */
+export interface Area {
+  slug: string;
+  name: string;
+  center?: [number, number];
+  elevationFt?: number;
+  guide?: AreaGuideSeed;
+}
+
 export interface Tenant {
   config: TenantConfig;
   home: HomeSeed;
-  team: TeamSeed;
+  team: TeamMember[];
+  areas?: Area[];
+  pages?: PagesSeed;
+  photos?: Map<string, TenantPhoto>;
   images?: TenantImages;
 }

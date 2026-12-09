@@ -5,15 +5,16 @@ import jwConfig from "../../../tenants/jw-group/config.ts";
 import jwHome from "../../../tenants/jw-group/seed/home.json";
 import jwTeam from "../../../tenants/jw-group/seed/team.json";
 import { HomePage } from "@/components/home-page";
+import { buildTenant } from "@/lib/tenant-model";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { initials, telHref } from "@/lib/format";
+import { compactPrice, fullPrice, initials, slugify, telHref } from "@/lib/format";
 
-const tenant = {
+const tenant = buildTenant({
   config: tenantConfigSchema.parse(jwConfig),
   home: homeSeedSchema.parse(jwHome),
   team: teamSeedSchema.parse(jwTeam),
-};
+});
 
 describe("site shell", () => {
   it("renders JW Group's home page from config and seed", () => {
@@ -123,5 +124,14 @@ describe("site shell", () => {
   it("builds tel: links from display numbers", () => {
     expect(telHref("(970) 708-1495")).toBe("tel:+19707081495");
     expect(telHref("+44 20 7946 0000")).toBe("tel:+442079460000");
+  });
+
+  it("formats prices and slugs", () => {
+    expect(compactPrice(3250000)).toBe("$3.25M");
+    expect(compactPrice(12900000)).toBe("$12.9M");
+    expect(compactPrice(4000000)).toBe("$4M");
+    expect(compactPrice(850000)).toBe("$850K");
+    expect(fullPrice(3250000)).toBe("$3,250,000");
+    expect(slugify("Andrew “Drufur” Williamson")).toBe("andrew-drufur-williamson");
   });
 });

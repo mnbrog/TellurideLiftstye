@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { themeCssVars } from "@realtor/themes";
 import { currentTenant } from "@/lib/current-tenant";
-import { inter, newsreader } from "./fonts";
+import { instrumentSans, inter, newsreader, newsreaderItalic } from "./fonts";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -10,12 +10,16 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!tenant) return { title: "Site not found", robots: { index: false } };
   const { config } = tenant;
   return {
-    title: `${config.name} | ${config.region.city} real estate`,
+    title: {
+      default: `${config.name} | ${config.region.city} real estate`,
+      template: `%s | ${config.name}`,
+    },
     description: tenant.home.hero.subheading || undefined,
+    openGraph: { siteName: config.name, type: "website", locale: "en_US" },
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const { tenant, mode } = await currentTenant();
@@ -23,7 +27,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${inter.variable}`}
+      className={`${newsreader.variable} ${newsreaderItalic.variable} ${instrumentSans.variable} ${inter.variable}`}
       style={style}
       data-tenant={tenant?.config.slug}
       data-theme={tenant?.config.theme.preset}

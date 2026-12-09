@@ -32,15 +32,17 @@ export interface ThemePreset {
  */
 const serifStack =
   'var(--font-newsreader, Newsreader), "Iowan Old Style", "Palatino Linotype", Georgia, serif';
-const sansStack =
-  'var(--font-inter, Inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+const sansTail =
+  'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+const sansStack = `var(--font-inter, Inter), ${sansTail}`;
+const editorialSansStack = `var(--font-instrument-sans, "Instrument Sans"), ${sansTail}`;
 
 export const presets: Record<ThemePresetName, ThemePreset> = {
   editorial: {
     name: "editorial",
     label: "Editorial",
     description: "Big photography, generous white space, a serif for headings.",
-    fonts: { heading: serifStack, body: sansStack },
+    fonts: { heading: serifStack, body: editorialSansStack },
     radius: "2px",
     hero: "full-bleed",
     headingCase: "none",
@@ -87,7 +89,8 @@ export function themeCssVars(theme: TenantConfig["theme"]): Record<string, strin
     "--t-color-surface": mix(paper, "#ffffff", 0.6),
     "--t-color-sunken": derived.sunken,
     /** Accent lifted toward paper, for rules and large numerals on ink backgrounds. */
-    "--t-color-accent-on-ink": derived.accentOnInk,
+    "--t-color-accent-on-ink": theme.colors.highlight ?? derived.accentOnInk,
+    "--t-color-stone": derived.stone,
     "--t-font-heading": theme.fonts.heading ?? preset.fonts.heading,
     "--t-font-body": theme.fonts.body ?? preset.fonts.body,
     "--t-radius": preset.radius,

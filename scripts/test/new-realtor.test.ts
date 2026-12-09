@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { homeSeedSchema, teamSeedSchema, tenantConfigSchema } from "@realtor/config";
 import { HomePage } from "@/components/home-page";
+import { buildTenant } from "@/lib/tenant-model";
 import { SiteFooter } from "@/components/site-footer";
 import {
   checkRealtor,
@@ -61,7 +62,7 @@ describe("pnpm new-realtor, non-interactive", () => {
 
     const html = renderToStaticMarkup(
       createElement("div", null, [
-        createElement(HomePage, { key: "h", tenant: { config, home, team } }),
+        createElement(HomePage, { key: "h", tenant: buildTenant({ config, home, team }) }),
         createElement(SiteFooter, { key: "f", config, year: 2026 }),
       ]),
     );
@@ -100,6 +101,20 @@ describe("pnpm new-realtor, non-interactive", () => {
     expect((await checkRealtor(slug, { tenantsDir, env: {} })).errors).toEqual([]);
   });
 
+  it("flags seed content that points at photos or areas that don't exist", async () => {
+    const { slug, dir } = await createRealtor(
+      { name: "Seed Check Realty", city: "Lake City" },
+      { tenantsDir },
+    );
+    await writeFile(
+      path.join(dir, "seed/areas.json"),
+      JSON.stringify([{ slug: "nowhere", hero: "missing-photo" }]),
+    );
+    const r = await checkRealtor(slug, { tenantsDir, env: {} });
+    expect(r.errors.join("\n")).toMatch(/guide for "nowhere", which isn't an area/);
+    expect(r.errors.join("\n")).toMatch(/uses the photo "missing-photo"/);
+  });
+
   it("rejects a bad map center", async () => {
     await expect(
       createRealtor({ name: "Nowhere", center: [Number.NaN, 1] }, { tenantsDir }),
@@ -127,7 +142,7 @@ describe("helpers", () => {
     expect(listInWords(["A", "B", "C"])).toBe("A, B and C");
   });
 
-  it("renderRegistry imports each tenant's config, seed and logos", () => {
+  it("renderRegistry imports each tenant's config, seeds, logos and photos", () => {
     const out = renderRegistry([
       { slug: "a" },
       {
@@ -137,16 +152,19 @@ describe("helpers", () => {
           onDark: "assets/logo-white.png",
           lockup: "assets/full.png",
         },
+        photos: [{ id: "town", file: "assets/photos/town.jpg" }],
       },
     ]);
     expect(out).toContain('import config1 from "../../../../tenants/b/config.ts";');
+    expect(out).toContain('import areas1 from "../../../../tenants/b/seed/areas.json";');
     expect(out).toContain('import logo1 from "../../../../tenants/b/assets/logo.png";');
     expect(out).toContain('import logoOnDark1 from "../../../../tenants/b/assets/logo-white.png";');
-    expect(out).not.toContain("logo0");
-    expect(out).toContain('{ slug: "a", config: config0, home: home0, team: team0, images: {} },');
     expect(out).toContain('import logoLockup1 from "../../../../tenants/b/assets/full.png";');
+    expect(out).toContain('import photo1_0 from "../../../../tenants/b/assets/photos/town.jpg";');
+    expect(out).not.toContain("logo0");
+    expect(out).toContain("images: { photos: {  } } },");
     expect(out).toContain(
-      "images: { logo: logo1, logoOnDark: logoOnDark1, logoLockup: logoLockup1 } },",
+      'images: { logo: logo1, logoOnDark: logoOnDark1, logoLockup: logoLockup1, photos: { "town": photo1_0 } } },',
     );
   });
 });

@@ -51,5 +51,7 @@ export function derivedColors(colors: { ink: string; accent: string; paper: stri
     muted: mix(ink, paper, 0.3),
     /** A deeper paper for alternating bands. */
     sunken: mix(paper, ink, 0.05),
+    /** A deeper still paper for image placeholders and card backs. */
+    stone: mix(paper, ink, 0.1),
   };
 }

@@ -13,8 +13,10 @@
   --color-line: var(--t-color-line);
   --color-surface: var(--t-color-surface);
   --color-sunken: var(--t-color-sunken);
+  --color-stone: var(--t-color-stone);
   --font-heading: var(--t-font-heading);
   --font-body: var(--t-font-body);
+  --font-serif-italic: var(--font-newsreader-italic), var(--t-font-heading);
   --radius-theme: var(--t-radius);
   --spacing-section: var(--t-section-space);
   --tracking-heading: var(--t-heading-tracking);
@@ -28,10 +30,16 @@
     color: var(--t-color-ink, #111);
     font-family: var(--t-font-body, system-ui, sans-serif);
     -webkit-text-size-adjust: 100%;
-    /* Keeps in-page anchors clear of the sticky header. */
-    scroll-padding-top: 5rem;
+    /* Keeps in-page anchors clear of the fixed header. */
+    scroll-padding-top: 6rem;
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   h1,
@@ -58,19 +66,29 @@
     color: inherit;
   }
 
+  /* Prices and stats line up in tables and lists. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
   ::selection {
     background: var(--t-color-accent);
     color: var(--t-color-paper);
   }
 
   :focus-visible {
-    outline: 3px solid var(--t-color-accent);
-    outline-offset: 2px;
+    outline: 2px solid var(--t-color-accent);
+    outline-offset: 3px;
   }
 
-  /* On dark bands the accent can be too dark to see; use the lifted accent. */
-  .bg-ink :focus-visible {
+  /* On dark bands the accent can be too dark to see; use the highlight. */
+  .bg-ink :focus-visible,
+  .site-header[data-overlay] :focus-visible {
     outline-color: var(--t-color-accent-on-ink);
+  }
+
+  main:focus {
+    outline: none;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -80,11 +98,33 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    * {
+    *,
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
       animation: none !important;
       transition: none !important;
     }
   }
+}
+
+/* ------------------------------------------------------------ utilities */
+
+/* Small uppercase label above a heading. */
+@utility eyebrow {
+  font-family: var(--t-font-body);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* The serif's italic, for the odd emphasised word in a heading. */
+@utility serif-italic {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: inherit;
 }
 
 /* Entrance for hero text: a short rise and fade. Off under reduced motion. */
@@ -96,15 +136,209 @@
 }
 
 @utility animate-rise {
-  animation: rise 0.9s var(--ease-out-soft) both;
+  animation: rise 1s var(--ease-out-soft) both;
 }
 
-/* Small uppercase label above a heading. */
-@utility eyebrow {
-  font-family: var(--t-font-body);
-  font-size: 0.75rem;
-  line-height: 1rem;
+/* A slow push-in on hero photos, like a camera settling. */
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+@utility animate-settle {
+  animation: settle 2.4s var(--ease-out-soft) both;
+}
+
+/*
+ * Reveal on scroll with CSS scroll-driven animations: no JavaScript, and
+ * browsers without support simply show the content.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/* Photo zoom inside a card on hover; the card itself doesn't move. */
+@utility zoom-on-hover {
+  transition: transform 1.2s var(--ease-out-soft);
+  :where(.group):hover & {
+    transform: scale(1.035);
+  }
+}
+
+/* ---------------------------------------------------------------- header */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  color: var(--t-color-ink);
+  background: color-mix(in oklab, var(--t-color-paper) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid color-mix(in oklab, var(--t-color-line) 70%, transparent);
+  transition:
+    background-color 0.4s var(--ease-out-soft),
+    color 0.4s var(--ease-out-soft),
+    border-color 0.4s var(--ease-out-soft);
+}
+
+.site-header a {
+  color: inherit;
+}
+
+.site-header[data-overlay] {
+  color: var(--t-color-paper);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--t-color-ink) 45%, transparent),
+    transparent
+  );
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+.site-header[data-overlay] .logo-img {
+  filter: brightness(0) invert(1);
+  transition: filter 0.4s var(--ease-out-soft);
+}
+
+html[data-scrolled] .site-header[data-overlay] {
+  color: var(--t-color-ink);
+  background: color-mix(in oklab, var(--t-color-paper) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom-color: color-mix(in oklab, var(--t-color-line) 70%, transparent);
+}
+
+html[data-scrolled] .site-header[data-overlay] .logo-img {
+  filter: none;
+}
+
+/* Underline that draws in from the left; stays drawn on the current page. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.2rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out-soft);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.header-cta,
+.header-call {
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--t-radius);
+  padding-inline: 1rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s var(--ease-out-soft),
+    color 0.3s var(--ease-out-soft),
+    border-color 0.3s var(--ease-out-soft);
+}
+
+.header-cta {
+  border: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+}
+
+.header-cta:hover {
+  border-color: currentColor;
+}
+
+.header-call {
+  display: inline-flex;
+  background: var(--t-color-ink);
+  color: var(--t-color-paper) !important;
+}
+
+.header-call:hover {
+  background: var(--t-color-accent);
+}
+
+.site-header[data-overlay] .header-call {
+  background: var(--t-color-paper);
+  color: var(--t-color-ink) !important;
+}
+
+html[data-scrolled] .site-header[data-overlay] .header-call {
+  background: var(--t-color-ink);
+  color: var(--t-color-paper) !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 60;
+  border-radius: var(--t-radius);
+  background: var(--t-color-ink);
+  color: var(--t-color-paper) !important;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* The mobile menu slides up; off under reduced motion. */
+.mobile-menu[open] {
+  animation: rise 0.5s var(--ease-out-soft);
+}
+
+/* ------------------------------------------------------- page transitions */
+
+::view-transition-old(.page-fade) {
+  animation: 180ms ease-out both page-out;
+}
+
+::view-transition-new(.page-fade) {
+  animation: 420ms var(--ease-out-soft) 60ms both page-in;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Shared-element morph, e.g. a listing card's photo into the listing hero. */
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-out-soft);
 }

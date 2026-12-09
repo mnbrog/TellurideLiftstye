@@ -6,11 +6,15 @@
  *  2. Outside production, `?tenant=<slug>` switches tenants for local work.
  *  3. Shared mode: the host is looked up in TENANT_DOMAINS, then in each tenant's `domains`.
  *  4. `<slug>.localhost` for local work.
+ *  5. Outside production, the tenant last picked with `?tenant=` (a cookie the
+ *     proxy sets), so links keep working on plain localhost.
  */
 
 export interface ResolveInput {
   host: string | null | undefined;
   searchTenant?: string | null;
+  /** The dev cookie set by an earlier `?tenant=` (ignored in production). */
+  cookieTenant?: string | null;
   env: {
     TENANT_DEFAULT?: string;
     TENANT_DOMAINS?: string;
@@ -24,7 +28,7 @@ export type ResolveResult =
   | {
       slug: string;
       mode: "standalone" | "shared";
-      via: "default" | "query" | "domain" | "localhost";
+      via: "default" | "query" | "domain" | "localhost" | "cookie";
     }
   | { slug: null; mode: "standalone" | "shared"; reason: string };
 
@@ -86,6 +90,11 @@ export function resolveTenant(input: ResolveInput): ResolveResult {
   if (host.endsWith(".localhost")) {
     const sub = host.slice(0, -".localhost".length);
     if (known.has(sub)) return { slug: sub, mode: "shared", via: "localhost" };
+  }
+
+  const remembered = input.cookieTenant?.trim();
+  if (!isProduction && remembered && known.has(remembered)) {
+    return { slug: remembered, mode: "shared", via: "cookie" };
   }
 
   return { slug: null, mode: "shared", reason: `No site is set up for "${host || "(no host)"}"` };

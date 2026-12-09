@@ -78,4 +78,27 @@ describe("resolveTenant", () => {
     const r = resolveTenant({ host: "evil.example", env: {}, tenants });
     expect(r.slug).toBeNull();
   });
+
+  it("remembers a ?tenant= pick in a dev cookie, after every host match", () => {
+    const base = { tenants, env: {} };
+    expect(
+      resolveTenant({ ...base, host: "localhost:3000", cookieTenant: "jw-group" }),
+    ).toMatchObject({
+      slug: "jw-group",
+      via: "cookie",
+    });
+    // An explicit host still wins over the cookie.
+    expect(
+      resolveTenant({ ...base, host: "ouray-demo.localhost", cookieTenant: "jw-group" }),
+    ).toMatchObject({ slug: "ouray-demo", via: "localhost" });
+    // Never in production.
+    expect(
+      resolveTenant({
+        tenants,
+        env: { NODE_ENV: "production" },
+        host: "localhost",
+        cookieTenant: "jw-group",
+      }).slug,
+    ).toBeNull();
+  });
 });

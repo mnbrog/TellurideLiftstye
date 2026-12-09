@@ -22,13 +22,16 @@ const fontStack = z
   );
 
 /** An image inside the tenant folder's assets/, like assets/logo.png. No "..", no URLs. */
-export const LOGO_PATH_PATTERN =
+export const ASSET_PATH_PATTERN =
   /^assets\/(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)*\.(?:png|svg|webp|jpe?g)$/;
+
+/** Kept for code written before photos shared the pattern. */
+export const LOGO_PATH_PATTERN = ASSET_PATH_PATTERN;
 
 const logoPath = z
   .string()
   .regex(
-    LOGO_PATH_PATTERN,
+    ASSET_PATH_PATTERN,
     "Put the logo in the tenant's assets/ folder and give its path, like assets/logo.png (PNG, SVG, WebP or JPEG)",
   );
 
@@ -37,9 +40,18 @@ export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const themePresetNames = ["editorial", "modern"] as const;
 export type ThemePresetName = (typeof themePresetNames)[number];
 
+const lngLat = z.tuple([
+  z.number().min(-180, "Longitude is between -180 and 180").max(180),
+  z.number().min(-90, "Latitude is between -90 and 90").max(90),
+]);
+
 const areaSchema = z.object({
   slug: z.string().regex(SLUG_PATTERN, "Each area needs a slug in lower-case-with-dashes"),
   name: nonEmpty("Each area needs a name"),
+  /** Rough middle of the area as [longitude, latitude], for maps and sample listings. */
+  center: lngLat.optional(),
+  /** Typical elevation in feet, shown as a detail on area pages and cards. */
+  elevationFt: z.number().int().min(-300).max(15000).optional(),
 });
 
 const addressSchema = z.object({
@@ -81,6 +93,11 @@ export const tenantConfigSchema = z.object({
       accent: hexColor("The accent color"),
       /** Page background. */
       paper: hexColor("The paper color"),
+      /**
+       * Optional: labels and large numbers on dark bands. Defaults to the
+       * accent lightened toward paper. Must be readable on ink.
+       */
+      highlight: hexColor("The highlight color").optional(),
     }),
     /** CSS font-family lists. Letters, digits, spaces, commas, quotes and dashes only. */
     fonts: z

@@ -1,55 +1,65 @@
+import Link from "next/link";
 import type { TenantConfig } from "@realtor/config";
 import { telHref } from "@/lib/format";
 import type { TenantImages } from "@/lib/tenant-types";
 import { Logo } from "@/components/logo";
+import { HeaderScrollWatch, MobileMenu, NavLinks } from "@/components/header-behavior";
 
 /**
- * In-page links only until the search, area and team routes exist (M2–M3),
- * so the header never points at a page that 404s.
+ * Fixed header. With `overlay` it starts transparent over a full-bleed photo
+ * (light text, logo turned white) and turns solid once the page scrolls; the
+ * styles live in globals.css under `.site-header`.
  */
-const sections = [
-  { href: "#areas", label: "Areas" },
-  { href: "#team", label: "Team" },
-  { href: "#contact", label: "Contact" },
-] as const;
-
-export function SiteHeader({ config, images }: { config: TenantConfig; images?: TenantImages }) {
+export function SiteHeader({
+  config,
+  images,
+  overlay = false,
+}: {
+  config: TenantConfig;
+  images?: TenantImages;
+  overlay?: boolean;
+}) {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/90 backdrop-blur-md supports-[backdrop-filter]:bg-paper/80">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-        <a
+    <header className="site-header" data-overlay={overlay ? "" : undefined}>
+      <HeaderScrollWatch />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <div className="mx-auto flex h-16 w-full max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-8 lg:h-20 lg:px-12">
+        <Link
           href="/"
-          className="flex items-center font-heading text-xl leading-none text-ink no-underline sm:text-2xl"
+          className="flex shrink-0 items-center font-heading text-xl leading-none no-underline sm:text-2xl"
           aria-label={`${config.name}, home`}
         >
           {images?.logo && config.logo ? (
-            <Logo image={images.logo} alt={config.logo.alt} preload className="h-7 w-auto sm:h-8" />
+            <Logo
+              image={images.logo}
+              alt={config.logo.alt}
+              preload
+              className="logo-img h-7 w-auto sm:h-8"
+            />
           ) : (
             config.name
           )}
-        </a>
-        <nav aria-label="Sections" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-sm">
-            {sections.map((s) => (
-              <li key={s.href}>
-                <a
-                  href={s.href}
-                  className="text-ink/80 no-underline transition-colors duration-200 hover:text-accent"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        </Link>
+        <nav aria-label="Main" className="hidden lg:block">
+          <NavLinks />
         </nav>
-        <a
-          href={telHref(config.contact.phone)}
-          aria-label={`Call ${config.contact.phone}`}
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-theme bg-accent px-4 text-sm font-medium whitespace-nowrap text-paper no-underline transition-[filter] duration-200 hover:brightness-110"
-        >
-          <PhoneIcon />
-          Call<span className="hidden sm:inline">&nbsp;{config.contact.phone}</span>
-        </a>
+        <div className="flex items-center gap-2">
+          <Link href="/contact" className="header-cta hidden sm:inline-flex">
+            Contact
+          </Link>
+          <a
+            href={telHref(config.contact.phone)}
+            aria-label={`Call ${config.contact.phone}`}
+            className="header-call"
+          >
+            <PhoneIcon />
+            <span className="hidden xl:inline">{config.contact.phone}</span>
+            <span className="xl:hidden">Call</span>
+          </a>
+          <MobileMenu phone={config.contact.phone} telHref={telHref(config.contact.phone)} />
+        </div>
       </div>
     </header>
   );

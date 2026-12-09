@@ -1,0 +1,126 @@
+{
+  "about": {
+    "eyebrow": "About JW Group",
+    "title": "Forty years of knowing Telluride",
+    "lede": "JW Group is a Telluride real estate team led by Ben Jackson and Andrew “Drufur” Williamson, with Telluride Properties, an exclusive affiliate of Forbes Global Properties. We live here, we build here, and most of our business comes from referrals.",
+    "hero": "telluride-from-above",
+    "sections": [
+      {
+        "heading": "Local before anything else",
+        "body": [
+          "Ben came to Telluride more than thirty years ago and opened one of the first snowboard shops in the country. He has built custom homes in town for over twenty years, so he reads a property the way a builder does: the lot, the light, the systems, the cost of changing it.",
+          "Drufur arrived in 2010, sits on the town's Historic Architecture Review Commission and volunteers with San Miguel County Search & Rescue. Between them, and the brokers who work with them, the team knows the valley street by street and mesa by mesa."
+        ]
+      },
+      {
+        "heading": "How we work",
+        "body": [
+          "We start with what you want from Telluride and tell you plainly how the market looks for it: what's listed, what has sold and what things really cost to own here, from HOA dues to snow removal.",
+          "You deal with the same people from the first call to the closing, and after it. We'll introduce you to builders, property managers and the people who make a mountain home run well."
+        ]
+      },
+      {
+        "heading": "The numbers",
+        "body": [
+          "Since 2020 the team has closed 135 sales worth $282 million. Those figures are ours, reported by JW Group."
+        ]
+      }
+    ]
+  },
+  "buying": {
+    "eyebrow": "Buying",
+    "title": "Buying in Telluride",
+    "lede": "Telluride has rules, seasons and costs you won't find in most markets. Here's how we help you buy well, and what to know before you start.",
+    "hero": "village-road-autumn",
+    "steps": [
+      {
+        "title": "Start with a conversation",
+        "body": "Tell us how you'll use the home: full-time, second home, rental or a mix. That decides more than budget does, from which neighborhoods fit to which homes can be rented."
+      },
+      {
+        "title": "Line up the money",
+        "body": "Get pre-approved, or have proof of funds ready. Good homes in Telluride can move quickly, and sellers favor buyers who are ready."
+      },
+      {
+        "title": "See the right homes",
+        "body": "We set up a saved search, preview homes for you and tour the ones worth your time, in person or by video if you're buying from a distance."
+      },
+      {
+        "title": "Know the rules first",
+        "body": "Before you offer, we check what applies to the home: HARC design review in town, deed restrictions, HOA rules and short-term rental licensing."
+      },
+      {
+        "title": "Offer, inspect and close",
+        "body": "We advise on price and terms from recent sales, then coordinate inspections, title and the closing, with updates at every step."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "What's different about buying here",
+        "body": [
+          "Short-term rentals are licensed and limited in the Town of Telluride and Mountain Village, and the rules change. If rental income matters to you, we confirm what a home can do before you make an offer.",
+          "Many homes in the region are deed-restricted for people who live and work in the county, with occupancy rules and sometimes price caps. We'll tell you which homes are and what that means.",
+          "Snow, roads and access matter. Ask us about snowmelt driveways, plowing, winter road access and what it costs to run a home at this altitude."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I buy from out of state?",
+        "answer": "Yes. Many of our clients buy from a distance, with video tours, electronic signatures and remote closings. We're your eyes on the ground."
+      },
+      {
+        "question": "How do I pay a buyer's agent?",
+        "answer": "How a buyer's agent is paid is agreed in writing before you tour homes. We'll walk you through the options and put the agreement in writing."
+      },
+      {
+        "question": "Can I rent the home when I'm not using it?",
+        "answer": "It depends on where the home is and its HOA. Rules differ between the Town of Telluride, Mountain Village and the county, so we check each home before you offer."
+      }
+    ]
+  },
+  "selling": {
+    "eyebrow": "Selling",
+    "title": "Selling in Telluride",
+    "lede": "A price grounded in real sales, presentation that does the home and the setting justice, and a team that knows the buyers who are looking.",
+    "hero": "aspen-over-village",
+    "steps": [
+      {
+        "title": "Value the home",
+        "body": "We walk the home with you, compare it with recent sales and what's on the market, and set a price the market will support."
+      },
+      {
+        "title": "Prepare it",
+        "body": "Ben has built homes here for twenty years. We'll tell you which repairs and touches are worth doing before listing, and which aren't."
+      },
+      {
+        "title": "Present it",
+        "body": "Professional photography in the right season, a clear description, a listing on the MLS and across the web, and the reach of Forbes Global Properties."
+      },
+      {
+        "title": "Negotiate",
+        "body": "We review every offer with you, explain the terms and negotiate for the best overall result, not just the highest number."
+      },
+      {
+        "title": "Close",
+        "body": "We manage inspections, the appraisal, title and paperwork through to closing day."
+      }
+    ],
+    "faq": [
+      {
+        "question": "What is my home worth?",
+        "answer": "Ask us for a free valuation. We'll compare your home with recent sales nearby and explain the range, with the sales behind it."
+      },
+      {
+        "question": "When is the best time to sell?",
+        "answer": "Homes show best in summer and in snow, and buyers are in town during both seasons. We'll suggest timing based on your home and the market."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Talk to us",
+    "lede": "Ask about a home, book a showing or get a value for yours. A person on the team will answer, usually the same day.",
+    "hero": "telluride-street-snow"
+  }
+}

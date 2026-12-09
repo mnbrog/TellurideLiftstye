@@ -107,6 +107,8 @@ export function SearchShell({
       root.style.setProperty("--filters-h", `${bar.offsetHeight}px`),
     );
     ro.observe(bar);
+    // Lets tests (and CSS) know the filters respond instantly now.
+    bar.setAttribute("data-ready", "");
     return () => ro.disconnect();
   }, []);
 

@@ -334,3 +334,61 @@ export function ContactBand({
     </section>
   );
 }
+
+/** Client quotes: one large, the rest in two columns, on a dark band. */
+export function Testimonials({
+  items,
+  slug,
+  heading = "What clients say",
+}: {
+  items: { quote: string; name: string }[];
+  slug: string;
+  heading?: string;
+}) {
+  const [lead, ...rest] = items;
+  if (!lead) return null;
+  return (
+    <section
+      aria-labelledby="clients-heading"
+      className="relative isolate mt-section overflow-hidden bg-ink text-paper"
+    >
+      <RidgeArt
+        seed={`${slug}-quotes`}
+        className="absolute inset-x-0 bottom-0 -z-10 h-40 w-full opacity-60 md:h-56"
+        fills={[
+          tone("--t-color-accent", "--t-color-ink", 18),
+          tone("--t-color-accent", "--t-color-ink", 28),
+        ]}
+      />
+      <div className="mx-auto max-w-7xl px-5 py-section sm:px-8">
+        <h2 id="clients-heading" className="eyebrow text-accent-on-ink">
+          {heading}
+        </h2>
+        <figure className="mt-8 max-w-5xl">
+          <blockquote className="font-heading text-2xl leading-snug md:text-[2.75rem] md:leading-[1.2]">
+            <span aria-hidden="true" className="mr-1 text-accent-on-ink">
+              &ldquo;
+            </span>
+            {lead.quote}
+            <span aria-hidden="true" className="text-accent-on-ink">
+              &rdquo;
+            </span>
+          </blockquote>
+          <figcaption className="mt-6 text-sm text-paper/80">{lead.name}</figcaption>
+        </figure>
+        {rest.length > 0 ? (
+          <div className="mt-16 grid gap-10 border-t border-paper/20 pt-10 md:grid-cols-2">
+            {rest.map((t) => (
+              <figure key={t.name}>
+                <blockquote className="text-lg leading-relaxed text-paper/90">
+                  &ldquo;{t.quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-4 text-sm text-paper/80">{t.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}

@@ -96,6 +96,10 @@ export function checkTenantConfig(
   if (!config.logo) beforeLaunch.push("Add a logo (logo.src and logo.alt).");
   if (!config.contact.email) beforeLaunch.push("Add a public contact email.");
   if (!config.brokerage.office) beforeLaunch.push("Add the brokerage office address.");
+  else if (!config.brokerage.office.location)
+    beforeLaunch.push(
+      "Add the office's map position (brokerage.office.location, [longitude, latitude]) so About and Contact can show a map.",
+    );
 
   return { errors, beforeLaunch, config };
 }

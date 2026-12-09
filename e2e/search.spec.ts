@@ -12,6 +12,7 @@ test.describe("search", () => {
       "Listing courtesy of",
     );
     await expect(page.getByTestId("idx-disclaimer")).toBeVisible();
+    await page.locator("form[role=search][data-ready]").waitFor();
 
     if (testInfo.project.name === "phone")
       await page.getByRole("button", { name: /^Filters/ }).click();
@@ -58,7 +59,11 @@ test.describe("listing page", () => {
     page,
   }, testInfo) => {
     const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("pageerror", (e) => {
+      // Chrome skips the photo morph (and says so) when a loaded test machine
+      // takes over 4 s to render; the navigation itself still completes.
+      if (!/Transition was aborted because of timeout/.test(e.message)) errors.push(e.message);
+    });
     await page.goto(`${jw}/search?type=home`);
     await page.locator("[data-listing-id] h3 a").first().click();
     await expect(page).toHaveURL(/\/homes\/S\d+\/[a-z0-9-]+$/);
@@ -188,5 +193,25 @@ test.describe("buying and selling", () => {
     await form.getByRole("checkbox").check();
     await form.getByRole("button", { name: "Ask for a valuation" }).click();
     await expect(form.getByRole("status")).toContainText("start on your valuation");
+  });
+});
+
+test.describe("about", () => {
+  test("tells the story, with values, press, clients and the office map", async ({ page }) => {
+    await page.goto(`${jw}/about`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Forty years of knowing Telluride",
+    );
+    await expect(page.getByText("Figures reported by JW Group.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Communication" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "In the press" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "What clients say" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Meet everyone" })).toHaveAttribute(
+      "href",
+      "/team",
+    );
+    const map = page.getByRole("region", { name: /Map of the .* office/ });
+    await map.scrollIntoViewIfNeeded();
+    await expect(map.locator("canvas")).toBeVisible({ timeout: 15000 });
   });
 });

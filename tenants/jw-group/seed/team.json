@@ -1,8 +1,72 @@
 [
-  { "name": "Ben Jackson", "title": "Principal", "license": "FA040006150" },
-  { "name": "Andrew \"Drufur\" Williamson", "title": "Co-Principal", "license": "FA100076317" },
-  { "name": "Ed Entner", "title": "Broker Associate", "license": "FA100090181" },
-  { "name": "Jill Alfond", "title": "Broker Associate" },
-  { "name": "Will Blount", "title": "Broker Associate" },
-  { "name": "Lisa Nielsen", "title": "Broker Associate" }
+  {
+    "slug": "ben-jackson",
+    "name": "Ben Jackson",
+    "title": "Principal",
+    "license": "FA040006150",
+    "phone": "(970) 708-1495",
+    "bio": [
+      "Ben Jackson grew up in Montgomery, Alabama, and has made Telluride his home for 34 years. He opened Freewheelin' Bike & Board in 1990, one of the first snowboard-specific shops in the United States, and has since developed projects in Telluride, Mountain Village and Ridgway, the largest being the Ridgway Business Park–River Park P.U.D.",
+      "He has 30 years of real estate relationships in the region and represents both buyers and sellers. His approach: use real market knowledge and close ties across the local real estate community so buyers get the right property at the right price, and sellers get the most from theirs.",
+      "Ben has been one of Telluride Real Estate Corp's top brokers and is a Forbes Global Properties broker. He is also a residential developer and has built custom speculative homes in the Town of Telluride for more than 20 years, working with a trusted group of builders, consultants, attorneys and architects. If you are thinking about a lot or a house that needs work, talk to Ben before you buy.",
+      "Most of Ben's business comes from referrals from past clients, and his help doesn't end at closing."
+    ],
+    "source": "https://telluridelifestyle.com/agents/ben-jackson"
+  },
+  {
+    "slug": "andrew-drufur-williamson",
+    "name": "Andrew \"Drufur\" Williamson",
+    "title": "Co-Principal",
+    "license": "FA100076317",
+    "phone": "(970) 729-2112",
+    "bio": [
+      "Andrew joined Telluride Real Estate Corp, an exclusive affiliate of Forbes Global Properties, in 2017, and co-founded JW Group with his partner Ben Jackson. He set a record price per square foot in Mountain Village.",
+      "Andrew serves on the Telluride Historic and Architectural Review Commission (HARC), which reviews changes to buildings in the town's historic district, so he knows what it takes to remodel or build in town.",
+      "He grew up in Athens, Alabama, attended the University of Alabama, and moved to Telluride in 2010 for the outdoors. He is a golfer, hiker, mountain biker and skier, a member of the San Miguel County Search & Rescue team, and a certified river rafting guide."
+    ],
+    "source": "https://telluridelifestyle.com/agents/andrew-drufur-williamson"
+  },
+  {
+    "slug": "ed-entner",
+    "name": "Ed Entner",
+    "title": "Broker Associate",
+    "license": "FA100090181",
+    "phone": "(970) 708-7715",
+    "bio": [
+      "Ed is a longtime Telluride resident and former local business owner. He was a founding board member of the Telluride Business Alliance and an active member of the Telluride Merchants Association; his former store is still a Telluride shopping destination.",
+      "Ed graduated cum laude from the State University of New York at Albany with a degree in economics. When he's not in the office he's usually snowboarding Kant-Mak-M, Sully's Gully or Millions.",
+      "He brings a business owner's eye and a local's knowledge to every sale and purchase."
+    ],
+    "source": "https://telluridelifestyle.com/agents/ed-entner"
+  },
+  {
+    "slug": "jill-alfond",
+    "name": "Jill Alfond",
+    "title": "Broker Associate",
+    "phone": "(970) 376-5860",
+    "bio": [],
+    "source": "https://telluridelifestyle.com/agents/jill-alfond"
+  },
+  {
+    "slug": "will-blount",
+    "name": "Will Blount",
+    "title": "Broker Associate",
+    "phone": "(970) 275-9689",
+    "bio": [
+      "Will grew up in Montgomery, Alabama, and graduated from Birmingham-Southern College in 1992. He came to the Midsummer Music Festival in Telluride after college and fell for the San Juan Mountains.",
+      "He earned his real estate license in 2006 and moved to Telluride the same year. Will skis, hikes, fly fishes, coaches youth hockey and rarely misses a music festival."
+    ],
+    "source": "https://telluridelifestyle.com/agents/will-blount"
+  },
+  {
+    "slug": "lisa-nielsen",
+    "name": "Lisa Nielsen",
+    "title": "Broker Associate / Cuvée Luxury Rentals",
+    "bio": [
+      "Lisa has real estate sales and development experience in both Telluride and her native Florida.",
+      "A longtime Telluride local, she knows the rental market from years in luxury property management, which helps buyers weigh rental income and sellers price with the rental history in mind.",
+      "She is a skier and hiker who has climbed 57 fourteeners, and spends her free time with her two dogs, Sophie and Scooter."
+    ],
+    "source": "https://telluridelifestyle.com/agents/lisa-nielsen"
+  }
 ]

@@ -1,7 +1,56 @@
 {
+  "_source": "https://telluridelifestyle.com/ (home), checked 2026-12-09. Wording rewritten where it broke the copy rules.",
   "hero": {
-    "heading": "Telluride real estate",
+    "heading": "Your Ticket to Telluride",
     "subheading": "Homes, condos and land in Telluride, Mountain Village and the valleys around them, from a team that has lived here for decades."
   },
-  "intro": "JW Group is a Telluride real estate team led by Ben Jackson and Andrew \"Drufur\" Williamson, with Telluride Properties, an affiliate of Forbes Global Properties. Tell us what you're looking for and we'll send you the homes that fit."
+  "intro": "JW Group is a Telluride real estate team led by Ben Jackson and Andrew \"Drufur\" Williamson, with Telluride Properties, an affiliate of Forbes Global Properties. We pair local knowledge with modern marketing and a personal touch, and we work as a team so every client gets the whole team's knowledge and advice.",
+  "stats": [
+    {
+      "value": "$282M",
+      "label": "Sold since 2020"
+    },
+    {
+      "value": "135",
+      "label": "Closed sales since 2020"
+    },
+    {
+      "value": "40 years",
+      "label": "Connecting clients to Telluride"
+    }
+  ],
+  "statsNote": "Figures from JW Group, to be confirmed with an as-of date before launch.",
+  "services": [
+    {
+      "title": "Communication",
+      "text": "We start with your goals, so you can approach the Telluride market with confidence."
+    },
+    {
+      "title": "Expertise",
+      "text": "Our network helps us find the property others may have missed."
+    },
+    {
+      "title": "Connection",
+      "text": "We help at every step: moving, remodeling, and meeting your new neighbors."
+    },
+    {
+      "title": "Resources",
+      "text": "Modern marketing with a personal touch, so your home reaches the right buyers."
+    }
+  ],
+  "press": [
+    {
+      "outlet": "Forbes",
+      "title": "Inside A Sprawling $8 Million Spread In One Of Colorado's Prettiest Ski Towns",
+      "date": "2025-06-17"
+    },
+    {
+      "outlet": "Forbes Global Properties",
+      "title": "Colorado's Mountain Landscape Drove The Design Of This $10.8 Million Ranch Home In Telluride"
+    },
+    {
+      "outlet": "Forbes Global Properties",
+      "title": "New construction located in Telluride's most walkable neighborhood"
+    }
+  ]
 }

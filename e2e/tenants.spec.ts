@@ -4,7 +4,7 @@ const shared = (host: string) => `http://${host}:3100`;
 const standalone = "http://localhost:3101";
 
 const tenants = [
-  { slug: "jw-group", heading: "Telluride real estate", theme: "editorial" },
+  { slug: "jw-group", heading: "Your Ticket to Telluride", theme: "editorial" },
   { slug: "ouray-demo", heading: "Homes for sale in Ouray", theme: "modern" },
 ] as const;
 

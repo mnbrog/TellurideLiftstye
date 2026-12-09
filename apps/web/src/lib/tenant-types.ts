@@ -1,7 +1,19 @@
-import type { HomeSeed, TeamSeed, TenantConfig } from "@realtor/config";
+import type {
+  AreaGuide,
+  HomeSeed,
+  TeamMember,
+  TenantConfig,
+  TestimonialsSeed,
+} from "@realtor/config";
+
+export type Person = TeamMember & { slug: string };
 
 export interface Tenant {
   config: TenantConfig;
   home: HomeSeed;
-  team: TeamSeed;
+  /** Every person has a slug, for /team/<slug>. */
+  team: Person[];
+  testimonials: TestimonialsSeed["items"];
+  /** Area guides by area slug. Areas without a guide just list homes. */
+  guides: Record<string, AreaGuide>;
 }

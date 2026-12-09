@@ -6,8 +6,12 @@ import { format } from "prettier";
 import {
   SLUG_PATTERN,
   checkTenantConfig,
+  areasSeedSchema,
   homeSeedSchema,
   teamSeedSchema,
+  testimonialsSeedSchema,
+  type AreasSeed,
+  type TeamSeed,
   slugToEnvPrefix,
   tenantConfigSchema,
   themePresetNames,
@@ -19,6 +23,14 @@ import {
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const defaultTenantsDir = path.join(repoRoot, "tenants");
 export const TEMPLATE = "_template";
+
+/** The seed files every realtor has, and their schemas. */
+export const SEED_FILES = {
+  "home.json": homeSeedSchema,
+  "team.json": teamSeedSchema,
+  "testimonials.json": testimonialsSeedSchema,
+  "areas.json": areasSeedSchema,
+} as const;
 
 /** Tenant folders: every folder in tenants/ with a config.ts, except `_` and `.` folders. */
 export async function listTenantSlugs(tenantsDir = defaultTenantsDir): Promise<string[]> {
@@ -244,30 +256,41 @@ export async function checkRealtor(
   }
   const result = checkTenantConfig(raw, { folderSlug: slug, env: opts.env ?? process.env });
 
-  const seedPath = path.join(dir, "seed/home.json");
-  if (!existsSync(seedPath)) {
-    result.errors.push("Add seed/home.json (copy it from tenants/_template/seed).");
-  } else {
-    const text = await readFile(seedPath, "utf8");
+  // Every seed file must exist (the registry imports them) and match its schema.
+  const seeds: Record<string, unknown> = {};
+  for (const [file, schema] of Object.entries(SEED_FILES)) {
+    const p = path.join(dir, "seed", file);
+    if (!existsSync(p)) {
+      result.errors.push(`Add seed/${file} (copy it from tenants/_template/seed).`);
+      continue;
+    }
+    const text = await readFile(p, "utf8");
     if (/\{\{\s*\w+\s*\}\}/.test(text))
-      result.errors.push("seed/home.json still has {{placeholders}}.");
+      result.errors.push(`seed/${file} still has {{placeholders}}.`);
     try {
-      const seed = homeSeedSchema.safeParse(JSON.parse(text));
-      if (!seed.success) result.errors.push(...seed.error.issues.map((i) => i.message));
+      const parsed = schema.safeParse(JSON.parse(text));
+      if (parsed.success) seeds[file] = parsed.data;
+      else result.errors.push(...parsed.error.issues.map((i) => `${i.message} (seed/${file})`));
     } catch {
-      result.errors.push("seed/home.json isn't valid JSON.");
+      result.errors.push(`seed/${file} isn't valid JSON.`);
     }
   }
-
-  const teamPath = path.join(dir, "seed/team.json");
-  if (existsSync(teamPath)) {
-    try {
-      const team = teamSeedSchema.safeParse(JSON.parse(await readFile(teamPath, "utf8")));
-      if (!team.success) result.errors.push(...team.error.issues.map((i) => i.message));
-    } catch {
-      result.errors.push("seed/team.json isn't valid JSON.");
+  const areaSlugs = new Set(result.config?.areas.map((a) => a.slug) ?? []);
+  const guides = (seeds["areas.json"] as AreasSeed | undefined)?.items ?? [];
+  for (const g of guides) {
+    if (result.config && !areaSlugs.has(g.slug)) {
+      result.errors.push(
+        `seed/areas.json has a guide for "${g.slug}", which isn't in config.ts areas.`,
+      );
     }
   }
+  const team = (seeds["team.json"] as TeamSeed | undefined) ?? [];
+  const teamSlugs = team.map((m) => m.slug ?? slugify(m.name));
+  const dupe = teamSlugs.find((t, i) => teamSlugs.indexOf(t) !== i);
+  if (dupe) result.errors.push(`Two people in seed/team.json share the slug "${dupe}".`);
+  const noBio = team.filter((m) => m.bio.length === 0).map((m) => m.name);
+  if (noBio.length)
+    result.beforeLaunch.push(`Add a bio for ${listInWords(noBio)} (seed/team.json).`);
 
   const compliancePath = path.join(dir, "compliance.md");
   if (!existsSync(compliancePath)) {

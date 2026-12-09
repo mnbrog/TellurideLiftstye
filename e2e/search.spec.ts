@@ -215,3 +215,21 @@ test.describe("about", () => {
     await expect(map.locator("canvas")).toBeVisible({ timeout: 15000 });
   });
 });
+
+test.describe("contact", () => {
+  test("a link from another page fills in what it's about", async ({ page }) => {
+    await page.goto(`${jw}/areas/lawson-hill`);
+    await page.getByRole("link", { name: "Ask about Lawson Hill" }).click();
+    await expect(page).toHaveURL(/\/contact\?about=Lawson(%20|\+)Hill$/);
+    await expect(page.getByLabel(/^Message/)).toHaveValue(
+      "I'd like to know more about Lawson Hill.",
+    );
+    await expect(page.getByRole("link", { name: "(970) 708-1495" }).last()).toHaveAttribute(
+      "href",
+      /^tel:/,
+    );
+    const map = page.getByRole("region", { name: /Map of the .* office/ });
+    await map.scrollIntoViewIfNeeded();
+    await expect(map.locator("canvas")).toBeVisible({ timeout: 15000 });
+  });
+});

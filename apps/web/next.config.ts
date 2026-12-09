@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: repoRoot,
   transpilePackages: ["@realtor/config", "@realtor/themes"],
   poweredByHeader: false,
+  // Stop `next dev` from writing apps/web/AGENTS.md. CLAUDE.md already says to
+  // read node_modules/next/dist/docs/, and upgrades are done on purpose.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   // Browsers ask for /favicon.ico whatever the page says. Per-realtor icons come with logos.
   async rewrites() {
     return [{ source: "/favicon.ico", destination: "/icon.svg" }];

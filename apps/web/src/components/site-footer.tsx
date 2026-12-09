@@ -1,8 +1,17 @@
 import type { TenantConfig } from "@realtor/config";
-import { telHref } from "@/lib/format";
+import { formatDate, telHref } from "@/lib/format";
 
 /** Every public page ends with this. It always carries the tenant's IDX disclaimer. */
-export function SiteFooter({ config, year }: { config: TenantConfig; year: number }) {
+export function SiteFooter({
+  config,
+  year,
+  updated,
+}: {
+  config: TenantConfig;
+  year: number;
+  /** When the listing data last changed, shown as the MLS requires. */
+  updated?: string;
+}) {
   const office = config.brokerage.office;
   return (
     <footer className="mt-section border-t border-line bg-surface text-sm text-muted">
@@ -27,6 +36,11 @@ export function SiteFooter({ config, year }: { config: TenantConfig; year: numbe
         </div>
         <div className="space-y-3">
           <p data-testid="idx-disclaimer">{config.idx.disclaimer}</p>
+          {updated ? (
+            <p>
+              Listing data from {config.mls.name}, last updated {formatDate(updated)}.
+            </p>
+          ) : null}
           <p>{config.compliance.fairHousingStatement}</p>
           <p>Equal Housing Opportunity.</p>
         </div>

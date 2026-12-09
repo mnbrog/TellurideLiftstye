@@ -13,13 +13,22 @@ The MVP is milestones M0 to M3.
 
 ## Quick start
 
+You need Node 22 or newer and pnpm (`corepack enable`, or `npm install -g pnpm`
+if corepack is blocked, as it can be on Windows).
+
 ```sh
+git clone https://github.com/mnbrog/TellurideLiftstye.git
+cd TellurideLiftstye
 pnpm install
-pnpm dev            # then open http://jw-group.localhost:3000 or http://ouray-demo.localhost:3000
+pnpm dev            # then open http://jw-group.localhost:3000 (or http://localhost:3000/?tenant=jw-group)
 pnpm test           # unit tests
 pnpm e2e            # build, then Playwright on both deploy modes
 pnpm new-realtor    # set up another realtor (see docs/NEW_REALTOR.md)
 ```
+
+After `git pull`, stop the dev server (Ctrl+C), run `pnpm install`, and start
+it again. If you see "Can't resolve '@/generated/tenants'", run
+`pnpm build:tenants` and restart.
 
 No credentials are needed: every realtor runs on sample data until its MLS
 env vars are set (see `.env.example`).

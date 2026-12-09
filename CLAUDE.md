@@ -5,8 +5,11 @@ One codebase for many realtors' sites. A new realtor is a folder made by
 tenant is JW Group (Telluride, CO). Listings come from each realtor's MLS over
 the RESO Web API. AI suggests changes after the MVP, and people approve them.
 
-**Where the build is:** M0 (scaffold and realtor template) is in place. Next is
-M1 (data foundation: MLS port, database, sync, photos). The MVP is M0 to M3; see
+**Where the build is:** M0 (scaffold and realtor template) is in place, plus a
+first draft of the public site on in-memory sample listings: home, `/search`
+(plain-English + filters + a map stand-in), listing pages, `/team`, `/contact`
+with a lead form that validates but doesn't send. Next is M1 (data foundation:
+MLS port, database, sync, photos), which replaces the in-memory listings. The MVP is M0 to M3; see
 `docs/PLAN.md` for each milestone's acceptance checks.
 
 ## Rules that always apply
@@ -45,7 +48,8 @@ Working now:
 - `pnpm new-realtor`: create a new realtor from `tenants/_template/`
   (`--yes --name "…" --city … --lng=… --lat=…` for no questions)
 - `pnpm check:realtor [slug]`: validate a realtor's config and launch readiness (all realtors if no slug)
-- `pnpm build:tenants`: regenerate the tenant registry (dev, build and typecheck run it for you)
+- `pnpm build:tenants`: regenerate the tenant registry (dev, build and typecheck run it for you;
+  `scripts/build-tenants.ts` is the entry, kept separate so it runs the same on Windows)
 - `cd poc && npm test`: the proof of concept's 12 tests
 
 Planned (not built yet): `pnpm sync` and `pnpm check:mls` (M1).
@@ -93,17 +97,26 @@ Planned (not built yet): `pnpm sync` and `pnpm check:mls` (M1).
   `/opt/pw-browsers/chromium`). Node can't resolve `*.localhost`, so API-level
   tests send a `host` header instead.
 - Negative numbers on the CLI need `=`: `--lng=-107.67`.
+- Scripts must work on Windows (the operator uses it; CI has a Windows job): build
+  paths with `path.join`/`pathToFileURL`, and don't compare file URLs by hand.
+- Sample listings: a tenant may ship a fixed set in `tenants/<slug>/sample/listings.json`;
+  `sampleListings()` tops it up so every area has some. Photos are generated SVG
+  artwork (`PhotoPlaceholder`), never scraped.
+- Hidden addresses (`showAddress: false`) never reach the page, the URL or keyword
+  search, and their map pin is offset.
 
 ## Where things live
 
 - `packages/config`: tenant config schema, host routing, checks, seed schemas
 - `packages/themes`: theme presets and CSS variables
+- `packages/mls`: the normalized `Listing` type and sample listings (RESO client comes in M1)
+- `packages/search`: plain-English parser and filters, ported from the PoC
 - `apps/web`: the Next.js site (and, from M3, the `/admin` realtor editor)
 - `scripts/`: `new-realtor`, `check-realtor`, `build-tenant-registry`, and their tests
 - `tenants/_template/`: the starter for every new realtor
 - `tenants/jw-group/`: first realtor; `tenants/ouray-demo/`: made by `pnpm new-realtor`, proves the template
 - `e2e/`: Playwright specs
-- Planned: `packages/mls`, `packages/search`, `packages/db`, `packages/media`
+- Planned: `packages/db`, `packages/media`
   (M1), `packages/content` (M3), `packages/compliance`, `packages/geo`, `packages/ui`
 - `docs/PLAN.md`, `docs/OPEN_QUESTIONS.md`, `docs/NEW_REALTOR.md`: keep all current
 - `docs/existing-site/`: audit, content brief and page-by-page archive of JW

@@ -272,6 +272,15 @@ screenshots at 390 px and 1440 px, Lighthouse, an update to this file and
   and fails AA.
 - Versions: TypeScript is 6.0.x (typescript-eslint doesn't support 7 yet).
 
+**First draft (Dec 2026), ahead of M1/M2 at Michael's request:** the public
+pages run on in-memory sample listings so the site can be reviewed now: home
+with plain-English search and new listings, `/search` with filters and a map
+stand-in (price pins on a grid, no tiles), listing pages with generated photo
+artwork, attribution and a showing request, `/team`, `/contact`. Lead forms
+validate and log without personal details; nothing is sent until M3. M1 swaps
+the in-memory source for the database; M2 replaces the map stand-in and the
+gallery.
+
 #### M1: data foundation
 - `packages/mls`: port `reso.js` to TS. Keep and extend the fake OData server
   (OAuth, nextLink, 429 + Retry-After with jitter, Media as a separate resource,

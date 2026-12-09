@@ -113,8 +113,14 @@ describe("helpers", () => {
   });
 
   it("renderRegistry imports each tenant's config and seed", () => {
-    const out = renderRegistry(["a", "b"]);
+    const out = renderRegistry(["a", "b"], new Set(["a"]));
     expect(out).toContain('import config1 from "../../../../tenants/b/config.ts";');
-    expect(out).toContain('{ slug: "b", config: config1, home: home1, team: team1 },');
+    expect(out).toContain('import sample0 from "../../../../tenants/a/sample/listings.json";');
+    expect(out).toContain(
+      '{ slug: "a", config: config0, home: home0, team: team0, sample: sample0 },',
+    );
+    expect(out).toContain(
+      '{ slug: "b", config: config1, home: home1, team: team1, sample: null },',
+    );
   });
 });

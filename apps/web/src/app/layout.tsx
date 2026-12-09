@@ -9,7 +9,10 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!tenant) return { title: "Site not found", robots: { index: false } };
   const { config } = tenant;
   return {
-    title: `${config.name} | ${config.region.city} real estate`,
+    title: {
+      default: `${config.name} | ${config.region.city} real estate`,
+      template: `%s | ${config.name}`,
+    },
     description: tenant.home.hero.subheading || undefined,
   };
 }

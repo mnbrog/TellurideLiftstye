@@ -93,6 +93,18 @@ describe("page content", () => {
     expect(r.error?.issues[0]?.message).toMatch(/full URL/);
   });
 
+  it("rejects two FAQs with the same question, naming it", () => {
+    const faq = [
+      { question: "When is the best time to sell?", answer: "Spring." },
+      { question: "When is the best time to sell? ", answer: "Summer." },
+    ];
+    const r = pagesSeedSchema.safeParse({ ...jwPages, selling: { ...jwPages.selling, faq } });
+    expect(r.success).toBe(false);
+    expect(r.error?.issues[0]?.message).toMatch(
+      /Two FAQ questions .* "When is the best time to sell\?/,
+    );
+  });
+
   it("gives JW Group values, press, relocation notes and marketing points", () => {
     expect(tenant.pages?.about.highlights.map((h) => h.title)).toEqual([
       "Communication",

@@ -156,3 +156,37 @@ test.describe("team", () => {
     expect(res.status()).toBe(404);
   });
 });
+
+test.describe("buying and selling", () => {
+  test("the buying guide has the steps, a working calculator and a form", async ({ page }) => {
+    await page.goto(`${jw}/buying`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Buying in Telluride");
+    await expect(page.getByRole("heading", { name: "How buying works" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Buying a second home" })).toBeVisible();
+
+    const monthly = page
+      .getByText("Estimated monthly cost")
+      .locator("xpath=following-sibling::p[1]");
+    const before = await monthly.textContent();
+    await page.getByLabel("Home price").fill("1000000");
+    await expect(monthly).not.toHaveText(before ?? "");
+    await expect(page.getByText("$1,000,000", { exact: true })).toBeVisible();
+
+    await expect(page.locator("#talk").getByRole("button", { name: "Send" })).toBeVisible();
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ld.map((t) => JSON.parse(t)["@type"])).toContain("FAQPage");
+  });
+
+  test("the selling guide takes a valuation request", async ({ page }) => {
+    await page.goto(`${jw}/selling`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Selling in Telluride");
+    await expect(page.getByRole("heading", { name: "How we market your home" })).toBeVisible();
+    const form = page.locator("#valuation");
+    await form.getByLabel("Name", { exact: true }).fill("Test Seller");
+    await form.getByLabel("Email", { exact: true }).fill("seller@example.com");
+    await form.getByLabel("Property address").fill("100 Main St");
+    await form.getByRole("checkbox").check();
+    await form.getByRole("button", { name: "Ask for a valuation" }).click();
+    await expect(form.getByRole("status")).toContainText("start on your valuation");
+  });
+});

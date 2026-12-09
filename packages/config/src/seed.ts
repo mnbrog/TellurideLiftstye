@@ -154,6 +154,23 @@ export type AreaGuideSeed = z.output<typeof areaGuideSeedSchema>;
 
 /* ----------------------------------------------------------------- pages */
 
+/** Rejects a list where two items share a heading; pages key their rows on it. */
+function noRepeats<T>(key: (item: T) => string, what: string) {
+  return (items: T[], ctx: z.RefinementCtx) => {
+    const seen = new Set<string>();
+    for (const item of items) {
+      const k = key(item).trim().toLowerCase();
+      if (seen.has(k)) {
+        ctx.addIssue({
+          code: "custom",
+          message: `Two ${what} in seed/pages.json are the same: "${key(item)}". Remove or reword one.`,
+        });
+      }
+      seen.add(k);
+    }
+  };
+}
+
 const pageSeedSchema = z.object({
   eyebrow: z.string().optional(),
   title: text("Each page in seed/pages.json needs a title"),
@@ -162,6 +179,7 @@ const pageSeedSchema = z.object({
   hero: photoRef.optional(),
   sections: z
     .array(z.object({ heading: text("Each section needs a heading"), body: paragraphs }))
+    .superRefine(noRepeats((s) => s.heading, "section headings"))
     .default([]),
   /** Numbered steps, for the buying and selling guides. */
   steps: z
@@ -171,6 +189,7 @@ const pageSeedSchema = z.object({
         body: text("Each step needs a sentence or two"),
       }),
     )
+    .superRefine(noRepeats((s) => s.title, "step titles"))
     .default([]),
   faq: z
     .array(
@@ -179,6 +198,7 @@ const pageSeedSchema = z.object({
         answer: text("Each FAQ needs an answer"),
       }),
     )
+    .superRefine(noRepeats((f) => f.question, "FAQ questions"))
     .default([]),
   /** Short titled points shown as a row: values, how we market a home, and so on. */
   highlightsHeading: z.string().optional(),
@@ -189,6 +209,7 @@ const pageSeedSchema = z.object({
         body: text("Each highlight needs a sentence or two"),
       }),
     )
+    .superRefine(noRepeats((h) => h.title, "highlight titles"))
     .default([]),
   /** Press and print mentions. Add a link when there is one. */
   press: z

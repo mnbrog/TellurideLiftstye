@@ -56,7 +56,10 @@ export function MortgageCalculator({
       <div className="grid content-start gap-5">
         {editablePrice ? (
           <div className="lead-field">
-            <label htmlFor={`${id}-price`}>Home price</label>
+            <label htmlFor={`${id}-price`} className="flex justify-between">
+              <span>Home price</span>
+              <span className="font-normal text-muted tabular-nums">{usd.format(price)}</span>
+            </label>
             <input
               id={`${id}-price`}
               type="number"

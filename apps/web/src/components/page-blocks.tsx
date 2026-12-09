@@ -39,7 +39,7 @@ export function PhotoHero({
       <Photo photo={photo} sizes="100vw" priority imgClassName="animate-settle" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/20"
+        className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/25"
       />
       <Container className="relative pt-36 pb-14 md:pb-20">
         {eyebrow ? (

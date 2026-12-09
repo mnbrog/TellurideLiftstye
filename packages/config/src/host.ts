@@ -3,9 +3,12 @@
  *
  * Order:
  *  1. Standalone mode: TENANT_DEFAULT names the only tenant this deployment serves.
- *  2. Outside production, `?tenant=<slug>` switches tenants for local work.
+ *  2. Where switching is allowed (local work and Vercel preview deployments),
+ *     `?tenant=<slug>` picks a tenant. The proxy remembers it in a cookie.
  *  3. Shared mode: the host is looked up in TENANT_DOMAINS, then in each tenant's `domains`.
- *  4. `<slug>.localhost` for local work.
+ *  4. `<slug>.<base>` for each base in TENANT_WILDCARD_DOMAINS (a wildcard preview domain).
+ *  5. `<slug>.localhost` for local work.
+ *  6. Where switching is allowed, the tenant remembered in the cookie.
  */
 
 export interface ResolveInput {
@@ -14,8 +17,14 @@ export interface ResolveInput {
   env: {
     TENANT_DEFAULT?: string;
     TENANT_DOMAINS?: string;
+    /** Comma-separated base domains: `<slug>.<base>` serves that tenant. */
+    TENANT_WILDCARD_DOMAINS?: string;
     NODE_ENV?: string;
+    /** Set by Vercel: "production", "preview" or "development". */
+    VERCEL_ENV?: string;
   };
+  /** The tenant remembered from an earlier `?tenant=` (cookie). */
+  cookieTenant?: string | null;
   /** Known tenants and their configured production domains. */
   tenants: ReadonlyArray<{ slug: string; domains: readonly string[] }>;
 }
@@ -24,7 +33,7 @@ export type ResolveResult =
   | {
       slug: string;
       mode: "standalone" | "shared";
-      via: "default" | "query" | "domain" | "localhost";
+      via: "default" | "query" | "domain" | "wildcard" | "localhost" | "cookie";
     }
   | { slug: null; mode: "standalone" | "shared"; reason: string };
 
@@ -53,6 +62,29 @@ export function parseTenantDomains(value: string | undefined): Map<string, strin
   return map;
 }
 
+/** Cookie the proxy sets after `?tenant=`, so links keep the chosen tenant. */
+export const TENANT_COOKIE = "tenant";
+
+/**
+ * Whether `?tenant=` may switch tenants: in local work, and on Vercel preview
+ * deployments (which Vercel puts behind its own login by default). Never on
+ * a production deployment.
+ */
+export function tenantSwitchingAllowed(env: { NODE_ENV?: string; VERCEL_ENV?: string }): boolean {
+  if (env.VERCEL_ENV === "preview") return true;
+  if (env.VERCEL_ENV === "production") return false;
+  return env.NODE_ENV !== "production";
+}
+
+/** Parses "a.com, b.com" into normalized base domains. */
+export function parseWildcardDomains(value: string | undefined): string[] {
+  if (!value) return [];
+  return value
+    .split(",")
+    .map((d) => normalizeHost(d.trim().replace(/^\*\./, "")))
+    .filter(Boolean);
+}
+
 export function resolveTenant(input: ResolveInput): ResolveResult {
   const known = new Set(input.tenants.map((t) => t.slug));
   const standalone = input.env.TENANT_DEFAULT?.trim();
@@ -67,9 +99,9 @@ export function resolveTenant(input: ResolveInput): ResolveResult {
         };
   }
 
-  const isProduction = input.env.NODE_ENV === "production";
+  const canSwitch = tenantSwitchingAllowed(input.env);
   const query = input.searchTenant?.trim();
-  if (!isProduction && query && known.has(query)) {
+  if (canSwitch && query && known.has(query)) {
     return { slug: query, mode: "shared", via: "query" };
   }
 
@@ -83,9 +115,21 @@ export function resolveTenant(input: ResolveInput): ResolveResult {
     }
   }
 
+  for (const base of parseWildcardDomains(input.env.TENANT_WILDCARD_DOMAINS)) {
+    if (host.endsWith(`.${base}`)) {
+      const sub = host.slice(0, -(base.length + 1));
+      if (known.has(sub)) return { slug: sub, mode: "shared", via: "wildcard" };
+    }
+  }
+
   if (host.endsWith(".localhost")) {
     const sub = host.slice(0, -".localhost".length);
     if (known.has(sub)) return { slug: sub, mode: "shared", via: "localhost" };
+  }
+
+  const remembered = input.cookieTenant?.trim();
+  if (canSwitch && remembered && known.has(remembered)) {
+    return { slug: remembered, mode: "shared", via: "cookie" };
   }
 
   return { slug: null, mode: "shared", reason: `No site is set up for "${host || "(no host)"}"` };

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { normalizeHost, parseTenantDomains, resolveTenant } from "../src/host.ts";
+import {
+  normalizeHost,
+  parseTenantDomains,
+  parseWildcardDomains,
+  resolveTenant,
+  tenantSwitchingAllowed,
+} from "../src/host.ts";
 
 const tenants = [
   { slug: "jw-group", domains: ["telluridelifestyle.com"] },
@@ -77,5 +83,72 @@ describe("resolveTenant", () => {
   it("unknown hosts resolve to no tenant", () => {
     const r = resolveTenant({ host: "evil.example", env: {}, tenants });
     expect(r.slug).toBeNull();
+  });
+
+  it("TENANT_WILDCARD_DOMAINS serves <slug>.<base>, one label deep, known slugs only", () => {
+    const env = {
+      TENANT_WILDCARD_DOMAINS: "*.sites.example.com, other.dev",
+      NODE_ENV: "production",
+    };
+    expect(resolveTenant({ host: "jw-group.sites.example.com", env, tenants })).toMatchObject({
+      slug: "jw-group",
+      via: "wildcard",
+    });
+    expect(resolveTenant({ host: "ouray-demo.other.dev:443", env, tenants }).slug).toBe(
+      "ouray-demo",
+    );
+    expect(resolveTenant({ host: "ghost.sites.example.com", env, tenants }).slug).toBeNull();
+    expect(resolveTenant({ host: "a.jw-group.sites.example.com", env, tenants }).slug).toBeNull();
+    expect(resolveTenant({ host: "sites.example.com", env, tenants }).slug).toBeNull();
+    expect(resolveTenant({ host: "jw-group.example.com", env, tenants }).slug).toBeNull();
+  });
+
+  it("?tenant= and the remembered cookie work on Vercel previews, not production", () => {
+    const base = { host: "realtor-sites-git-x.vercel.app", searchTenant: "ouray-demo", tenants };
+    expect(
+      resolveTenant({ ...base, env: { NODE_ENV: "production", VERCEL_ENV: "preview" } }),
+    ).toMatchObject({ slug: "ouray-demo", via: "query" });
+    expect(
+      resolveTenant({ ...base, env: { NODE_ENV: "production", VERCEL_ENV: "production" } }).slug,
+    ).toBeNull();
+
+    const later = { host: base.host, cookieTenant: "jw-group", tenants };
+    expect(
+      resolveTenant({ ...later, env: { NODE_ENV: "production", VERCEL_ENV: "preview" } }),
+    ).toMatchObject({ slug: "jw-group", via: "cookie" });
+    expect(
+      resolveTenant({ ...later, env: { NODE_ENV: "production", VERCEL_ENV: "production" } }).slug,
+    ).toBeNull();
+    expect(resolveTenant({ ...later, env: { NODE_ENV: "production" } }).slug).toBeNull();
+  });
+
+  it("a real domain wins over the remembered cookie", () => {
+    const r = resolveTenant({
+      host: "telluridelifestyle.com",
+      cookieTenant: "ouray-demo",
+      env: { NODE_ENV: "development" },
+      tenants,
+    });
+    expect(r).toMatchObject({ slug: "jw-group", via: "domain" });
+  });
+});
+
+describe("tenantSwitchingAllowed", () => {
+  it("allows local work and Vercel previews only", () => {
+    expect(tenantSwitchingAllowed({ NODE_ENV: "development" })).toBe(true);
+    expect(tenantSwitchingAllowed({ NODE_ENV: "production" })).toBe(false);
+    expect(tenantSwitchingAllowed({ NODE_ENV: "production", VERCEL_ENV: "preview" })).toBe(true);
+    expect(tenantSwitchingAllowed({ NODE_ENV: "development", VERCEL_ENV: "production" })).toBe(
+      false,
+    );
+  });
+});
+
+describe("parseWildcardDomains", () => {
+  it("accepts bare or *. bases and normalizes them", () => {
+    expect(parseWildcardDomains(" *.Sites.Example.com , other.dev,, ")).toEqual([
+      "sites.example.com",
+      "other.dev",
+    ]);
   });
 });

@@ -51,6 +51,6 @@ left before launch.
 
 ## 5. Go live
 
-- [ ] Point DNS at the deployment
+- [ ] Add the domain in Vercel and point DNS at it ([DEPLOY.md](DEPLOY.md), step 5)
 - [ ] Invite the realtor to `/admin` (M3)
 - [ ] `pnpm check:realtor <slug>` shows nothing left before launch

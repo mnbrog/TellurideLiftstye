@@ -113,7 +113,9 @@ point DNS, invite the realtor to `/admin`.
 ### Two deploy modes, one codebase
 
 - **Shared:** one deployment serves many realtors. Middleware maps the host to a
-  tenant from `TENANT_DOMAINS` (`telluridelifestyle.com=jw-group,…`). Cheapest to
+  tenant from `TENANT_DOMAINS` (`telluridelifestyle.com=jw-group,…`), each
+  config's `domains`, or a wildcard platform domain (`<slug>.<base>` via
+  `TENANT_WILDCARD_DOMAINS`). Vercel setup is in [DEPLOY.md](DEPLOY.md). Cheapest to
   run, and every update reaches everyone at once.
 - **Standalone:** a realtor gets their own Vercel project and database, built
   from the same repo with `TENANT_DEFAULT=<slug>`. Their data is fully separate,

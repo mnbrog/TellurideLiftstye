@@ -862,3 +862,22 @@ html[data-scrolled] .site-header[data-overlay] .header-call {
     outline-offset: 4px;
   }
 }
+
+/* ------------------------------------------------------------- monogram */
+
+@layer components {
+  /* Stands in for a headshot until one arrives. */
+  .monogram {
+    background:
+      radial-gradient(
+        120% 90% at 85% 10%,
+        color-mix(in oklab, var(--color-paper) 55%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        165deg,
+        var(--color-sunken),
+        color-mix(in oklab, var(--color-stone) 55%, var(--color-sunken))
+      );
+  }
+}

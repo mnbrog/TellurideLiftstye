@@ -131,3 +131,28 @@ test.describe("areas", () => {
     expect(res.status()).toBe(404);
   });
 });
+
+test.describe("team", () => {
+  test("the team page links to each profile, with contact and a form", async ({ page }) => {
+    await page.goto(`${jw}/team`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "The people you will work with",
+    );
+    expect(await page.locator("main article").count()).toBe(6);
+
+    await page.getByRole("link", { name: "Ben Jackson" }).click();
+    await expect(page).toHaveURL(/\/team\/ben-jackson$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ben Jackson");
+    await expect(page.getByText("FA040006150")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Talk to Ben" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Send to Ben" })).toBeVisible();
+    await expect(page.getByTestId("listing-attribution").first()).toBeAttached();
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ld.map((t) => JSON.parse(t)["@type"])).toContain("Person");
+  });
+
+  test("an unknown team member is a 404", async ({ request }) => {
+    const res = await request.get("http://127.0.0.1:3100/team/nobody");
+    expect(res.status()).toBe(404);
+  });
+});

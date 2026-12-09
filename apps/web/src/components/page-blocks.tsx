@@ -287,8 +287,10 @@ export function ContactBand({
   body,
   slug,
   action = { href: "/contact", label: "Send us a note" },
+  id,
   children,
 }: {
+  id?: string;
   config: TenantConfig;
   title: ReactNode;
   body: ReactNode;
@@ -297,7 +299,10 @@ export function ContactBand({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative isolate mt-section overflow-hidden bg-ink text-paper">
+    <section
+      id={id}
+      className="relative isolate mt-section scroll-mt-20 overflow-hidden bg-ink text-paper"
+    >
       <RidgeArt
         seed={`${slug}-band`}
         className="absolute inset-x-0 bottom-0 -z-10 h-40 w-full opacity-60 md:h-56"

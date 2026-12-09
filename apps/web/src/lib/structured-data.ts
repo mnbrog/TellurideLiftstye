@@ -54,6 +54,15 @@ export function personJsonLd(member: TeamMember, origin: string): Json {
     url: abs(origin, `/team/${member.slug}`),
     ...(member.phone ? { telephone: member.phone } : {}),
     ...(member.email ? { email: member.email } : {}),
+    ...(member.license
+      ? {
+          hasCredential: {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "Real estate license",
+            identifier: member.license,
+          },
+        }
+      : {}),
     worksFor: { "@id": abs(origin, "/#agent") },
   };
 }

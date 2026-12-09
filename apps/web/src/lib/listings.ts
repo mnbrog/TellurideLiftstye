@@ -97,3 +97,29 @@ export function similarListings(
     Math.abs(Math.log(l.price / listing.price));
   return pool.sort((a, b) => score(a) - score(b)).slice(0, count);
 }
+
+/** A person's name reduced for matching: no quoted nickname, accents, case or punctuation. */
+export function agentNameKey(name: string): string {
+  return name
+    .replace(/["“”][^"“”]*["“”]/g, " ")
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z\s]/g, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .join(" ");
+}
+
+/**
+ * Active listings where this person is the listing agent, matched by name
+ * (with or without a quoted nickname). The MLS agent id replaces the name
+ * match when the live feed lands in M1.
+ */
+export function listingsByAgent(tenant: Tenant, name: string, count = 6): PublicListing[] {
+  const key = agentNameKey(name);
+  return listingSource(tenant)
+    .search({}, "newest", { perPage: 1000 })
+    .listings.filter((l) => l.listAgent != null && agentNameKey(l.listAgent) === key)
+    .slice(0, count);
+}

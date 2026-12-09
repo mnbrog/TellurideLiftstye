@@ -11,9 +11,11 @@ import jwAreas from "../../../tenants/jw-group/seed/areas.json";
 import jwHome from "../../../tenants/jw-group/seed/home.json";
 import jwPages from "../../../tenants/jw-group/seed/pages.json";
 import jwTeam from "../../../tenants/jw-group/seed/team.json";
-import { listingSource } from "@/lib/listings";
+import { callName } from "@/lib/format";
+import { agentNameKey, listingSource, listingsByAgent } from "@/lib/listings";
+import { personJsonLd } from "@/lib/structured-data";
 import { marketSnapshot } from "@/lib/market";
-import { buildTenant, nearbyAreas } from "@/lib/tenant-model";
+import { buildTenant, getMember, nearbyAreas } from "@/lib/tenant-model";
 
 const tenant = buildTenant({
   config: tenantConfigSchema.parse(jwConfig),
@@ -100,5 +102,45 @@ describe("page content", () => {
     expect(tenant.pages?.about.press.length).toBeGreaterThan(0);
     expect(tenant.pages?.buying.sections.map((s) => s.heading)).toContain("Buying a second home");
     expect(tenant.pages?.selling.highlights.length).toBe(4);
+  });
+});
+
+describe("team", () => {
+  it("gives every member a unique slug that finds them", () => {
+    const slugs = tenant.team.map((m) => m.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const m of tenant.team) expect(getMember(tenant, m.slug)).toBe(m);
+    expect(getMember(tenant, "nobody")).toBeUndefined();
+  });
+
+  it("uses a nickname as the call name when there is one", () => {
+    expect(callName("Andrew “Drufur” Williamson")).toBe("Drufur");
+    expect(callName('Andrew "Drufur" Williamson')).toBe("Drufur");
+    expect(callName("Ben Jackson")).toBe("Ben");
+  });
+
+  it("matches MLS agent names with or without a nickname", () => {
+    expect(agentNameKey("Andrew “Drufur” Williamson")).toBe("andrew williamson");
+    expect(agentNameKey("ANDREW WILLIAMSON")).toBe("andrew williamson");
+    expect(agentNameKey("José  O'Neil")).toBe("jose oneil");
+  });
+
+  it("finds a member's own listings and nothing for someone with none", () => {
+    const source = listingSource(tenant);
+    const sample = source.all()[0]!;
+    expect(sample.listAgent).toBeTruthy();
+    expect(listingsByAgent(tenant, sample.listAgent!).length).toBeGreaterThan(0);
+    expect(listingsByAgent(tenant, "Ben Jackson")).toEqual([]);
+  });
+
+  it("describes a member as a Person with their license", () => {
+    const ben = tenant.team[0]!;
+    const ld = personJsonLd(ben, "https://example.com");
+    expect(ld).toMatchObject({
+      "@type": "Person",
+      name: ben.name,
+      url: `https://example.com/team/${ben.slug}`,
+      hasCredential: { identifier: ben.license },
+    });
   });
 });

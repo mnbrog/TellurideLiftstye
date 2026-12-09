@@ -7,7 +7,7 @@ const standalone = "http://localhost:3101";
  * Nav pages still being built in this milestone. Prefetching them 404s; each
  * one comes off this list as its page lands.
  */
-const NOT_BUILT_YET = ["/buying", "/selling", "/team", "/about", "/contact"];
+const NOT_BUILT_YET = ["/buying", "/selling", "/about", "/contact"];
 const isPendingRoute = (text: string) =>
   NOT_BUILT_YET.some((r) => text.includes(`:3100${r}?_rsc=`) || text.includes(`:3101${r}?_rsc=`));
 

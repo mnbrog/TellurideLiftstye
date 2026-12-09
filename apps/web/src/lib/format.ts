@@ -16,6 +16,12 @@ export function initials(name: string): string {
   return (first + last).toUpperCase();
 }
 
+/** What people call someone: the quoted nickname if there is one, else the first name. */
+export function callName(name: string): string {
+  const nick = /["“]([^"“”]+)["”]/.exec(name)?.[1]?.trim();
+  return nick || name.trim().split(/\s+/)[0] || name;
+}
+
 /** URL slug from a name: `Andrew “Drufur” Williamson` → "andrew-drufur-williamson". */
 export function slugify(text: string): string {
   return text

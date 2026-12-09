@@ -1,0 +1,21 @@
+{
+  "hero": {
+    "heading": "Homes for sale in Ouray",
+    "subheading": "Every listing in Ouray, Ridgway and Log Hill Mesa, updated through the day, with a local team to call."
+  },
+  "intro": "Ouray Demo Realty helps people buy and sell homes in Ouray and nearby. Tell us what you're looking for and we'll send you the homes that fit.",
+  "services": [
+    {
+      "title": "Every listing, kept current",
+      "body": "Search every home for sale in Ouray, Ridgway and Log Hill Mesa. Listings come straight from the MLS and update through the day."
+    },
+    {
+      "title": "People who live here",
+      "body": "We know Ouray street by street, and we'll tell you plainly what a home is worth and what comes with it."
+    },
+    {
+      "title": "One call away",
+      "body": "Ask about a listing, book a showing or get a value for your home. A person answers, not a form."
+    }
+  ]
+}

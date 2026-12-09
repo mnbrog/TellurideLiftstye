@@ -1,0 +1,97 @@
+{
+  "about": {
+    "eyebrow": "About",
+    "title": "A local team in Ouray",
+    "lede": "Ouray Demo Realty helps people buy and sell homes in Ouray, Ridgway and Log Hill Mesa. We live here, we know the market street by street, and we answer the phone.",
+    "sections": [
+      {
+        "heading": "How we work",
+        "body": [
+          "We start by listening: what you want from Ouray, your timing, and what matters most in a home. Then we tell you plainly how the market looks for it.",
+          "You get one team from the first showing to the closing table, and after it."
+        ]
+      },
+      {
+        "heading": "What we know",
+        "body": [
+          "Every neighborhood has its own rules, prices and seasons. We know which streets get the morning sun, which roads close in winter and what the last few homes sold for."
+        ]
+      }
+    ]
+  },
+  "buying": {
+    "eyebrow": "Buying",
+    "title": "Buying a home in Ouray",
+    "lede": "A clear path from first search to keys in hand, with a local team that knows what's behind every listing.",
+    "steps": [
+      {
+        "title": "Talk it through",
+        "body": "Tell us what you want, your budget and your timing. We'll explain how the market looks for it today."
+      },
+      {
+        "title": "Get ready to buy",
+        "body": "Line up financing or proof of funds so you can move when the right home comes along."
+      },
+      {
+        "title": "See the homes",
+        "body": "We set up a saved search, preview homes for you and walk through the ones worth your time, in person or by video."
+      },
+      {
+        "title": "Make an offer",
+        "body": "We look at recent sales, advise on price and terms, and negotiate on your behalf."
+      },
+      {
+        "title": "Inspect and close",
+        "body": "We coordinate inspections, title, the appraisal and the closing, and keep you up to date at every step."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Do I pay to work with a buyer's agent?",
+        "answer": "How a buyer's agent is paid is agreed in writing before you tour homes. We'll explain the options and put them in a written agreement."
+      },
+      {
+        "question": "Can I buy from out of town?",
+        "answer": "Yes. Many of our clients buy remotely, with video tours, electronic signatures and a remote closing."
+      }
+    ]
+  },
+  "selling": {
+    "eyebrow": "Selling",
+    "title": "Selling your home in Ouray",
+    "lede": "A pricing plan built on real sales, presentation that does the home justice, and steady communication until it closes.",
+    "steps": [
+      {
+        "title": "Value the home",
+        "body": "We walk the home with you and compare it with recent sales to set a price the market will support."
+      },
+      {
+        "title": "Prepare it",
+        "body": "We suggest the few repairs and touches that are worth doing, and leave the rest."
+      },
+      {
+        "title": "Present it",
+        "body": "Professional photography, a clear description and a listing on the MLS and across the web."
+      },
+      {
+        "title": "Negotiate",
+        "body": "We review every offer with you, explain the terms and negotiate for the best overall result."
+      },
+      {
+        "title": "Close",
+        "body": "We manage inspections, the appraisal and paperwork through to closing day."
+      }
+    ],
+    "faq": [
+      {
+        "question": "What is my home worth?",
+        "answer": "Ask us for a free valuation. We compare your home with recent sales nearby and explain the range."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Talk to us",
+    "lede": "Ask about a home, book a showing or get a value for yours. A person on the team will answer, usually the same day."
+  }
+}

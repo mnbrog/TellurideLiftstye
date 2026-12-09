@@ -1,0 +1,240 @@
+[
+  {
+    "slug": "telluride",
+    "tagline": "The town in the box canyon",
+    "summary": "A Victorian mining town turned ski town, with a walkable grid, a National Historic Landmark District and the free gondola at the end of the street.",
+    "body": [
+      "Telluride sits at the closed end of a box canyon, with 13,000-foot peaks on three sides and Bridal Veil Falls at the head of the valley. Gold claims were staked here in 1875 and the town was founded in 1878. Much of what was built then still stands: brick storefronts on Colorado Avenue, painted Victorian houses on the side streets, and a grid small enough to cross on foot in fifteen minutes.",
+      "Life here runs on foot and by gondola. The free gondola leaves from the edge of town for the ski area and Mountain Village, and the river trail runs the length of the valley floor. Homes range from restored miners' cabins and in-town condos to new construction on the few lots left, and the Historic Architecture Review Commission (HARC) reviews most exterior changes, so the town keeps its character."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Historic, walkable, year-round" },
+      { "label": "Homes", "value": "Victorians, condos, new builds" },
+      { "label": "Getting around", "value": "On foot, the free gondola, Galloping Goose bus" },
+      { "label": "Design review", "value": "HARC for most exterior changes" }
+    ],
+    "hero": "telluride-box-canyon",
+    "gallery": ["telluride-street-snow", "telluride-main-street-summer", "telluride-from-above"]
+  },
+  {
+    "slug": "mountain-village-core",
+    "tagline": "A car-free village at 9,500 feet",
+    "summary": "Hotels, condos and ski-in, ski-out homes around a pedestrian village, linked to Telluride by the free gondola.",
+    "body": [
+      "Mountain Village was incorporated in 1995 and built around a pedestrian core at about 9,500 feet. Its plazas hold hotels, condos, restaurants, an ice rink in winter and the gondola stations, with lifts a few steps from the door.",
+      "Most homes in the core are condos and residences with hotel-style services, many of them ski-in, ski-out. Owners come for the convenience: skis on in the morning, dinner in town by gondola in the evening, no car needed for either."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Pedestrian village, resort services" },
+      { "label": "Homes", "value": "Condos, residences, ski-in ski-out" },
+      { "label": "Getting around", "value": "On foot and by the free gondola" },
+      { "label": "Incorporated", "value": "1995" }
+    ],
+    "hero": "gondola-over-town",
+    "gallery": ["gondola-autumn", "mountain-village-autumn", "snowy-forest"]
+  },
+  {
+    "slug": "mountain-village",
+    "tagline": "Space, privacy and the slopes outside",
+    "summary": "Larger homes on wooded lots around the ski area and golf course, with Dial-A-Ride to the gondola.",
+    "body": [
+      "Outside the core, Mountain Village spreads across the slopes in neighborhoods of larger homes on wooded lots. Many back onto ski runs or the golf course, and the views reach the Wilson Range and the peaks above Telluride.",
+      "A master homeowners' association runs the roads and services, including Dial-A-Ride, which picks residents up at home and takes them to the gondola. It's the part of the area most suited to a large house with room for guests."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Quiet, wooded, close to the lifts" },
+      { "label": "Homes", "value": "Larger single-family homes, lots" },
+      { "label": "Getting around", "value": "Dial-A-Ride to the gondola" },
+      { "label": "Nearby", "value": "Golf course and ski runs" }
+    ],
+    "hero": "aspen-over-village",
+    "gallery": ["aspens-and-peaks", "village-road-autumn", "winter-peaks-spruce"]
+  },
+  {
+    "slug": "east-telluride-valley",
+    "tagline": "Toward the falls",
+    "summary": "Large lots east of town toward Bridal Veil Falls, with looser design rules than the historic district.",
+    "body": [
+      "East of town the valley narrows toward Bridal Veil Falls, the tallest free-falling waterfall in Colorado. Here the lots are larger and the design rules looser than in the historic district, which suits buyers who want to build.",
+      "Town is a short drive or a ride along the valley floor, and trailheads for some of the area's best-known hikes start nearby."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Open, close to the trailheads" },
+      { "label": "Homes", "value": "Larger lots, newer homes" },
+      { "label": "Getting around", "value": "Short drive or ride to town" },
+      { "label": "Nearby", "value": "Bridal Veil Falls" }
+    ],
+    "hero": "bridal-veil-falls",
+    "gallery": ["bridal-veil-autumn", "valley-hikers", "mountain-meadow-trail"]
+  },
+  {
+    "slug": "lawson-hill",
+    "tagline": "A neighborhood with everything nearby",
+    "summary": "A mixed-use neighborhood built from 1992, with many deed-restricted homes, transit, services and fields.",
+    "body": [
+      "Lawson Hill was developed from 1992 a few miles west of town, where the valley opens out. It mixes homes, workshops, offices and services, including a brewery and playing fields, and is on the regional bus line.",
+      "Many homes here are deed-restricted, which means they have to be lived in by people who work in the county and may have price caps. Ask us how the rules apply before you look: they differ from home to home."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Mixed-use, year-round" },
+      { "label": "Homes", "value": "Townhomes, condos, deed-restricted units" },
+      { "label": "Getting around", "value": "Bus to town and Mountain Village" },
+      { "label": "Note", "value": "Check each home's deed restrictions" }
+    ],
+    "hero": "valley-floor-road",
+    "gallery": ["highway-into-mountains", "winter-peaks-spruce", "wilson-range-snow"]
+  },
+  {
+    "slug": "aldasoro-gray-head-airport",
+    "tagline": "Big lots and the Wilson Range",
+    "summary": "Large parcels on the mesa near the airport, with trails and long views of the Wilson Range.",
+    "body": [
+      "The mesa above the valley holds three distinct neighborhoods. Aldasoro has large homes on wooded lots. Gray Head covers 885 acres with 35-acre minimum parcels, trails and protected open space. Around the Telluride Regional Airport, at 9,078 feet, homes look straight across at the Wilson Range.",
+      "The airport has commercial service from Denver, which makes the mesa practical for owners who come and go. Town is a short drive down the hill."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Private, open, big views" },
+      { "label": "Homes", "value": "Estates on large parcels" },
+      { "label": "Lot sizes", "value": "Gray Head: 35 acres and up" },
+      { "label": "Airport", "value": "9,078 ft, service from Denver" }
+    ],
+    "hero": "wilson-range-snow",
+    "gallery": ["wilson-peak-aspens", "village-road-autumn", "aspens-and-peaks"]
+  },
+  {
+    "slug": "wilson-mesa",
+    "tagline": "Ranch country under Wilson Peak",
+    "summary": "Ranch properties and retreats on open land below Wilson Peak, west of town.",
+    "body": [
+      "Wilson Mesa is ranch country: hay meadows, aspen groves and wide parcels below Wilson Peak, one of the best-known summits in the San Juans. Homes here are retreats more than town houses, with space for horses, barns and long driveways.",
+      "Roads on the mesa can be gravel and some are slow in winter, so ask us about access to any property you like."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Ranch land, quiet, open" },
+      { "label": "Homes", "value": "Ranches and retreats" },
+      { "label": "Views", "value": "Wilson Peak and the Wilson Range" },
+      { "label": "Note", "value": "Check winter road access" }
+    ],
+    "hero": "wilson-peak-aspens",
+    "gallery": ["wilson-range-snow", "aspens-and-peaks", "high-country-autumn"]
+  },
+  {
+    "slug": "turkey-creek",
+    "tagline": "The Ski Ranches and The Preserve",
+    "summary": "Neighborhoods among aspen and spruce on Turkey Creek Mesa, including the Ski Ranches and The Preserve.",
+    "body": [
+      "Turkey Creek Mesa sits west of Mountain Village and holds several established neighborhoods, the Telluride Ski Ranches and The Preserve among them. Homes are spread through aspen and spruce, many with views back to the ski area.",
+      "It's a good fit for buyers who want a full-time mountain home with room to spread out, a short drive from the lifts."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Wooded, residential" },
+      { "label": "Homes", "value": "Single-family homes on acreage" },
+      { "label": "Neighborhoods", "value": "Ski Ranches, The Preserve" },
+      { "label": "Getting around", "value": "Short drive to the lifts" }
+    ],
+    "hero": "aspens-and-peaks",
+    "gallery": ["wilson-peak-aspens", "aspen-over-village", "snowy-forest"]
+  },
+  {
+    "slug": "placerville-sawpit",
+    "tagline": "Down the river, a little warmer",
+    "summary": "Small river communities down valley on the San Miguel, lower and milder than town.",
+    "body": [
+      "Placerville and Sawpit sit along the San Miguel River below Telluride, where the canyon walls turn red and the elevation drops by more than a thousand feet. Winters are a little milder and the snow leaves earlier.",
+      "Homes range from river cabins to newer houses on acreage, and prices are often lower than up valley. Telluride is a scenic drive up the river."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Rural, riverside" },
+      { "label": "Homes", "value": "Cabins, homes on acreage" },
+      { "label": "Climate", "value": "Lower and milder than town" },
+      { "label": "Getting around", "value": "Drive up the river to town" }
+    ],
+    "hero": "highway-into-mountains",
+    "gallery": ["valley-floor-road", "mountain-meadow-trail", "canyon-overlook"]
+  },
+  {
+    "slug": "ophir-valley",
+    "tagline": "A high valley south of town",
+    "summary": "A small, high-alpine valley south of Telluride, surrounded by peaks.",
+    "body": [
+      "Ophir is a tiny town in a high valley south of Telluride, ringed by peaks and close to Lizard Head Pass. It's quiet, very snowy in winter and green in summer.",
+      "Homes are few and mostly cabins and custom houses. Buyers come for the silence and the backcountry at the door."
+    ],
+    "facts": [
+      { "label": "Character", "value": "High, quiet, alpine" },
+      { "label": "Homes", "value": "Cabins and custom homes" },
+      { "label": "Nearby", "value": "Lizard Head Pass" },
+      { "label": "Note", "value": "Heavy winter snow" }
+    ],
+    "hero": "lizard-head-sunrise",
+    "gallery": ["alpine-valley-cabin", "green-basin", "sneffels-monochrome"]
+  },
+  {
+    "slug": "norwood",
+    "tagline": "Wide open on Wrights Mesa",
+    "summary": "A ranching town on Wrights Mesa to the west, with land, room and lower prices.",
+    "body": [
+      "Norwood sits on Wrights Mesa to the west of Telluride, among hay fields and ranches with the San Juans and the La Sals on the horizon. It's a working town with its own school, shops and community events.",
+      "Buyers come for land and space: homes on acreage, ranch parcels and building lots, usually at lower prices than up valley."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Ranching town, open land" },
+      { "label": "Homes", "value": "Homes on acreage, ranch land" },
+      { "label": "Views", "value": "San Juans and La Sals" },
+      { "label": "Getting around", "value": "Drive to Telluride" }
+    ],
+    "hero": "mountain-meadow-trail",
+    "gallery": ["valley-floor-road", "ridge-panorama", "high-country-autumn"]
+  },
+  {
+    "slug": "ridgway",
+    "tagline": "Over the Dallas Divide",
+    "summary": "A creative small town north over the Dallas Divide, close to the state park and the reservoir.",
+    "body": [
+      "Ridgway lies north of Telluride over the Dallas Divide, at the foot of the Sneffels Range. It's a small, year-round town with galleries, restaurants and a town park, and Ridgway State Park and its reservoir are just north.",
+      "Many buyers who work from home or split time with Telluride choose Ridgway for its lower elevation, sunnier winters and easier drive to Montrose's airport."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Year-round small town" },
+      { "label": "Homes", "value": "In-town homes, acreage nearby" },
+      { "label": "Nearby", "value": "Ridgway State Park" },
+      { "label": "Getting around", "value": "Drive over the Dallas Divide" }
+    ],
+    "hero": "canyon-overlook",
+    "gallery": ["ridge-panorama", "peak-and-cloud", "forest-slope"]
+  },
+  {
+    "slug": "log-hill-mesa",
+    "tagline": "The Sneffels Range from the porch",
+    "summary": "Homes on large wooded lots above Ridgway, with views of the Sneffels Range and a golf club nearby.",
+    "body": [
+      "Log Hill Mesa rises above Ridgway, with homes on large lots among pinon and ponderosa pine. Many face the Sneffels Range, one of the most photographed skylines in Colorado.",
+      "The Divide Ranch golf course is on the mesa, and Ridgway's shops and restaurants are a short drive down the hill."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Wooded, quiet, big views" },
+      { "label": "Homes", "value": "Single-family homes on large lots" },
+      { "label": "Views", "value": "The Sneffels Range" },
+      { "label": "Nearby", "value": "Ridgway and the Divide Ranch course" }
+    ],
+    "hero": "ridge-panorama",
+    "gallery": ["sneffels-monochrome", "peak-and-cloud", "canyon-overlook"]
+  },
+  {
+    "slug": "ouray",
+    "tagline": "Hot springs and red peaks",
+    "summary": "A Victorian mountain town in a steep canyon, known for its hot springs, ice climbing and the Million Dollar Highway.",
+    "body": [
+      "Ouray fills a narrow canyon walled by red and grey peaks, with Victorian buildings along Main Street and hot springs pools at the edge of town. Winter brings the ice park; summer brings jeep roads into the high basins.",
+      "Homes range from historic houses in town to cabins up the canyon. It's a popular choice for second homes, and the Million Dollar Highway runs south over Red Mountain Pass toward Silverton."
+    ],
+    "facts": [
+      { "label": "Character", "value": "Historic canyon town" },
+      { "label": "Homes", "value": "Victorians, cabins, condos" },
+      { "label": "Known for", "value": "Hot springs, ice climbing" },
+      { "label": "Nearby", "value": "Red Mountain Pass" }
+    ],
+    "hero": "red-mountain",
+    "gallery": ["high-country-autumn", "canyon-walls", "green-basin"]
+  }
+]

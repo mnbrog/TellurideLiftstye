@@ -8,9 +8,26 @@ same code. MLS listings come in over the RESO Web API, and AI suggestions
 
 The first realtor is **JW Group** (Telluride, CO), replacing telluridelifestyle.com.
 
-**Status:** planning. The MVP is milestones M0 to M3. Read these first:
+**Status:** M0 (scaffold and realtor template) is built; M1 (data) is next.
+The MVP is milestones M0 to M3.
+
+## Quick start
+
+```sh
+pnpm install
+pnpm dev            # then open http://jw-group.localhost:3000 or http://ouray-demo.localhost:3000
+pnpm test           # unit tests
+pnpm e2e            # build, then Playwright on both deploy modes
+pnpm new-realtor    # set up another realtor (see docs/NEW_REALTOR.md)
+```
+
+No credentials are needed: every realtor runs on sample data until its MLS
+env vars are set (see `.env.example`).
+
+## Read these first
 
 - [`docs/PLAN.md`](docs/PLAN.md): realtor setup, the realtor editor, architecture, data model, routes, milestones, assumptions
+- [`docs/NEW_REALTOR.md`](docs/NEW_REALTOR.md): the one-page checklist for setting up a realtor
 - [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md): what's needed from the team
 - [`docs/existing-site/AUDIT.md`](docs/existing-site/AUDIT.md): audit of JW Group's current site and how this build improves on it
 - [`docs/existing-site/CONTENT_BRIEF.md`](docs/existing-site/CONTENT_BRIEF.md): brand facts, team, areas and compliance text, for the build

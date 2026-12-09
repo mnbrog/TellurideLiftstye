@@ -1,0 +1,104 @@
+import { describe, expect, it } from "vitest";
+import { normalizeHost, parseTenantDomains, resolveTenant } from "../src/host.ts";
+
+const tenants = [
+  { slug: "jw-group", domains: ["telluridelifestyle.com"] },
+  { slug: "ouray-demo", domains: [] },
+];
+
+describe("normalizeHost", () => {
+  it("lower-cases and strips port, www and a trailing dot", () => {
+    expect(normalizeHost("WWW.TellurideLifestyle.com:443")).toBe("telluridelifestyle.com");
+    expect(normalizeHost("example.com.")).toBe("example.com");
+    expect(normalizeHost("[::1]:3000")).toBe("[::1]");
+    expect(normalizeHost(undefined)).toBe("");
+  });
+});
+
+describe("parseTenantDomains", () => {
+  it("reads host=slug pairs and skips junk", () => {
+    const map = parseTenantDomains(" a.com = one ,, bad, www.B.com=two ");
+    expect([...map]).toEqual([
+      ["a.com", "one"],
+      ["b.com", "two"],
+    ]);
+  });
+});
+
+describe("resolveTenant", () => {
+  it("standalone mode always serves TENANT_DEFAULT, whatever the host", () => {
+    const r = resolveTenant({
+      host: "jw-group.localhost",
+      env: { TENANT_DEFAULT: "ouray-demo" },
+      tenants,
+    });
+    expect(r).toEqual({ slug: "ouray-demo", mode: "standalone", via: "default" });
+  });
+
+  it("standalone mode with an unknown TENANT_DEFAULT says so", () => {
+    const r = resolveTenant({ host: "x", env: { TENANT_DEFAULT: "nope" }, tenants });
+    expect(r.slug).toBeNull();
+    expect(r.mode).toBe("standalone");
+  });
+
+  it("maps configured domains, with or without www", () => {
+    for (const host of ["telluridelifestyle.com", "www.telluridelifestyle.com:443"]) {
+      expect(resolveTenant({ host, env: {}, tenants }).slug).toBe("jw-group");
+    }
+  });
+
+  it("TENANT_DOMAINS adds mappings", () => {
+    const r = resolveTenant({
+      host: "preview.example.com",
+      env: { TENANT_DOMAINS: "preview.example.com=ouray-demo" },
+      tenants,
+    });
+    expect(r).toMatchObject({ slug: "ouray-demo", via: "domain" });
+  });
+
+  it("TENANT_DOMAINS can't point at a tenant that doesn't exist", () => {
+    const r = resolveTenant({ host: "x.com", env: { TENANT_DOMAINS: "x.com=ghost" }, tenants });
+    expect(r.slug).toBeNull();
+  });
+
+  it("serves <slug>.localhost for local work", () => {
+    expect(resolveTenant({ host: "ouray-demo.localhost:3000", env: {}, tenants }).slug).toBe(
+      "ouray-demo",
+    );
+    expect(resolveTenant({ host: "ghost.localhost:3000", env: {}, tenants }).slug).toBeNull();
+  });
+
+  it("?tenant= switches tenants outside production only", () => {
+    const base = { host: "localhost:3000", searchTenant: "jw-group", tenants };
+    expect(resolveTenant({ ...base, env: { NODE_ENV: "development" } }).slug).toBe("jw-group");
+    expect(resolveTenant({ ...base, env: { NODE_ENV: "production" } }).slug).toBeNull();
+  });
+
+  it("unknown hosts resolve to no tenant", () => {
+    const r = resolveTenant({ host: "evil.example", env: {}, tenants });
+    expect(r.slug).toBeNull();
+  });
+
+  it("remembers a ?tenant= pick in a dev cookie, after every host match", () => {
+    const base = { tenants, env: {} };
+    expect(
+      resolveTenant({ ...base, host: "localhost:3000", cookieTenant: "jw-group" }),
+    ).toMatchObject({
+      slug: "jw-group",
+      via: "cookie",
+    });
+    // An explicit host still wins over the cookie.
+    expect(
+      resolveTenant({ ...base, host: "ouray-demo.localhost", cookieTenant: "jw-group" }),
+    ).toMatchObject({ slug: "ouray-demo", via: "localhost" });
+    // Never in production.
+    expect(
+      resolveTenant({
+        tenants,
+        env: { NODE_ENV: "production" },
+        host: "localhost",
+        cookieTenant: "jw-group",
+      }).slug,
+    ).toBeNull();
+  });
+});

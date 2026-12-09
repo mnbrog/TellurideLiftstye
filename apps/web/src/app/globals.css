@@ -1,0 +1,883 @@
+@import "tailwindcss";
+
+/*
+ * Theme tokens come from CSS custom properties set on <html> per tenant
+ * (see packages/themes). Nothing tenant-specific is compiled in here.
+ */
+@theme inline {
+  --color-ink: var(--t-color-ink);
+  --color-accent: var(--t-color-accent);
+  --color-accent-on-ink: var(--t-color-accent-on-ink);
+  --color-paper: var(--t-color-paper);
+  --color-muted: var(--t-color-muted);
+  --color-line: var(--t-color-line);
+  --color-surface: var(--t-color-surface);
+  --color-sunken: var(--t-color-sunken);
+  --color-stone: var(--t-color-stone);
+  --font-heading: var(--t-font-heading);
+  --font-body: var(--t-font-body);
+  --font-serif-italic: var(--font-newsreader-italic), var(--t-font-heading);
+  --radius-theme: var(--t-radius);
+  --spacing-section: var(--t-section-space);
+  --tracking-heading: var(--t-heading-tracking);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Form errors: one shared red that passes AA on light paper. */
+  --color-danger: #a3341f;
+  --color-danger-on-ink: #f2b8a6;
+}
+
+/* In the base layer, so utilities like text-paper win over these defaults. */
+@layer base {
+  :root {
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --color-danger: #a3341f;
+    --color-danger-on-ink: #f2b8a6;
+  }
+
+  html {
+    background: var(--t-color-paper, #fff);
+    color: var(--t-color-ink, #111);
+    font-family: var(--t-font-body, system-ui, sans-serif);
+    -webkit-text-size-adjust: 100%;
+    /* Keeps in-page anchors clear of the fixed header. */
+    scroll-padding-top: 6rem;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--t-font-heading);
+    font-weight: var(--t-heading-weight, 500);
+    text-transform: var(--t-heading-case, none);
+    letter-spacing: var(--t-heading-tracking, normal);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--t-color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  .bg-ink a {
+    color: inherit;
+  }
+
+  /* Prices and stats line up in tables and lists. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  ::selection {
+    background: var(--t-color-accent);
+    color: var(--t-color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--t-color-accent);
+    outline-offset: 3px;
+  }
+
+  /* On dark bands the accent can be too dark to see; use the highlight. */
+  .bg-ink :focus-visible,
+  .site-header[data-overlay] :focus-visible {
+    outline-color: var(--t-color-accent-on-ink);
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------ utilities */
+
+/* Small uppercase label above a heading. */
+@utility eyebrow {
+  font-family: var(--t-font-body);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* The serif's italic, for the odd emphasised word in a heading. */
+@utility serif-italic {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: inherit;
+}
+
+/* Entrance for hero text: a short rise and fade. Off under reduced motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 1s var(--ease-out-soft) both;
+}
+
+/* A slow push-in on hero photos, like a camera settling. */
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+@utility animate-settle {
+  animation: settle 2.4s var(--ease-out-soft) both;
+}
+
+/*
+ * Reveal on scroll with CSS scroll-driven animations: no JavaScript, and
+ * browsers without support simply show the content.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/* Photo zoom inside a card on hover; the card itself doesn't move. */
+@utility zoom-on-hover {
+  transition: transform 1.2s var(--ease-out-soft);
+  :where(.group):hover & {
+    transform: scale(1.035);
+  }
+}
+
+/* ---------------------------------------------------------------- header */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  color: var(--t-color-ink);
+  background: color-mix(in oklab, var(--t-color-paper) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid color-mix(in oklab, var(--t-color-line) 70%, transparent);
+  transition:
+    background-color 0.4s var(--ease-out-soft),
+    color 0.4s var(--ease-out-soft),
+    border-color 0.4s var(--ease-out-soft);
+}
+
+.site-header a {
+  color: inherit;
+}
+
+.site-header[data-overlay] {
+  color: var(--t-color-paper);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--t-color-ink) 45%, transparent),
+    transparent
+  );
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+.site-header[data-overlay] .logo-img {
+  filter: brightness(0) invert(1);
+  transition: filter 0.4s var(--ease-out-soft);
+}
+
+html[data-scrolled] .site-header[data-overlay] {
+  color: var(--t-color-ink);
+  background: color-mix(in oklab, var(--t-color-paper) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom-color: color-mix(in oklab, var(--t-color-line) 70%, transparent);
+}
+
+html[data-scrolled] .site-header[data-overlay] .logo-img {
+  filter: none;
+}
+
+/* Underline that draws in from the left; stays drawn on the current page. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.2rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out-soft);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.header-cta,
+.header-call {
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--t-radius);
+  padding-inline: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s var(--ease-out-soft),
+    color 0.3s var(--ease-out-soft),
+    border-color 0.3s var(--ease-out-soft);
+}
+
+.header-cta {
+  border: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+}
+
+.header-cta:hover {
+  border-color: currentColor;
+}
+
+.header-call {
+  display: inline-flex;
+  background: var(--t-color-ink);
+  color: var(--t-color-paper) !important;
+}
+
+.header-call:hover {
+  background: var(--t-color-accent);
+}
+
+.site-header[data-overlay] .header-call {
+  background: var(--t-color-paper);
+  color: var(--t-color-ink) !important;
+}
+
+html[data-scrolled] .site-header[data-overlay] .header-call {
+  background: var(--t-color-ink);
+  color: var(--t-color-paper) !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 60;
+  border-radius: var(--t-radius);
+  background: var(--t-color-ink);
+  color: var(--t-color-paper) !important;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* The mobile menu slides up; off under reduced motion. */
+.mobile-menu[open] {
+  animation: rise 0.5s var(--ease-out-soft);
+}
+
+/* ------------------------------------------------------- page transitions */
+
+::view-transition-old(.page-fade) {
+  animation: 180ms ease-out both page-out;
+}
+
+::view-transition-new(.page-fade) {
+  animation: 420ms var(--ease-out-soft) 60ms both page-in;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Shared-element morph, e.g. a listing card's photo into the listing hero. */
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+
+/* ---------------------------------------------------------------- search */
+
+@layer components {
+  .search-shell {
+    --search-top: calc(4rem + var(--filters-h, 4.25rem));
+  }
+  @media (min-width: 64rem) {
+    .search-shell {
+      --search-top: calc(5rem + var(--filters-h, 4.25rem));
+    }
+  }
+
+  .filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .filter-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--t-color-muted);
+  }
+  .filter-control {
+    min-height: 2.75rem;
+    border: 1px solid color-mix(in oklab, var(--t-color-ink) 18%, transparent);
+    border-radius: var(--t-radius);
+    background-color: var(--t-color-paper);
+    padding: 0 0.875rem;
+    font-size: 0.875rem;
+    color: var(--t-color-ink);
+    transition: border-color 0.25s var(--ease-out-soft);
+  }
+  .filter-control:hover {
+    border-color: color-mix(in oklab, var(--t-color-ink) 45%, transparent);
+  }
+  .filter-control:focus-visible {
+    outline: 2px solid var(--t-color-accent);
+    outline-offset: 2px;
+  }
+  select.filter-control {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='1.6'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.625rem center;
+    background-size: 1rem;
+  }
+  .filter-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .filter-segmented {
+    display: flex;
+    min-height: 2.75rem;
+    border: 1px solid color-mix(in oklab, var(--t-color-ink) 18%, transparent);
+    border-radius: var(--t-radius);
+    padding: 3px;
+    gap: 2px;
+  }
+  .filter-segmented label {
+    flex: 1;
+    display: flex;
+  }
+  .filter-segmented span {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 0 0.75rem;
+    border-radius: calc(var(--t-radius) - 1px);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s var(--ease-out-soft),
+      color 0.25s var(--ease-out-soft);
+  }
+  .filter-segmented input:checked + span {
+    background: var(--t-color-ink);
+    color: var(--t-color-paper);
+  }
+  .filter-segmented input:focus-visible + span {
+    outline: 2px solid var(--t-color-accent);
+    outline-offset: 1px;
+  }
+
+  /* Mobile: the filter fields are a bottom sheet. md+: an inline row. */
+  .filter-panel {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 50;
+    display: none;
+    max-height: 88dvh;
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 1.25rem;
+    border-radius: calc(var(--t-radius) * 2) calc(var(--t-radius) * 2) 0 0;
+    background: var(--t-color-paper);
+    padding: 1rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+    box-shadow: 0 -20px 60px -20px rgb(0 0 0 / 0.35);
+  }
+  .filter-panel.is-open {
+    display: flex;
+    animation: rise 0.4s var(--ease-out-soft);
+  }
+  @media (min-width: 48rem) {
+    .filter-panel,
+    .filter-panel.is-open {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      max-height: none;
+      overflow: visible;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      animation: none;
+    }
+    .filter-panel .filter-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .filter-panel .filter-pair {
+      display: contents;
+    }
+    .filter-panel select[name="area"] {
+      max-width: 13rem;
+    }
+  }
+
+  .search-progress {
+    transform-origin: left;
+    transition: opacity 0.2s;
+  }
+  .search-progress.is-pending {
+    animation: search-progress 1.2s var(--ease-out-soft) infinite;
+  }
+  @keyframes search-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+      opacity: 0.2;
+    }
+  }
+
+  /* Map: a sticky column from lg; full screen on demand below lg. */
+  .search-map-pane {
+    position: relative;
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .search-map-pane {
+      display: block;
+      position: sticky;
+      top: var(--search-top);
+      height: calc(100dvh - var(--search-top));
+      border-left: 1px solid var(--t-color-line);
+    }
+  }
+  @media (max-width: 63.999rem) {
+    .search-shell[data-view="map"] .search-map-pane {
+      display: block;
+      position: fixed;
+      inset: var(--search-top) 0 0 0;
+      z-index: 20;
+    }
+    .search-shell[data-view="map"] .search-results {
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
+    }
+  }
+
+  .listing-card.is-active .zoom-on-hover {
+    transform: scale(1.035);
+  }
+  .listing-card::before {
+    content: "";
+    position: absolute;
+    inset: -0.75rem;
+    border-radius: calc(var(--t-radius) + 0.25rem);
+    background: var(--t-color-surface);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s var(--ease-out-soft);
+  }
+  .search-results .listing-card.is-active::before {
+    opacity: 1;
+  }
+
+  .map-pin {
+    position: relative;
+    border: 1px solid color-mix(in oklab, var(--t-color-ink) 14%, transparent);
+    border-radius: 999px;
+    background: var(--t-color-paper);
+    color: var(--t-color-ink);
+    padding: 0.3rem 0.6rem;
+    font: 600 0.75rem/1 var(--t-font-body);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.3);
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.2s var(--ease-out-soft);
+  }
+  .maplibregl-marker:has(.map-pin.is-active) {
+    z-index: 2;
+  }
+  .map-pin.is-active,
+  .map-pin:hover,
+  .map-pin:focus-visible {
+    background: var(--t-color-ink);
+    color: var(--t-color-paper);
+    transform: scale(1.08);
+    outline: none;
+  }
+  .map-pin-approx {
+    border-style: dashed;
+  }
+  /* Zoomed out, pins become dots so they don't pile up; the active one keeps its price. */
+  .map-zoomed-out .map-pin:not(.is-active, :hover, :focus-visible) {
+    width: 0.75rem;
+    height: 0.75rem;
+    padding: 0;
+    overflow: hidden;
+    color: transparent;
+    background: var(--t-color-ink);
+    border: 2px solid var(--t-color-paper);
+  }
+  .search-map .maplibregl-ctrl-group {
+    border-radius: var(--t-radius);
+    box-shadow: 0 4px 14px -6px rgb(0 0 0 / 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-progress.is-pending {
+    animation: none;
+    opacity: 1;
+  }
+  .filter-panel.is-open {
+    animation: none;
+  }
+}
+
+@layer components {
+  .pager {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: var(--t-radius);
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    color: var(--t-color-ink);
+    transition: background-color 0.2s;
+  }
+  .pager:hover {
+    background: var(--t-color-surface);
+  }
+  .pager[aria-current="page"] {
+    background: var(--t-color-ink);
+    color: var(--t-color-paper);
+  }
+}
+
+/* ---------------------------------------------------------------- forms */
+
+@layer components {
+  .lead-form {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+  }
+  .lead-field {
+    display: grid;
+    gap: 0.375rem;
+  }
+  .lead-field label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .lead-optional {
+    font-weight: 400;
+    color: var(--t-color-muted);
+  }
+  .lead-field input,
+  .lead-field select,
+  .lead-field textarea {
+    width: 100%;
+    min-height: 2.875rem;
+    border: 1px solid color-mix(in oklab, var(--t-color-ink) 20%, transparent);
+    border-radius: var(--t-radius);
+    background: var(--t-color-paper);
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem;
+    color: var(--t-color-ink);
+    transition: border-color 0.25s var(--ease-out-soft);
+  }
+  .lead-field textarea {
+    resize: vertical;
+  }
+  .lead-field :is(input, select, textarea):focus-visible {
+    outline: 2px solid var(--t-color-accent);
+    outline-offset: 1px;
+    border-color: var(--t-color-ink);
+  }
+  .lead-field [aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  .lead-error {
+    font-size: 0.8125rem;
+    color: var(--color-danger);
+  }
+  .lead-consent {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--t-color-muted);
+  }
+  .lead-consent input {
+    margin-top: 0.15rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--t-color-ink);
+  }
+  .lead-form-on-ink .lead-field :is(input, select, textarea) {
+    background: color-mix(in oklab, var(--t-color-paper) 6%, transparent);
+    border-color: color-mix(in oklab, var(--t-color-paper) 30%, transparent);
+    color: var(--t-color-paper);
+  }
+  .lead-form-on-ink .lead-consent,
+  .lead-form-on-ink .lead-optional {
+    color: color-mix(in oklab, var(--t-color-paper) 75%, transparent);
+  }
+  .lead-form-on-ink .lead-error {
+    color: var(--color-danger-on-ink);
+  }
+}
+
+@layer components {
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 1.75rem;
+    min-height: 0 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: color-mix(in oklab, var(--t-color-ink) 25%, transparent);
+  }
+  .range::-moz-range-track {
+    height: 2px;
+    background: color-mix(in oklab, var(--t-color-ink) 25%, transparent);
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: -0.59rem;
+    border-radius: 999px;
+    background: var(--t-color-ink);
+    border: 3px solid var(--t-color-paper);
+    box-shadow: 0 0 0 1px var(--t-color-ink);
+  }
+  .range::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    background: var(--t-color-ink);
+    border: 3px solid var(--t-color-paper);
+  }
+}
+
+/* ---------------------------------------------------------------- gallery */
+
+@layer components {
+  .gallery-dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: color-mix(in oklab, var(--t-color-ink) 80%, black);
+    color: var(--t-color-paper);
+  }
+  .gallery-dialog::backdrop {
+    background: rgb(0 0 0 / 0.9);
+  }
+  .gallery-dialog[open] {
+    animation: gallery-in 0.35s var(--ease-out-soft);
+  }
+  @keyframes gallery-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .gallery-track::-webkit-scrollbar {
+    display: none;
+  }
+  .gallery-track:focus-visible {
+    outline: 2px solid var(--t-color-accent-on-ink);
+    outline-offset: -2px;
+  }
+  .gallery-nav {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid color-mix(in oklab, var(--t-color-paper) 30%, transparent);
+    border-radius: var(--t-radius);
+    font-size: 1.125rem;
+  }
+  .gallery-nav:disabled {
+    opacity: 0.35;
+  }
+  .gallery-nav:not(:disabled):hover {
+    background: color-mix(in oklab, var(--t-color-paper) 12%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-dialog[open] {
+    animation: none;
+  }
+}
+
+@layer components {
+  .location-pin {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px 999px 999px 0;
+    transform: rotate(-45deg);
+    background: var(--t-color-ink);
+    border: 3px solid var(--t-color-paper);
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* Room for the listing page's fixed action bar on phones and tablets. */
+@media (max-width: 63.999rem) {
+  body:has(.listing-mobile-bar) {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------------------------------------------------------------- faq */
+
+@layer components {
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.35s var(--ease-out-soft);
+  }
+  .faq-icon::after {
+    transform: rotate(90deg);
+  }
+  .faq[open] .faq-icon::after {
+    transform: rotate(0deg);
+  }
+  .faq summary:hover {
+    color: var(--t-color-accent);
+  }
+  .faq summary:focus-visible {
+    outline: 2px solid var(--t-color-accent);
+    outline-offset: 4px;
+  }
+}
+
+/* ------------------------------------------------------------- monogram */
+
+@layer components {
+  /* Stands in for a headshot until one arrives. */
+  .monogram {
+    background:
+      radial-gradient(
+        120% 90% at 85% 10%,
+        color-mix(in oklab, var(--color-paper) 55%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        165deg,
+        var(--color-sunken),
+        color-mix(in oklab, var(--color-stone) 55%, var(--color-sunken))
+      );
+  }
+}

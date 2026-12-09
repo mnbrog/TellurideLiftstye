@@ -14,3 +14,9 @@ test-results/
 .turbo/
 data/cache.json
 *.pglite/
+apps/web/src/generated/
+apps/web/next-env.d.ts
+*.tsbuildinfo
+
+# Lead submissions stored locally until an email/CRM provider is chosen
+.data/

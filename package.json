@@ -1,0 +1,45 @@
+{
+  "name": "realtor-sites",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @realtor/web dev",
+    "build": "pnpm --filter @realtor/web build",
+    "start": "pnpm --filter @realtor/web start",
+    "build:tenants": "tsx scripts/build-tenants.ts",
+    "new-realtor": "tsx scripts/new-realtor.ts",
+    "check:realtor": "tsx scripts/check-realtor.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "pnpm build && playwright test",
+    "lint": "eslint .",
+    "typecheck": "pnpm build:tenants && tsc -p tsconfig.json --noEmit && pnpm --filter @realtor/web typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@next/eslint-plugin-next": "16.5.1",
+    "@playwright/test": "1.65.2",
+    "@realtor/config": "workspace:*",
+    "@realtor/themes": "workspace:*",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^16.4.0",
+    "prettier": "^3.10.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,7 +1,7 @@
 # Build plan: a website platform for realtors
 
-Status: **draft, waiting for approval before Milestone 1.** The MVP is
-milestones M0 to M3.
+Status: **M0 built** (see the M0 section for what shipped and what's deferred);
+M1 is next. The MVP is milestones M0 to M3.
 Inputs: [`BUILDOUT_PROMPT.md`](BUILDOUT_PROMPT.md), the PoC in [`../poc/`](../poc/),
 the skills in [`../.claude/skills/`](../.claude/skills/), and, for the first
 realtor, the audit of the current JW Group site in [`existing-site/`](existing-site/)
@@ -252,6 +252,47 @@ screenshots at 390 px and 1440 px, Lighthouse, an update to this file and
 - **Accept when:** CI is green on an app that renders JW Group and Ouray Demo
   shells on two hosts and in standalone mode; a test runs `new-realtor`
   non-interactively, then `check:realtor`, then renders the new tenant's home page.
+
+**M0 status (Dec 2026): done, with these differences.**
+- Shipped: pnpm workspace, TypeScript strict, ESLint 10, Prettier, Vitest,
+  Playwright, CI; `packages/config` (schema, host routing, checks) and
+  `packages/themes` (editorial, modern); `tenants/_template`, `pnpm new-realtor`,
+  `pnpm check:realtor`, the generated tenant registry, `proxy.ts` host routing;
+  `tenants/jw-group` and `tenants/ouray-demo` (made with `new-realtor`). The shell
+  renders a home page (hero, intro, areas, team, contact) and a footer with the
+  IDX disclaimer and fair-housing statement.
+- Deferred to M1: PGlite and the database (nothing in M0 needs data yet), live
+  MLS credential and field-coverage checks in `check:realtor`.
+- Deferred to M2: Lighthouse CI, screenshot baselines (e2e saves screenshots
+  but doesn't compare them yet), per-realtor favicons.
+- Changed: the team list is seed content (`seed/team.json`), not config, to
+  match "day-to-day content lives in the database". JW Group's accent is
+  `#735f40`, a darker bronze, because the brand's `#897451` is 3.8:1 on paper
+  and fails AA.
+- Versions: TypeScript is 6.0.x (typescript-eslint doesn't support 7 yet).
+
+**Design pass (Dec 2026), started ahead of M2's home page.**
+- Fonts are self-hosted: Newsreader and Inter variable woff2 files (OFL) in
+  `apps/web/src/fonts/`, loaded with `next/font/local` (size-adjusted fallbacks,
+  no layout shift). Presets reach them through `--font-newsreader` and `--font-inter`.
+- The home page has its full section order from seed content: hero, stats and
+  credentials, intro, "How we work", areas, team, testimonials, contact. Each
+  section after the hero is left out when its seed list is empty.
+  `homeSeedSchema` gained `stats`, `credentials`, `services` and `testimonials`;
+  `teamSeedSchema` gained `phone` and `bio`.
+- Artwork: until licensed photography arrives (OPEN_QUESTIONS #15), heroes use
+  layered ridgelines drawn from the tenant's slug (`apps/web/src/lib/ridges.ts`)
+  in theme colors, so each realtor gets its own skyline without per-tenant code.
+  Team cards show monograms until headshots arrive.
+- Theme tokens added: `sunken`, `accent-on-ink`, heading tracking, card style.
+  `check:realtor` now also checks contrast for the colors the theme derives
+  (secondary text, shaded bands, labels and small text on dark bands).
+- Logos: `logo` in config takes `src` (header), `onDark` (footer) and `lockup`
+  (home page, in place of the credentials line), all files in the tenant's
+  `assets/`. The registry imports them statically and `check:realtor` checks
+  that each file exists. JW Group's come from their white PNG lockup.
+- The header links to sections on the page only, until `/search`, `/areas` and
+  `/team` exist. The search box and featured listings still arrive with M2.
 
 #### M1: data foundation
 - `packages/mls`: port `reso.js` to TS. Keep and extend the fake OData server

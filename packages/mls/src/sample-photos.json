@@ -1,0 +1,491 @@
+{
+  "_note": "Free-licence photos used only for sample listings. Not photos of real listings.",
+  "photos": [
+    {
+      "id": "cabin-dusk-firepit",
+      "file": "cabin-dusk-firepit.jpg",
+      "kind": "exterior",
+      "alt": "Timber home with tall windows lit at dusk, a fire pit in front",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJZACdAEfB9YTsBiwAP7s27vrbdNbNZHWTMzHf0kTU8gbySQj3W4+H3aB/fgcWdVml1808UAtQEtdSpjXeZved2SR+2vYOSaTQxohLAA=",
+      "credit": {
+        "name": "Jonathan Adams",
+        "url": "https://unsplash.com/@jonathanadamsphoto"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/wcpofj_J3mc"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "wood-house-in-trees",
+      "file": "wood-house-in-trees.jpg",
+      "kind": "exterior",
+      "alt": "Two-story wood house with a wraparound deck among tall trees",
+      "width": 1067,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoLABAAA4BaJYgC7ADbkI6woAD+3Jpcq6OHs3ljzOxN4W1ar5Wt1RUBVaTd+gMV3DZEmkofmYSxbhCJbIC6+elcD7bBLiIAAAA=",
+      "credit": {
+        "name": "Josh Hild",
+        "url": "https://unsplash.com/@joshhild"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/6kVGxIHriTA"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "snowy-lodge-pond",
+      "file": "snowy-lodge-pond.jpg",
+      "kind": "exterior",
+      "alt": "Log home in fresh snow, lit windows reflected in a pond",
+      "width": 1067,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAQCdASoLABAAA4BaJZQAApc8BQAA/tT54c4booCZP/YJzlBagk6hRb+UX+Gd2iaVlX+bkh8hCVphjTAtEIEk1y+eKQ9ClIAAAA==",
+      "credit": {
+        "name": "Ian Keefe",
+        "url": "https://unsplash.com/@iankeefe"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/OgcJIKRnRC8"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "chalet-forest-meadow",
+      "file": "chalet-forest-meadow.jpg",
+      "kind": "exterior",
+      "alt": "Wood chalet on a green slope below a spruce forest",
+      "width": 1150,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoMABAAA4BaJZAAAu0cxFHqbCwA/urssSqLXlIPSrAZaKp0E/FSisdQmo0gFD4c2tp4c9auZpyFqOg9XXDGL0LLRrMS/Yf4kKf+fp5MTgIJCgAA",
+      "credit": {
+        "name": "Ivan Rohovchenko",
+        "url": "https://unsplash.com/@ivrn"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/Hs4NETu3ET4"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "modern-wood-pavilion",
+      "file": "modern-wood-pavilion.jpg",
+      "kind": "exterior",
+      "alt": "Contemporary wood-clad house with a courtyard tree and open terrace",
+      "width": 1333,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAQCdASoNABAAA4BaJYwCdADAIzgAAP6VC1bNxt8g+CMMKVElkVr8th6cWkF7cOuHqlGZExYrYA4n+bfmyzbpCjkYURyGCAUQl+tuNq8fIucakjYOjGUdDJu1+LEAAAA=",
+      "credit": {
+        "name": "Maverick Frame",
+        "url": "https://unsplash.com/@maverickframe"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/FoZ0FeB2VFg"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "a-frame-deck",
+      "file": "a-frame-deck.jpg",
+      "kind": "exterior",
+      "alt": "Steep A-frame cabin with a front deck in a dense forest",
+      "width": 1067,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoLABAAA4BaJZQAAlxfLP5gNDYAAP7s0a0qSrBAFhQAHVLINa2Tvs3kEtntA+b75z7XglA8elbc5174/NvFwAAA",
+      "credit": {
+        "name": "David Kovalenko",
+        "url": "https://unsplash.com/@davidkovalenkoo"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/9-qFzV9a2Zc"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "dark-cabins-deck",
+      "file": "dark-cabins-deck.jpg",
+      "kind": "exterior",
+      "alt": "Two dark-sided cabins joined by a lit deck in autumn woods",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAsAA4BaJQBOgB9qpvyoAAD+J0Vo9VDNfLF8nq3OkdZ7+ciYmJmzo6hGfqEMwBDtaNl2DpN0ezxJPhEzA1OpPtogAA==",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/kiv1ggvkgQk"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "cabin-night-pines",
+      "file": "cabin-night-pines.jpg",
+      "kind": "exterior",
+      "alt": "Small wood cabin glowing at night among tall pines",
+      "width": 1600,
+      "height": 1200,
+      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAwAA4BaJQBOkCYjAmhIMwAA/vWAJyKYv8/xoothfgu+2S0AgNYCeI/U0HSYGxPBcpXtF3Ge0IXIEO0ooxd4pLTjiOGLrp3TUoAA",
+      "credit": {
+        "name": "Don Kaveen",
+        "url": "https://unsplash.com/@donkaveen"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/fv-2wSUbC_g"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "log-cabin-mist",
+      "file": "log-cabin-mist.jpg",
+      "kind": "exterior",
+      "alt": "Log cabin with a shake roof under misty evergreens",
+      "width": 1280,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoNABAAA4BaJQBdgCHgk3u+d+wAAP7I34JpIaiGcld8guw0RitS4aSIpDNscD9P4wuo4gLB4jsPCQNoTCptP4AA",
+      "credit": {
+        "name": "Zachary Kyra-Derksen",
+        "url": "https://unsplash.com/@zachaery"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/ajqDp29Pz7M"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "black-a-frame",
+      "file": "black-a-frame.jpg",
+      "kind": "exterior",
+      "alt": "Black A-frame cabin with string lights between tall trees",
+      "width": 1280,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoNABAAA4BaJZwAAwFzfvm+cWAA/sKqrQmNLI9jJzm7SkpC6wKrsCDfqxUhiKqInnvVbPQhPJajL6rgNcz0uBs3i4AAAA==",
+      "credit": {
+        "name": "Kristin Ellis",
+        "url": "https://unsplash.com/@kristinelliss"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/qHlUwZLS5F4"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "great-room-winter",
+      "file": "great-room-winter.jpg",
+      "kind": "living",
+      "alt": "Bright great room with tall windows onto a winter forest",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAsAA4BaJQBOgCIKDRPZ94QA/rI5jxcqWu4bBgCcHl/6u3CiKipKshAR7Q9QlKLrC3A68BfIORo+MbwBMWGqND7jkVswdgA=",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/lgOnObd8XII"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "dining-tall-windows",
+      "file": "dining-tall-windows.jpg",
+      "kind": "dining",
+      "alt": "Dining room with a long wood table below a wall of clerestory windows",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAsAA4BaJaACdAEf/kaIyQAAAP7J3zZcg/boZrIp2Shz3qgzbocagvWtLZmyO9qjsfzTTH6EfEmJmczoSQ1MBKBwGhTnE1QrWgAA",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/y8j0gmhtS-4"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "living-sliders",
+      "file": "living-sliders.jpg",
+      "kind": "living",
+      "alt": "Living room with wood-framed sliding doors to the trees",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZgCdADhiQpZ2uIwAAD+a94o7KO/AQI02NrEqV0mmTKhFz9Q/SH/KUD/stb5BnequnkYaBJ4IkcRBptKGBwJfDpIPzE5WClLD2TRUqJQAA==",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/A9DmoCgM5iw"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "sitting-room-view",
+      "file": "sitting-room-view.jpg",
+      "kind": "living",
+      "alt": "Calm sitting room with a large window and lounge chairs",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJQBOgCP0f16U77qwAPaHMCC8KZIufEau2fUTStqStDLHZovqvpvyxkBzK+eAtCGp23Nj044ZPTHW0IqY4wJ1CyqB8dlWTtIgtGUAAAA=",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/b6Bs19onFtY"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "wood-stove-nook",
+      "file": "wood-stove-nook.jpg",
+      "kind": "living",
+      "alt": "Wood stove between two picture windows in a white living room",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJYwCdADO/ffUCdOgAP7fZP9mt0tNZ2yc3EwEynQKeIWFQk1kcAH69OzKi5/a011ztkLKSUw4W0guTyYxLVcS+lUhuWTlAm3L9BO+AAA=",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/vNecZJJQRLE"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "stone-fireplace",
+      "file": "stone-fireplace.jpg",
+      "kind": "living",
+      "alt": "Stacked-stone fireplace with a fire lit and leather seating",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJYwCdAD6+6uqCVFwAAD84jPA+ivrf+rjfBimIyNfX2lSSGUBATnxgnyUvEuwfjKdvJvRatEJoEDeUrzBTWOi3PVwpt/G/HGYtbwEzIAAAA==",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/-_Rvjx9D7QY"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "a-frame-great-room",
+      "file": "a-frame-great-room.jpg",
+      "kind": "living",
+      "alt": "A-frame great room seen from the loft, with a tall triangular window",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAgCdASoQAAsAA4BaJZgCdAYvXWeMOFIbEwAA/shVyZb+nfxDaEkczaBuU1ikyGmMdoUCi/7BkPt1CYMMbJPnMBhs0PzZwcfmgYcw6ZEsjFmGf0M+KAAA",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/XPnYrngQNx0"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "chalet-dining-living",
+      "file": "chalet-dining-living.jpg",
+      "kind": "dining",
+      "alt": "Timber chalet interior with open dining and living areas and a deck beyond",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZACdAEfTcBC21bkwAD+hBhsgQbCoP4wMN8CikbuQPmtkJmXVHypmXSfK9T37FTt6Y0mVAsveEwUT3ODqA5i98rSyG5xhDQYYEMJZdgAAA==",
+      "credit": {
+        "name": "Valentin Ducrettet",
+        "url": "https://unsplash.com/@valducrettet"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/gdhAPf_kZ14"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "kitchen-dark-cabinets",
+      "file": "kitchen-dark-cabinets.jpg",
+      "kind": "kitchen",
+      "alt": "Kitchen with dark cabinetry, a gas range and a tall window",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAsAA4BaJZwAAcyFmVVsv0AA/uAF4U3VDZb/o38x0toUU4xcy/LgRhp4f55cvzJ+DcynvPAT/9UGVmXjFOhB8uNeJta4j+g3PmQgYd7EY9LMAAA=",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/4zlQ3CCoIyo"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "kitchen-wine-island",
+      "file": "kitchen-wine-island.jpg",
+      "kind": "kitchen",
+      "alt": "Contemporary kitchen with an island, two stools and wine storage",
+      "width": 1600,
+      "height": 937,
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAkAA4BaJYwCdAEKmknvLDAA9l6MkqQfSXEHoHiuDgp0NwYTgLeOA8zyo4U9Ekd2klZW2yTdfENne204AAnD87rmAUzkAAA=",
+      "credit": {
+        "name": "Maverick Frame",
+        "url": "https://unsplash.com/@maverickframe"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/GswoB8XDnBc"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "kitchen-white-island",
+      "file": "kitchen-white-island.jpg",
+      "kind": "kitchen",
+      "alt": "White kitchen with a long island and bar stools",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQAAsAA4BaJYwCdAD1qRjm0zO9AAD94hU55r/DF4m7TgggqH3IoI5IZXwDzQqPtXBbgb0015VcDVDgtvbhr6tLuoe7DDue0dtoBPIAAAA=",
+      "credit": {
+        "name": "Franco Debartolo",
+        "url": "https://unsplash.com/@francotheshooter"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/NDapMfAONIg"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "kitchen-marble-island",
+      "file": "kitchen-marble-island.jpg",
+      "kind": "kitchen",
+      "alt": "Kitchen with a marble backsplash and four stools at the island",
+      "width": 1067,
+      "height": 1600,
+      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAgCdASoLABAAA4BaJYgCdH8AGBxnnpG+EAAA/vJjoHmRiPGYnB4IU8FnkFwCvCGwfYINW4vyNssllyFZHOdTc1/xOarzY5D8BOqE8qAZGgAA",
+      "credit": {
+        "name": "Franco Debartolo",
+        "url": "https://unsplash.com/@francotheshooter"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/cr9lw1G90As"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "bedroom-wood-panels",
+      "file": "bedroom-wood-panels.jpg",
+      "kind": "bedroom",
+      "alt": "Wood-paneled bedroom with a glass door to a balcony",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoQAAsAA4BaJbACdADpLr4QUx1gAP7qUVWlHiVAMdrFUiXCa7df0cQHNOyTkEwpbLR/X6JzhVGT1efYrVf4gULEqHA0RPOqvIipQhelghSNOfeotO1VLXPLNXgarFyb64l0p1AA",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/0v7DOW9cT_o"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "bedroom-snowy-view",
+      "file": "bedroom-snowy-view.jpg",
+      "kind": "bedroom",
+      "alt": "Bedroom with three windows framing snowy peaks",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAsAA4BaJQBOgCIJjZEdl8AA/rNqhOILi7dg5jdMhXy4xZZaYAcHuas64PcNLNNG4gKa/OWblsRCxDLxegwD3rSoIXnQYAEZsOt4ZhQP+cAA",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/EQc-wkpf4JQ"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "bedroom-balcony-mountains",
+      "file": "bedroom-balcony-mountains.jpg",
+      "kind": "bedroom",
+      "alt": "Bedroom under a wood ceiling, balcony door open to the mountains",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwAgCdASoQAAsAA4BaJbACdAEetzaohckegAD+5s4/sgJMdZGtNCOE33yz8SJU9RwmvqBanP9vyCRhMv+RQ6Us142AUXLwcuzBRoew/YkSIjW8HOq/fIHFJwd0QaVYhwAAAA==",
+      "credit": {
+        "name": "Shoham Avisrur",
+        "url": "https://unsplash.com/@shoham_avisrur"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/fl0KdvNIfeY"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "loft-bedroom",
+      "file": "loft-bedroom.jpg",
+      "kind": "bedroom",
+      "alt": "Loft bedroom under a pine ceiling with an arched window",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwAgCdASoQAAsAA4BaJaACdAYv127OSywVuADN5UNP9jWjzw7lB8zgpMrJlp6NQ3UhkBNe21MF48Blp7jKLGEJiH2/kJIZUGau8aKP1ycUQeng9ctIH5nAVVUIaLpAAAA=",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/rP0OTFdVaak"
+      },
+      "license": "Unsplash License"
+    },
+    {
+      "id": "rustic-dining",
+      "file": "rustic-dining.jpg",
+      "kind": "dining",
+      "alt": "Rustic dining nook with a heavy wood table and dark paneling",
+      "width": 1600,
+      "height": 1067,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAQCdASoQAAsAA4BaJYwCdADgzwOugAD+hBxUZFfOjYbXvt1SYUu2xJo/LlzuXNn32/lfYvLUGQL73yl34MIeWUMW837vDAjZ+0bjqocl3M1fv4W17LDqXSgAAA==",
+      "credit": {
+        "name": "Clay Banks",
+        "url": "https://unsplash.com/@claybanks"
+      },
+      "source": {
+        "name": "Unsplash",
+        "url": "https://unsplash.com/photos/Uoh1UV2cAEs"
+      },
+      "license": "Unsplash License"
+    }
+  ]
+}

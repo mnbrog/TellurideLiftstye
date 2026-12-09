@@ -1,0 +1,497 @@
+[
+  {
+    "id": "telluride-box-canyon",
+    "file": "assets/photos/telluride-box-canyon.jpg",
+    "alt": "Telluride in its box canyon, seen from high on the ridge in autumn",
+    "caption": "Telluride from above, autumn",
+    "credit": {
+      "name": "Bell C.",
+      "url": "https://unsplash.com/@bchen22"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/LyvNI2-FJdk"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "telluride-from-above",
+    "file": "assets/photos/telluride-from-above.jpg",
+    "alt": "Telluride's town grid at the foot of forested slopes, with peaks beyond",
+    "caption": "The town from the ridge",
+    "credit": {
+      "name": "Daniel Ribar",
+      "url": "https://unsplash.com/@bigdanribar"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/Momc9B6BmZ8"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "telluride-street-snow",
+    "file": "assets/photos/telluride-street-snow.jpg",
+    "alt": "A Telluride side street with snow on the peaks at its end",
+    "caption": "Side street, early winter",
+    "credit": {
+      "name": "Richard Lu",
+      "url": "https://unsplash.com/@skyfly_rich"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/7TefgU6fOdA"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "telluride-colorado-ave",
+    "file": "assets/photos/telluride-colorado-ave.jpg",
+    "alt": "Colorado Avenue running toward the mountains under a cloudy sky",
+    "caption": "Colorado Avenue",
+    "credit": {
+      "name": "Cole Marshall",
+      "url": "https://unsplash.com/@colemarshall"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/ODvgdXxGhzQ"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "telluride-main-street-summer",
+    "file": "assets/photos/telluride-main-street-summer.jpg",
+    "alt": "Cyclists on a Telluride street lined with shops, cloud on the peaks",
+    "caption": "Main Street, summer",
+    "credit": {
+      "name": "Eslie Rodriguez",
+      "url": "https://unsplash.com/@jannell3"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/_sdVVMqD64w"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "gondola-over-town",
+    "file": "assets/photos/gondola-over-town.jpg",
+    "alt": "A gondola cabin over aspens, with Telluride and the valley below",
+    "caption": "The free gondola",
+    "credit": {
+      "name": "Jesse Paul",
+      "url": "https://unsplash.com/@jesseapaul"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/qsB6LvbJyh4"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "gondola-autumn",
+    "file": "assets/photos/gondola-autumn.jpg",
+    "alt": "Gondola cabins rising through autumn aspens above the town",
+    "caption": "Gondola line in autumn",
+    "credit": {
+      "name": "Bell C.",
+      "url": "https://unsplash.com/@bchen22"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/icXwLqo4fxU"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "mountain-village-autumn",
+    "file": "assets/photos/mountain-village-autumn.jpg",
+    "alt": "Mountain Village homes among golden aspens below the high peaks",
+    "caption": "Mountain Village in autumn",
+    "credit": {
+      "name": "Vinu T",
+      "url": "https://unsplash.com/@happy_pixel"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/2XudvIOj8_w"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "aspen-over-village",
+    "file": "assets/photos/aspen-over-village.jpg",
+    "alt": "A golden aspen above Mountain Village and its golf course",
+    "caption": "Aspen above the village",
+    "credit": {
+      "name": "Tyler Delgado",
+      "url": "https://unsplash.com/@tylerdelgado"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/sPVeSb0Sd6k"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "aspens-and-peaks",
+    "file": "assets/photos/aspens-and-peaks.jpg",
+    "alt": "Aspen trunks in autumn with jagged snow-dusted peaks behind",
+    "caption": "Aspens and the San Juans",
+    "credit": {
+      "name": "Chad Madden",
+      "url": "https://unsplash.com/@chadmadden"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/2qKgMxC8iAg"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "village-road-autumn",
+    "file": "assets/photos/village-road-autumn.jpg",
+    "alt": "A dirt road through autumn trees toward a mountain village",
+    "caption": "Back road in autumn",
+    "credit": {
+      "name": "Zach Miller",
+      "url": "https://unsplash.com/@zvchmiller"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/JFf-UfIePys"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "snowy-forest",
+    "file": "assets/photos/snowy-forest.jpg",
+    "alt": "Tall spruce dusted with fresh snow",
+    "caption": "Spruce after snowfall",
+    "credit": {
+      "name": "Chad Madden",
+      "url": "https://unsplash.com/@chadmadden"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/XPfFpd5vI3I"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "winter-peaks-spruce",
+    "file": "assets/photos/winter-peaks-spruce.jpg",
+    "alt": "Snow-covered peaks seen through spruce on a grey winter day",
+    "caption": "Winter light",
+    "credit": {
+      "name": "Chad Madden",
+      "url": "https://unsplash.com/@chadmadden"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/gRX1b8PkOko"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "bridal-veil-falls",
+    "file": "assets/photos/bridal-veil-falls.jpg",
+    "alt": "Bridal Veil Falls pouring down a dark cliff, framed by trees",
+    "caption": "Bridal Veil Falls",
+    "credit": {
+      "name": "Chad Madden",
+      "url": "https://unsplash.com/@chadmadden"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/vxo4H2R6Cm0"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "bridal-veil-autumn",
+    "file": "assets/photos/bridal-veil-autumn.jpg",
+    "alt": "A tall waterfall above orange autumn trees at the head of the valley",
+    "caption": "The head of the valley in autumn",
+    "credit": {
+      "name": "christie greene",
+      "url": "https://unsplash.com/@evergreene24"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/Sg8tfx15YSM"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "valley-hikers",
+    "file": "assets/photos/valley-hikers.jpg",
+    "alt": "Hikers on a trail below a red rock cliff and waterfall",
+    "caption": "On the trail",
+    "credit": {
+      "name": "Emmanuel Appiah",
+      "url": "https://unsplash.com/@exappiah"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/5UUQratX9YU"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "valley-floor-road",
+    "file": "assets/photos/valley-floor-road.jpg",
+    "alt": "A road along the valley floor toward the mountains in autumn",
+    "caption": "The valley floor",
+    "credit": {
+      "name": "Tanner Marquis",
+      "url": "https://unsplash.com/@tanleemarquis"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/VPv5-MHWPdY"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "highway-into-mountains",
+    "file": "assets/photos/highway-into-mountains.jpg",
+    "alt": "A two-lane highway curving through autumn forest toward clouded peaks",
+    "caption": "The road in",
+    "credit": {
+      "name": "Jack Millard",
+      "url": "https://unsplash.com/@millarjb"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/yWxdXtA5AYw"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "wilson-range-snow",
+    "file": "assets/photos/wilson-range-snow.jpg",
+    "alt": "A snow-covered range glowing under low sun and cloud",
+    "caption": "Snow on the high peaks",
+    "credit": {
+      "name": "Thomas Kelley",
+      "url": "https://unsplash.com/@thkelley"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/wIYLX_wNQho"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "wilson-peak-aspens",
+    "file": "assets/photos/wilson-peak-aspens.jpg",
+    "alt": "A wide mesa of golden aspens below a snow-streaked peak",
+    "caption": "Aspens on the mesa",
+    "credit": {
+      "name": "Alex Fredrich",
+      "url": "https://unsplash.com/@afreddy14"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/5bMj6krNKiM"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "lizard-head-sunrise",
+    "file": "assets/photos/lizard-head-sunrise.jpg",
+    "alt": "A rock spire glowing orange at sunrise above an alpine tarn",
+    "caption": "A spire at first light",
+    "credit": {
+      "name": "Sean Oblizalo",
+      "url": "https://unsplash.com/@seanoblizalo1"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/LpdTVHZ-V1s"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "alpine-valley-cabin",
+    "file": "assets/photos/alpine-valley-cabin.jpg",
+    "alt": "A narrow green valley with a cabin among the trees",
+    "caption": "A high valley",
+    "credit": {
+      "name": "Jamie Gilluly",
+      "url": "https://unsplash.com/@jgi493"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/rhfYW0sdV1g"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "green-basin",
+    "file": "assets/photos/green-basin.jpg",
+    "alt": "A green glacial valley with a winding road below jagged peaks",
+    "caption": "A high basin in summer",
+    "credit": {
+      "name": "Sean Oblizalo",
+      "url": "https://unsplash.com/@seanoblizalo1"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/7GzaZ47un0U"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "sneffels-monochrome",
+    "file": "assets/photos/sneffels-monochrome.jpg",
+    "alt": "A snow-covered summit in black and white",
+    "caption": "Snow on the summit",
+    "credit": {
+      "name": "Mich",
+      "url": "https://unsplash.com/@broitsmich"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/QyuYT_QK5Wc"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "ridge-panorama",
+    "file": "assets/photos/ridge-panorama.jpg",
+    "alt": "Late sun on a long mountain ridge above dark forest",
+    "caption": "Evening on the range",
+    "credit": {
+      "name": "Alex Gomez",
+      "url": "https://unsplash.com/@agomez470"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/iKQB1rA0Mg0"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "canyon-overlook",
+    "file": "assets/photos/canyon-overlook.jpg",
+    "alt": "A forested canyon with rocky peaks and a granite boulder in front",
+    "caption": "Canyon overlook",
+    "credit": {
+      "name": "Andrew W",
+      "url": "https://unsplash.com/@wandreww"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/P_BfuPOnODE"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "red-mountain",
+    "file": "assets/photos/red-mountain.jpg",
+    "alt": "Rust-red mountains over a rocky slope under a clear sky",
+    "caption": "Red peaks",
+    "credit": {
+      "name": "Doug Duffee",
+      "url": "https://unsplash.com/@rareair"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/A4AnIW8V7XI"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "high-country-autumn",
+    "file": "assets/photos/high-country-autumn.jpg",
+    "alt": "Brown autumn tundra below snow-dusted peaks",
+    "caption": "High country in autumn",
+    "credit": {
+      "name": "HikerFeed",
+      "url": "https://unsplash.com/@hikerfeed"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/YklEhuVNBPs"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "canyon-walls",
+    "file": "assets/photos/canyon-walls.jpg",
+    "alt": "A steep green canyon wall under bright cloud",
+    "caption": "Canyon walls",
+    "credit": {
+      "name": "Emmanuel Appiah",
+      "url": "https://unsplash.com/@exappiah"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/vDU3WTZxcbc"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "mountain-meadow-trail",
+    "file": "assets/photos/mountain-meadow-trail.jpg",
+    "alt": "A trail through a grassy valley toward distant peaks",
+    "caption": "A valley trail",
+    "credit": {
+      "name": "Bret Lowrey",
+      "url": "https://unsplash.com/@lowrey"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/UYOEjEdS3po"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "forest-slope",
+    "file": "assets/photos/forest-slope.jpg",
+    "alt": "Spruce on a steep slope under a hazy sky",
+    "caption": "Forest slope",
+    "credit": {
+      "name": "David Frankel",
+      "url": "https://unsplash.com/@davidpaints2"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/SDJTvY_31rM"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "peak-and-cloud",
+    "file": "assets/photos/peak-and-cloud.jpg",
+    "alt": "A green peak with cloud building behind it",
+    "caption": "Afternoon cloud",
+    "credit": {
+      "name": "David Frankel",
+      "url": "https://unsplash.com/@davidpaints2"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/9DOfHMuhH14"
+    },
+    "license": "Unsplash License"
+  },
+  {
+    "id": "winter-town",
+    "file": "assets/photos/winter-town.jpg",
+    "alt": "A snow-covered mountain above a town in winter",
+    "caption": "Winter in town",
+    "credit": {
+      "name": "Kelsey Booth",
+      "url": "https://unsplash.com/@boothk89"
+    },
+    "source": {
+      "name": "Unsplash",
+      "url": "https://unsplash.com/photos/18t31mv0NKc"
+    },
+    "license": "Unsplash License"
+  }
+]

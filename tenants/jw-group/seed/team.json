@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Ben Jackson",
+    "title": "Principal",
+    "license": "FA040006150",
+    "bio": "In Telluride for more than 30 years. Opened Freewheelin' Bike & Board in 1990 and has built custom homes in the Town of Telluride for over 20 years.",
+    "story": [
+      "Ben came to Telluride from Montgomery, Alabama, more than thirty years ago. In 1990 he opened Freewheelin' Bike & Board, one of the first snowboard-specific shops in the country.",
+      "He has built custom homes in the Town of Telluride for over twenty years and developed the Ridgway Business Park. That builder's eye shapes his advice: he reads a home's lot, light and systems as well as its price.",
+      "Most of his business comes from referrals and from clients who come back to buy again."
+    ],
+    "focus": ["Town of Telluride homes", "New construction and lots", "Investment property"]
+  },
+  {
+    "name": "Andrew “Drufur” Williamson",
+    "title": "Co-Principal",
+    "license": "FA100076317",
+    "bio": "Moved to Telluride in 2010 and co-founded JW Group with Ben. Sits on the Telluride HARC and volunteers with San Miguel County Search & Rescue.",
+    "story": [
+      "Drufur grew up in Athens, Alabama, studied at the University of Alabama and moved to Telluride in 2010. He joined the brokerage in 2017 and co-founded JW Group with Ben.",
+      "He serves on the town's Historic Architecture Review Commission, so he knows what can and can't change on a historic property. He also volunteers with San Miguel County Search & Rescue and is a certified river guide.",
+      "Off the clock you'll find him golfing, hiking, mountain biking or skiing."
+    ],
+    "focus": ["Mountain Village", "Historic properties and HARC", "Second homes"]
+  },
+  {
+    "name": "Ed Entner",
+    "title": "Broker Associate",
+    "license": "FA100090181",
+    "phone": "(970) 708-7715",
+    "bio": "A former local business owner and a founding board member of the Telluride Business Alliance.",
+    "story": [
+      "Ed has lived in Telluride for more than two decades and ran a local business before turning to real estate. He was a founding board member of the Telluride Business Alliance.",
+      "He studied economics at SUNY Albany and brings that habit of checking the numbers to every deal. On a powder day he's on Kant-Mak-M or Sully's Gully."
+    ],
+    "focus": ["Condos and townhomes", "Market analysis"]
+  },
+  {
+    "name": "Jill Alfond",
+    "title": "Broker Associate"
+  },
+  {
+    "name": "Will Blount",
+    "title": "Broker Associate",
+    "phone": "(970) 275-9689",
+    "bio": "Licensed since 2006. A skier, fly fisher and hockey coach who first came to town for the Midsummer Music Festival.",
+    "story": [
+      "Will grew up in Montgomery, Alabama, and graduated from Birmingham-Southern College in 1992. He first came to Telluride for the Midsummer Music Festival and stayed.",
+      "Licensed since 2006, he's a skier, fly fisher and youth hockey coach."
+    ],
+    "focus": ["Down-valley homes", "Land and acreage"]
+  },
+  {
+    "name": "Lisa Nielsen",
+    "title": "Broker Associate",
+    "bio": "Brings a background in luxury property management and the local rental market. Has climbed 57 of Colorado's fourteeners.",
+    "story": [
+      "Lisa is a longtime local with a background in luxury property management and the rental market, through Cuvée Luxury Rentals.",
+      "She knows what makes a home rent well and run smoothly when the owners are away. She has climbed 57 of Colorado's fourteeners."
+    ],
+    "focus": ["Rental properties", "Property management"]
+  }
+]

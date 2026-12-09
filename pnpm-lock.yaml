@@ -68,6 +68,12 @@ importers:
       '@realtor/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@realtor/mls':
+        specifier: workspace:*
+        version: link:../../packages/mls
+      '@realtor/search':
+        specifier: workspace:*
+        version: link:../../packages/search
       '@realtor/themes':
         specifier: workspace:*
         version: link:../../packages/themes
@@ -108,6 +114,14 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/mls: {}
+
+  packages/search:
+    dependencies:
+      '@realtor/mls':
+        specifier: workspace:*
+        version: link:../mls
 
   packages/themes:
     dependencies:

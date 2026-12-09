@@ -107,6 +107,8 @@ const config = {
   mls: {
     name: "Telluride Association of REALTORS® MLS",
     envPrefix: "JW_GROUP",
+    // Invented listings only; replace with the feed (M1).
+    sample: { priceRange: [1_400_000, 16_000_000] },
   },
   idx: {
     // From the current site's IDX pages. Confirm with the MLS (OPEN_QUESTIONS #7).

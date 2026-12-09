@@ -98,12 +98,19 @@ Planned (not built yet): `pnpm sync` and `pnpm check:mls` (M1).
 
 - `packages/config`: tenant config schema, host routing, checks, seed schemas
 - `packages/themes`: theme presets and CSS variables
+- `packages/mls`: the normalized `Listing` type, the public-field allowlist and
+  display flags (`toPublicListing`), listing paths, and the seeded sample-listing
+  generator (built from each tenant's areas; photos in `apps/web/public/sample-listings/`,
+  credits in `packages/mls/src/sample-photos.json`). The RESO client lands here in M1.
+- `packages/search`: plain-English query parsing, filters, sort, paging, map
+  bounds and shareable URL params (`filtersFromParams` / `filtersToParams`)
+- `apps/web/src/lib/listings.ts`: `listingSource(tenant)`, the one place pages get listings
 - `apps/web`: the Next.js site (and, from M3, the `/admin` realtor editor)
 - `scripts/`: `new-realtor`, `check-realtor`, `build-tenant-registry`, and their tests
 - `tenants/_template/`: the starter for every new realtor
 - `tenants/jw-group/`: first realtor; `tenants/ouray-demo/`: made by `pnpm new-realtor`, proves the template
 - `e2e/`: Playwright specs
-- Planned: `packages/mls`, `packages/search`, `packages/db`, `packages/media`
+- Planned: `packages/db`, `packages/media`
   (M1), `packages/content` (M3), `packages/compliance`, `packages/geo`, `packages/ui`
 - `docs/PLAN.md`, `docs/OPEN_QUESTIONS.md`, `docs/NEW_REALTOR.md`: keep all current
 - `docs/existing-site/`: audit, content brief and page-by-page archive of JW

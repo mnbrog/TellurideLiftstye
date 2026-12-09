@@ -139,6 +139,15 @@ export const tenantConfigSchema = z.object({
     name: nonEmpty("Add the MLS's name"),
     /** Prefix for this realtor's env vars, e.g. JW_GROUP → JW_GROUP_RESO_BASE_URL. */
     envPrefix: z.string().regex(/^[A-Z][A-Z0-9_]*$/, "The env prefix must be UPPER_SNAKE_CASE"),
+    /** Shapes the invented listings shown before the MLS feed is connected. */
+    sample: z
+      .object({
+        /** Typical single-family price range in dollars, [low, high]. */
+        priceRange: z
+          .tuple([z.number().int().positive(), z.number().int().positive()])
+          .refine(([low, high]) => low < high, "The sample price range must go from low to high"),
+      })
+      .optional(),
   }),
   idx: z.object({
     disclaimer: nonEmpty("The IDX disclaimer is empty"),

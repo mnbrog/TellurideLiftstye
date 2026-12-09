@@ -1,0 +1,12 @@
+{
+  "name": "@realtor/search",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@realtor/mls": "workspace:*"
+  }
+}

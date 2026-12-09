@@ -11,11 +11,13 @@
   },
   "dependencies": {
     "@realtor/config": "workspace:*",
+    "@realtor/mls": "workspace:*",
+    "@realtor/search": "workspace:*",
     "@realtor/themes": "workspace:*",
     "next": "16.5.1",
-    "server-only": "^0.0.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

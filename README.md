@@ -28,6 +28,7 @@ env vars are set (see `.env.example`).
 
 - [`docs/PLAN.md`](docs/PLAN.md): realtor setup, the realtor editor, architecture, data model, routes, milestones, assumptions
 - [`docs/NEW_REALTOR.md`](docs/NEW_REALTOR.md): the one-page checklist for setting up a realtor
+- [`docs/DEPLOY.md`](docs/DEPLOY.md): Vercel setup, previews, wildcard and custom domains
 - [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md): what's needed from the team
 - [`docs/existing-site/AUDIT.md`](docs/existing-site/AUDIT.md): audit of JW Group's current site and how this build improves on it
 - [`docs/existing-site/CONTENT_BRIEF.md`](docs/existing-site/CONTENT_BRIEF.md): brand facts, team, areas and compliance text, for the build

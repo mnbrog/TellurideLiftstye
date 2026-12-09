@@ -10,6 +10,8 @@
  *  5. `<slug>.localhost` for local work.
  *  6. Where switching is allowed, the tenant last picked with `?tenant=` (a cookie the
  *     proxy sets), so links keep working on plain localhost.
+ *  7. TENANT_FALLBACK, then (on Vercel previews only) the first tenant, so a
+ *     deployment never shows the "no site here" page for an unknown host.
  */
 
 export interface ResolveInput {
@@ -20,6 +22,8 @@ export interface ResolveInput {
   env: {
     TENANT_DEFAULT?: string;
     TENANT_DOMAINS?: string;
+    /** Shared mode: the tenant to serve when nothing else matches. */
+    TENANT_FALLBACK?: string;
     /** Comma-separated base domains: `<slug>.<base>` serves that tenant. */
     TENANT_WILDCARD_DOMAINS?: string;
     NODE_ENV?: string;
@@ -34,7 +38,7 @@ export type ResolveResult =
   | {
       slug: string;
       mode: "standalone" | "shared";
-      via: "default" | "query" | "domain" | "wildcard" | "localhost" | "cookie";
+      via: "default" | "query" | "domain" | "wildcard" | "localhost" | "cookie" | "fallback";
     }
   | { slug: null; mode: "standalone" | "shared"; reason: string };
 
@@ -128,6 +132,13 @@ export function resolveTenant(input: ResolveInput): ResolveResult {
   const remembered = input.cookieTenant?.trim();
   if (canSwitch && remembered && known.has(remembered)) {
     return { slug: remembered, mode: "shared", via: "cookie" };
+  }
+
+  const fallback = input.env.TENANT_FALLBACK?.trim();
+  if (fallback && known.has(fallback)) return { slug: fallback, mode: "shared", via: "fallback" };
+  const first = input.tenants[0]?.slug;
+  if (input.env.VERCEL_ENV === "preview" && first) {
+    return { slug: first, mode: "shared", via: "fallback" };
   }
 
   return { slug: null, mode: "shared", reason: `No site is set up for "${host || "(no host)"}"` };

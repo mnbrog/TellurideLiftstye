@@ -41,6 +41,7 @@ pull request branches work straight away (step 3).
   |---|---|---|
   | `ENABLE_EXPERIMENTAL_COREPACK` | All | `1` |
   | `TENANT_DOMAINS` | Production | `<project>.vercel.app=jw-group`, so the production URL shows JW Group before any real domain is attached |
+  | `TENANT_FALLBACK` | All | `jw-group`: the realtor shown on any address that matches nothing else |
   | `TENANT_WILDCARD_DOMAINS` | Production | the platform domain, once there is one (step 4) |
   | `<PREFIX>_RESO_*` | Production (and Preview if wanted) | MLS credentials, when they arrive |
 
@@ -48,10 +49,10 @@ pull request branches work straight away (step 3).
 
 ## 3. Using previews
 
-A preview URL (`…-git-<branch>-<team>.vercel.app`) has no realtor of its own.
-Open it with `?tenant=jw-group` (or any tenant folder's slug). A cookie keeps
-that choice while you click around; open `?tenant=<other>` to switch. A preview
-with no choice made shows a page listing every realtor.
+A preview URL (`…-git-<branch>-<team>.vercel.app`) has no realtor of its own,
+so it shows `TENANT_FALLBACK` if set, otherwise the first tenant folder
+(`jw-group`). Add `?tenant=<slug>` to switch; a cookie keeps that choice while
+you click around.
 
 `?tenant=` and the cookie only work on previews and locally. Production
 deployments ignore both.

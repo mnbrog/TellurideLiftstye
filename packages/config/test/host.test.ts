@@ -155,6 +155,43 @@ describe("resolveTenant", () => {
   });
 });
 
+describe("fallback tenant", () => {
+  const host = "tellurideliftstyle.vercel.app";
+
+  it("TENANT_FALLBACK serves a tenant when nothing else matches", () => {
+    const r = resolveTenant({ host, env: { TENANT_FALLBACK: "ouray-demo" }, tenants });
+    expect(r).toMatchObject({ slug: "ouray-demo", mode: "shared", via: "fallback" });
+    // A real domain still wins, and an unknown fallback is ignored.
+    expect(
+      resolveTenant({
+        host: "telluridelifestyle.com",
+        env: { TENANT_FALLBACK: "ouray-demo" },
+        tenants,
+      }).slug,
+    ).toBe("jw-group");
+    expect(resolveTenant({ host, env: { TENANT_FALLBACK: "ghost" }, tenants }).slug).toBeNull();
+  });
+
+  it("Vercel previews fall back to the first tenant; production doesn't", () => {
+    const prod = { NODE_ENV: "production" };
+    expect(resolveTenant({ host, env: { ...prod, VERCEL_ENV: "preview" }, tenants })).toMatchObject(
+      { slug: "jw-group", via: "fallback" },
+    );
+    expect(
+      resolveTenant({ host, env: { ...prod, VERCEL_ENV: "production" }, tenants }).slug,
+    ).toBeNull();
+    // The cookie from ?tenant= beats the fallback.
+    expect(
+      resolveTenant({
+        host,
+        cookieTenant: "ouray-demo",
+        env: { ...prod, VERCEL_ENV: "preview" },
+        tenants,
+      }).slug,
+    ).toBe("ouray-demo");
+  });
+});
+
 describe("tenantSwitchingAllowed", () => {
   it("allows local work and Vercel previews only", () => {
     expect(tenantSwitchingAllowed({ NODE_ENV: "development" })).toBe(true);

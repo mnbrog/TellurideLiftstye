@@ -63,7 +63,8 @@ Planned (not built yet): `pnpm sync` and `pnpm check:mls` (M1).
   `TENANT_DEFAULT` (standalone) → `?tenant=` locally and on Vercel previews →
   `TENANT_DOMAINS` → each config's `domains` → `<slug>.<base>` for each
   `TENANT_WILDCARD_DOMAINS` base → `<slug>.localhost` → the `dev-tenant` cookie the
-  proxy set after a `?tenant=` (previews and local only). Pages read it through
+  proxy set after a `?tenant=` (previews and local only) → `TENANT_FALLBACK` → on
+  Vercel previews, the first tenant. Pages read it through
   `currentTenant()` in `apps/web/src/lib/current-tenant.ts`.
 - **Config.** `packages/config/src/schema.ts` is the zod schema. Every error
   message is shown to an operator by `check:realtor`, so write them as plain

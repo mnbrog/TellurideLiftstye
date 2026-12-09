@@ -20,7 +20,8 @@ export default function NotFound() {
           <ul className="mt-2 list-disc pl-6">
             {listTenants().map(({ config }) => (
               <li key={config.slug}>
-                <a href={`/?tenant=${config.slug}`}>{config.name}</a> ({config.slug}.localhost)
+                <a href={`/?tenant=${config.slug}`}>{config.name}</a>
+                {process.env.VERCEL ? null : <> ({config.slug}.localhost)</>}
               </li>
             ))}
           </ul>

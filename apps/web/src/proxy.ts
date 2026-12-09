@@ -17,6 +17,7 @@ export function proxy(request: NextRequest) {
       TENANT_DEFAULT: process.env.TENANT_DEFAULT,
       TENANT_DOMAINS: process.env.TENANT_DOMAINS,
       TENANT_WILDCARD_DOMAINS: process.env.TENANT_WILDCARD_DOMAINS,
+      TENANT_FALLBACK: process.env.TENANT_FALLBACK,
       NODE_ENV: process.env.NODE_ENV,
       VERCEL_ENV: process.env.VERCEL_ENV,
     },

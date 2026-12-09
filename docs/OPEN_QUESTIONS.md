@@ -38,6 +38,10 @@ names what it blocks. The MVP is milestones M0 to M3 (see [PLAN.md](PLAN.md)).
 13. **Logo files:** SVG or high-res PNG of the JW Group mark and the
     JW Group / Telluride Properties / Forbes Global Properties lockup, dark and light.
     The image sent in chat didn't arrive as a file. Please upload it as an attachment.
+14a. **Brand bronze:** the site's bronze `#897451` is too light for text and
+    buttons on the paper color (3.8:1; accessibility needs 4.5:1). The build
+    uses a darker bronze, `#735f40`, for links and buttons. OK, or would you
+    rather pick the shade?
 14. **Fonts:** is there a licensed brand serif? If not, I'll propose open-licensed pairings.
 15. **Photography:** licensed hero and area photos (Telluride, Mountain Village, seasons) and current team headshots.
 16. **Legal brokerage name** for ads and attribution: "Telluride Properties", "Telluride Real Estate Corp", or both?

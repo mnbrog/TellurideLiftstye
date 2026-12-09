@@ -1,0 +1,7 @@
+{
+  "hero": {
+    "heading": "Homes for sale in {{city}}",
+    "subheading": "Every listing in {{areaList}}, updated through the day, with a local team to call."
+  },
+  "intro": "{{name}} helps people buy and sell homes in {{city}} and nearby. Tell us what you're looking for and we'll send you the homes that fit."
+}

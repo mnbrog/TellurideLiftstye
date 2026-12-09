@@ -1,0 +1,125 @@
+import { z } from "zod";
+
+/**
+ * The shape of `tenants/<slug>/config.ts`.
+ *
+ * This file holds setup, branding and legal text only. Day-to-day content
+ * (bio, team, pages) lives in the database from M3 on and is edited in /admin.
+ * Every message here is shown to the operator by `pnpm check:realtor`, so
+ * write them as plain instructions.
+ */
+
+const hexColor = (what: string) =>
+  z.string().regex(/^#[0-9a-fA-F]{6}$/, `${what} must be a 6-digit hex color, like #1f2a33`);
+
+const nonEmpty = (message: string) => z.string().trim().min(1, message);
+
+const fontStack = z
+  .string()
+  .regex(
+    /^[\w\s,"'-]+$/,
+    "A font list may only use letters, digits, spaces, commas, quotes and dashes",
+  );
+
+export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export const themePresetNames = ["editorial", "modern"] as const;
+export type ThemePresetName = (typeof themePresetNames)[number];
+
+const areaSchema = z.object({
+  slug: z.string().regex(SLUG_PATTERN, "Each area needs a slug in lower-case-with-dashes"),
+  name: nonEmpty("Each area needs a name"),
+});
+
+const addressSchema = z.object({
+  street: nonEmpty("Add the office street address"),
+  city: nonEmpty("Add the office city"),
+  region: nonEmpty("Add the office state"),
+  postalCode: nonEmpty("Add the office ZIP code"),
+});
+
+export const tenantConfigSchema = z.object({
+  slug: z.string().regex(SLUG_PATTERN, "The slug must be lower-case words joined by dashes"),
+  name: nonEmpty("Add the business name"),
+  tagline: z.string().default(""),
+  brokerage: z.object({
+    name: nonEmpty("Add the brokerage name"),
+    office: addressSchema.optional(),
+  }),
+  contact: z.object({
+    phone: z
+      .string()
+      .trim()
+      .min(1, "Add a phone number")
+      .regex(/^[0-9()+\-.\s]{7,20}$/, "The phone number has characters that aren't digits"),
+    /** Public email shown on the site. Lead routing addresses live in env, not here. */
+    email: z.email("The email address doesn't look right").optional(),
+  }),
+  region: z.object({
+    city: nonEmpty("Add the main city"),
+    state: z.string().regex(/^[A-Z]{2}$/, "Use the two-letter state code, like CO"),
+    timezone: nonEmpty("Add a timezone, like America/Denver"),
+  }),
+  areas: z.array(areaSchema).min(1, "Add at least one service area"),
+  theme: z.object({
+    preset: z.enum(themePresetNames, "Pick a theme preset: editorial or modern"),
+    colors: z.object({
+      /** Main text and dark backgrounds. */
+      ink: hexColor("The ink color"),
+      /** Buttons and links. Must be readable on paper. */
+      accent: hexColor("The accent color"),
+      /** Page background. */
+      paper: hexColor("The paper color"),
+    }),
+    /** CSS font-family lists. Letters, digits, spaces, commas, quotes and dashes only. */
+    fonts: z
+      .object({
+        heading: fontStack.optional(),
+        body: fontStack.optional(),
+      })
+      .default({}),
+  }),
+  logo: z
+    .object({
+      src: nonEmpty("Add the logo file path"),
+      alt: nonEmpty("Add the logo's alt text"),
+    })
+    .optional(),
+  /** Production hostnames for this realtor, e.g. ["example.com", "www.example.com"]. */
+  domains: z.array(z.string().regex(/^[a-z0-9.-]+$/, "Domains are lower-case hostnames only")),
+  mls: z.object({
+    name: nonEmpty("Add the MLS's name"),
+    /** Prefix for this realtor's env vars, e.g. JW_GROUP → JW_GROUP_RESO_BASE_URL. */
+    envPrefix: z.string().regex(/^[A-Z][A-Z0-9_]*$/, "The env prefix must be UPPER_SNAKE_CASE"),
+  }),
+  idx: z.object({
+    disclaimer: nonEmpty("The IDX disclaimer is empty"),
+    showListingOffice: z.boolean().default(true),
+    showListingAgent: z.boolean().default(false),
+    soldDataAllowed: z.boolean().default(false),
+    /** Set to true once the MLS has confirmed the wording in writing. */
+    confirmedWithMls: z.boolean().default(false),
+  }),
+  compliance: z.object({
+    fairHousingStatement: nonEmpty("Add the fair-housing statement"),
+    leadConsent: nonEmpty("Add the consent text shown on lead forms"),
+  }),
+  social: z
+    .object({
+      facebook: z.url().optional(),
+      instagram: z.url().optional(),
+      tiktok: z.url().optional(),
+    })
+    .default({}),
+  map: z.object({
+    center: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
+    zoom: z.number().min(1).max(20),
+  }),
+  /** Optional, tenant-only features. Shared code checks these flags, never the slug. */
+  modules: z.record(z.string(), z.boolean()).default({}),
+});
+
+/** What a tenant writes in config.ts (defaults may be left out). */
+export type TenantConfigInput = z.input<typeof tenantConfigSchema>;
+/** What the app uses after defaults are applied. */
+export type TenantConfig = z.output<typeof tenantConfigSchema>;

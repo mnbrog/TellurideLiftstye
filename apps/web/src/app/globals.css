@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/*
+ * Theme tokens come from CSS custom properties set on <html> per tenant
+ * (see packages/themes). Nothing tenant-specific is compiled in here.
+ */
+@theme inline {
+  --color-ink: var(--t-color-ink);
+  --color-accent: var(--t-color-accent);
+  --color-paper: var(--t-color-paper);
+  --color-muted: var(--t-color-muted);
+  --color-line: var(--t-color-line);
+  --color-surface: var(--t-color-surface);
+  --font-heading: var(--t-font-heading);
+  --font-body: var(--t-font-body);
+  --radius-theme: var(--t-radius);
+  --spacing-section: var(--t-section-space);
+}
+
+/* In the base layer, so utilities like text-paper win over these defaults. */
+@layer base {
+  html {
+    background: var(--t-color-paper, #fff);
+    color: var(--t-color-ink, #111);
+    font-family: var(--t-font-body, system-ui, sans-serif);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--t-font-heading);
+    font-weight: var(--t-heading-weight, 500);
+    text-transform: var(--t-heading-case, none);
+  }
+
+  a {
+    color: var(--t-color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  .bg-ink a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--t-color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

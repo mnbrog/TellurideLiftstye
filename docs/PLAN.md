@@ -1,7 +1,7 @@
 # Build plan: a website platform for realtors
 
-Status: **draft, waiting for approval before Milestone 1.** The MVP is
-milestones M0 to M3.
+Status: **M0 built** (see the M0 section for what shipped and what's deferred);
+M1 is next. The MVP is milestones M0 to M3.
 Inputs: [`BUILDOUT_PROMPT.md`](BUILDOUT_PROMPT.md), the PoC in [`../poc/`](../poc/),
 the skills in [`../.claude/skills/`](../.claude/skills/), and, for the first
 realtor, the audit of the current JW Group site in [`existing-site/`](existing-site/)
@@ -252,6 +252,25 @@ screenshots at 390 px and 1440 px, Lighthouse, an update to this file and
 - **Accept when:** CI is green on an app that renders JW Group and Ouray Demo
   shells on two hosts and in standalone mode; a test runs `new-realtor`
   non-interactively, then `check:realtor`, then renders the new tenant's home page.
+
+**M0 status (Dec 2026): done, with these differences.**
+- Shipped: pnpm workspace, TypeScript strict, ESLint 10, Prettier, Vitest,
+  Playwright, CI; `packages/config` (schema, host routing, checks) and
+  `packages/themes` (editorial, modern); `tenants/_template`, `pnpm new-realtor`,
+  `pnpm check:realtor`, the generated tenant registry, `proxy.ts` host routing;
+  `tenants/jw-group` and `tenants/ouray-demo` (made with `new-realtor`). The shell
+  renders a home page (hero, intro, areas, team, contact) and a footer with the
+  IDX disclaimer and fair-housing statement.
+- Deferred to M1: PGlite and the database (nothing in M0 needs data yet), live
+  MLS credential and field-coverage checks in `check:realtor`.
+- Deferred to M2: self-hosted fonts (the presets name Newsreader and Inter with
+  system fallbacks), Lighthouse CI, screenshot baselines (e2e saves screenshots
+  but doesn't compare them yet), per-realtor favicons.
+- Changed: the team list is seed content (`seed/team.json`), not config, to
+  match "day-to-day content lives in the database". JW Group's accent is
+  `#735f40`, a darker bronze, because the brand's `#897451` is 3.8:1 on paper
+  and fails AA.
+- Versions: TypeScript is 6.0.x (typescript-eslint doesn't support 7 yet).
 
 #### M1: data foundation
 - `packages/mls`: port `reso.js` to TS. Keep and extend the fake OData server

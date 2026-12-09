@@ -59,6 +59,8 @@ const addressSchema = z.object({
   city: nonEmpty("Add the office city"),
   region: nonEmpty("Add the office state"),
   postalCode: nonEmpty("Add the office ZIP code"),
+  /** [longitude, latitude] of the door, for the office map on About and Contact. */
+  location: lngLat.optional(),
 });
 
 export const tenantConfigSchema = z.object({

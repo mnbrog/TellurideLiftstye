@@ -365,7 +365,7 @@ function crossCheckSeeds(config: TenantConfig, seeds: Seeds, dir: string, result
   needPhoto(seeds.home.storyPhoto, "seed/home.json (storyPhoto)");
   seeds.team.forEach((p) => needPhoto(p.photo, `seed/team.json (${p.name})`));
   for (const key of Object.keys(seeds.pages) as Array<keyof Seeds["pages"]>) {
-    needPhoto(seeds.pages[key].hero, `seed/pages.json (${key})`);
+    needPhoto(seeds.pages[key]?.hero, `seed/pages.json (${key})`);
   }
 
   const areaSlugs = new Set(config.areas.map((a) => a.slug));

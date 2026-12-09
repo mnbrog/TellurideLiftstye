@@ -180,6 +180,35 @@ const pageSeedSchema = z.object({
       }),
     )
     .default([]),
+  /** Short titled points shown as a row: values, how we market a home, and so on. */
+  highlightsHeading: z.string().optional(),
+  highlights: z
+    .array(
+      z.object({
+        title: text("Each highlight needs a title"),
+        body: text("Each highlight needs a sentence or two"),
+      }),
+    )
+    .default([]),
+  /** Press and print mentions. Add a link when there is one. */
+  press: z
+    .array(
+      z.object({
+        outlet: text("Each press item needs the outlet, like Forbes"),
+        title: text("Each press item needs the article title"),
+        date: z.string().optional(),
+        url: z.url("A press link must be a full URL, starting with https://").optional(),
+      }),
+    )
+    .default([]),
+});
+
+/** Intro text for list pages (/areas, /team). Optional: the site writes a plain default. */
+const introSeedSchema = z.object({
+  eyebrow: z.string().optional(),
+  title: text("Each intro in seed/pages.json needs a title"),
+  lede: text("Each intro in seed/pages.json needs a lede"),
+  hero: photoRef.optional(),
 });
 
 /** Copy for the standard pages (seed/pages.json). */
@@ -188,6 +217,8 @@ export const pagesSeedSchema = z.object({
   buying: pageSeedSchema,
   selling: pageSeedSchema,
   contact: pageSeedSchema,
+  areas: introSeedSchema.optional(),
+  team: introSeedSchema.optional(),
 });
 
 export type PageSeed = z.output<typeof pageSeedSchema>;

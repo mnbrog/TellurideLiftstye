@@ -64,3 +64,17 @@ export function featuredAreas(tenant: Tenant): Area[] {
 export function getMember(tenant: Tenant, slug: string): TeamMember | undefined {
   return tenant.team.find((m) => m.slug === slug);
 }
+
+/** Other areas, closest first (by center), for "nearby" rows. */
+export function nearbyAreas(tenant: Tenant, slug: string, count = 3): Area[] {
+  const all = listAreas(tenant);
+  const here = all.find((a) => a.slug === slug);
+  const others = all.filter((a) => a.slug !== slug);
+  if (!here?.center) return others.slice(0, count);
+  const [x, y] = here.center;
+  const dist = (a: Area) =>
+    a.center
+      ? Math.hypot((a.center[0] - x) * Math.cos((y * Math.PI) / 180), a.center[1] - y)
+      : Infinity;
+  return others.sort((a, b) => dist(a) - dist(b)).slice(0, count);
+}

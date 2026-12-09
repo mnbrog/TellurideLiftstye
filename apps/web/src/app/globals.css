@@ -832,3 +832,33 @@ html[data-scrolled] .site-header[data-overlay] .header-call {
     padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
   }
 }
+
+/* ---------------------------------------------------------------- faq */
+
+@layer components {
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.35s var(--ease-out-soft);
+  }
+  .faq-icon::after {
+    transform: rotate(90deg);
+  }
+  .faq[open] .faq-icon::after {
+    transform: rotate(0deg);
+  }
+  .faq summary:hover {
+    color: var(--t-color-accent);
+  }
+  .faq summary:focus-visible {
+    outline: 2px solid var(--t-color-accent);
+    outline-offset: 4px;
+  }
+}

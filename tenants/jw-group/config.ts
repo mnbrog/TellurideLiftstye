@@ -17,6 +17,8 @@ const config = {
       city: "Telluride",
       region: "CO",
       postalCode: "81435",
+      // Approximate, from the street address. Confirm before launch.
+      location: [-107.8139, 37.9378],
     },
   },
   contact: {

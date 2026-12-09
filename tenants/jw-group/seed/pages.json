@@ -25,6 +25,40 @@
           "Since 2020 the team has closed 135 sales worth $282 million. Those figures are ours, reported by JW Group."
         ]
       }
+    ],
+    "highlightsHeading": "How we work with you",
+    "highlights": [
+      {
+        "title": "Communication",
+        "body": "We learn what you want from Telluride first, then tell you plainly how the market looks for it, so you can decide with confidence."
+      },
+      {
+        "title": "Expertise",
+        "body": "Decades here and a wide network help us find the property others miss, and explain the rules that come with it."
+      },
+      {
+        "title": "Connection",
+        "body": "Builders, property managers, movers and neighbors: we introduce you to the people who make a mountain home work, before and after closing."
+      }
+    ],
+    "press": [
+      {
+        "outlet": "Forbes",
+        "title": "Inside A Sprawling $8 Million Spread In One Of Colorado's Prettiest Ski Towns",
+        "date": "June 17, 2025"
+      },
+      {
+        "outlet": "Forbes Global Properties",
+        "title": "Colorado's Mountain Landscape Drove The Design Of This $10.8 Million Ranch Home In Telluride"
+      },
+      {
+        "outlet": "Forbes Global Properties",
+        "title": "New construction located in Telluride's most walkable neighborhood"
+      },
+      {
+        "outlet": "Truly Telluride",
+        "title": "Volume 48"
+      }
     ]
   },
   "buying": {
@@ -62,6 +96,20 @@
           "Many homes in the region are deed-restricted for people who live and work in the county, with occupancy rules and sometimes price caps. We'll tell you which homes are and what that means.",
           "Snow, roads and access matter. Ask us about snowmelt driveways, plowing, winter road access and what it costs to run a home at this altitude."
         ]
+      },
+      {
+        "heading": "Moving here full-time",
+        "body": [
+          "Year-round life in Telluride means thinking about schools, commutes and winter. Many people who work in town live down valley in Lawson Hill, Placerville or Norwood, where homes cost less and the drive is 15 to 45 minutes.",
+          "We can introduce you to local lenders, builders and the people who run the services you will use, and tell you what a first winter here is really like."
+        ]
+      },
+      {
+        "heading": "Buying a second home",
+        "body": [
+          "Most second-home buyers weigh three things: time to the lifts, who looks after the home when they are away, and whether it can be rented. Each of those points toward different neighborhoods.",
+          "We check HOA dues, rental rules, management options and travel time from the Telluride and Montrose airports before you choose, so the home fits how often you will really be here."
+        ]
       }
     ],
     "faq": [
@@ -76,6 +124,14 @@
       {
         "question": "Can I rent the home when I'm not using it?",
         "answer": "It depends on where the home is and its HOA. Rules differ between the Town of Telluride, Mountain Village and the county, so we check each home before you offer."
+      },
+      {
+        "question": "How long does a purchase take?",
+        "answer": "Most purchases close 30 to 45 days after an accepted offer. Cash purchases can close faster, and new construction or deed-restricted homes can take longer."
+      },
+      {
+        "question": "What does it cost to own a home here?",
+        "answer": "Beyond the mortgage, budget for property tax, insurance, HOA dues where they apply, snow removal and higher utility costs at altitude. We will give you real figures for any home you are considering."
       }
     ]
   },
@@ -114,6 +170,33 @@
       {
         "question": "When is the best time to sell?",
         "answer": "Homes show best in summer and in snow, and buyers are in town during both seasons. We'll suggest timing based on your home and the market."
+      },
+      {
+        "question": "When is the best time to sell?",
+        "answer": "Many buyers visit in ski season and in summer, so homes often list ahead of those seasons. The right time for your home depends on its type and location; we will look at recent sales with you."
+      },
+      {
+        "question": "Can I sell while I am not in Telluride?",
+        "answer": "Yes. We handle showings, inspections and contractors on site and keep you updated, and closings can be signed remotely."
+      }
+    ],
+    "highlightsHeading": "How we market your home",
+    "highlights": [
+      {
+        "title": "Priced from real sales",
+        "body": "We set the price from recent comparable sales and what is competing with your home now, and show you the numbers behind it."
+      },
+      {
+        "title": "Photography and film",
+        "body": "Professional photos, video and floor plans, taken in the season and light that suit the home."
+      },
+      {
+        "title": "Reach beyond the valley",
+        "body": "Through Telluride Properties and Forbes Global Properties, your home reaches buyers across the country and abroad, not only those already here."
+      },
+      {
+        "title": "Ready before it lists",
+        "body": "We walk the home with you and suggest the few repairs and touches worth doing, and the ones that are not."
       }
     ]
   },
@@ -122,5 +205,16 @@
     "title": "Talk to us",
     "lede": "Ask about a home, book a showing or get a value for yours. A person on the team will answer, usually the same day.",
     "hero": "telluride-street-snow"
+  },
+  "areas": {
+    "eyebrow": "Area guides",
+    "title": "Where to live around Telluride",
+    "lede": "From the Victorian grid in town to ranch land down valley, each place here has its own pace, rules and price. Start with the guides, then see what is for sale in each.",
+    "hero": "ridge-panorama"
+  },
+  "team": {
+    "eyebrow": "The team",
+    "title": "The people you will work with",
+    "lede": "Six brokers who live in the valley, led by Ben Jackson and Andrew “Drufur” Williamson. You deal with the same people from the first call to the closing, and after it."
   }
 }

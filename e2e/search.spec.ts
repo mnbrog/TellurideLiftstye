@@ -106,3 +106,28 @@ test.describe("listing page", () => {
     await expect(form.getByRole("status")).toContainText("Thank you");
   });
 });
+
+test.describe("areas", () => {
+  test("the index lists every area, and each guide shows its homes", async ({ page }) => {
+    await page.goto(`${jw}/areas`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Where to live around Telluride",
+    );
+    await expect(page.getByRole("link", { name: "Mountain Village Core" })).toBeVisible();
+    expect(await page.locator("main article").count()).toBe(14);
+
+    await page.getByRole("link", { name: "Lawson Hill", exact: true }).click();
+    await expect(page).toHaveURL(/\/areas\/lawson-hill$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lawson Hill");
+    await expect(page.getByRole("heading", { name: "The market now" })).toBeVisible();
+    await expect(page.getByTestId("listing-attribution").first()).toBeVisible();
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ld.map((t) => JSON.parse(t)["@type"])).toContain("Place");
+  });
+
+  test("an unknown area is a 404", async ({ request }) => {
+    // Node can't resolve *.localhost; 127.0.0.1 maps to jw-group in e2e.
+    const res = await request.get("http://127.0.0.1:3100/areas/nowhere");
+    expect(res.status()).toBe(404);
+  });
+});

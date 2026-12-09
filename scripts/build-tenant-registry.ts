@@ -1,11 +1,10 @@
 /**
- * Writes apps/web/src/generated/tenants.ts, which imports every tenant folder's
+ * Builds apps/web/src/generated/tenants.ts (run by `pnpm build:tenants`, see build-tenants.ts), which imports every tenant folder's
  * config and home seed. Adding a realtor is a new folder, never a code edit.
  * Runs before dev, build and typecheck. Fails if any tenant has config errors.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
 import { checkRealtor, listTenantSlugs, printCheck, repoRoot } from "./lib/realtor.ts";
 
 export const registryPath = path.join(repoRoot, "apps/web/src/generated/tenants.ts");
@@ -44,15 +43,4 @@ export async function buildRegistry(): Promise<string[]> {
   await mkdir(path.dirname(registryPath), { recursive: true });
   await writeFile(registryPath, renderRegistry(slugs));
   return slugs;
-}
-
-// Run directly (not imported). pathToFileURL keeps this right on Windows paths.
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try {
-    const slugs = await buildRegistry();
-    console.log(`Tenant registry: ${slugs.join(", ") || "(none)"}`);
-  } catch (err) {
-    console.error(`✗ ${(err as Error).message}`);
-    process.exitCode = 1;
-  }
 }

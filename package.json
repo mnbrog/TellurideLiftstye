@@ -11,7 +11,7 @@
     "dev": "pnpm --filter @realtor/web dev",
     "build": "pnpm --filter @realtor/web build",
     "start": "pnpm --filter @realtor/web start",
-    "build:tenants": "tsx scripts/build-tenant-registry.ts",
+    "build:tenants": "tsx scripts/build-tenants.ts",
     "new-realtor": "tsx scripts/new-realtor.ts",
     "check:realtor": "tsx scripts/check-realtor.ts",
     "test": "vitest run",

@@ -21,6 +21,8 @@ export interface SearchFilters {
   maxPrice?: number;
   minBeds?: number;
   minBaths?: number;
+  /** Smallest lot size in acres. */
+  minAcres?: number;
   propertyType?: PropertyType;
   status?: StatusFilter;
   keywords?: string[];

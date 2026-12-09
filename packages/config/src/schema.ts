@@ -172,6 +172,24 @@ export const tenantConfigSchema = z.object({
     center: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
     zoom: z.number().min(1).max(20),
   }),
+  /**
+   * Starting values for the mortgage estimate on listing pages and /buying.
+   * People can change them; the page says they are examples, not a quote.
+   */
+  mortgage: z
+    .object({
+      /** Example annual interest rate, in percent. Review it every few months. */
+      ratePct: z
+        .number()
+        .min(0.5, "The example mortgage rate looks too low")
+        .max(20, "The example mortgage rate looks too high")
+        .default(6.5),
+      downPaymentPct: z.number().min(0).max(100).default(20),
+      termYears: z.union([z.literal(10), z.literal(15), z.literal(20), z.literal(30)]).default(30),
+      /** Homeowner's insurance per year, as a percent of the price. */
+      insurancePct: z.number().min(0).max(5).default(0.35),
+    })
+    .default({ ratePct: 6.5, downPaymentPct: 20, termYears: 30, insurancePct: 0.35 }),
   /** Optional, tenant-only features. Shared code checks these flags, never the slug. */
   modules: z.record(z.string(), z.boolean()).default({}),
 });

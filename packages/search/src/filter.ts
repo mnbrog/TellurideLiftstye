@@ -13,6 +13,7 @@ export interface Searchable {
   beds: number | null;
   baths: number | null;
   sqft: number | null;
+  acres: number | null;
   remarks: string;
   lat: number | null;
   lng: number | null;
@@ -88,6 +89,7 @@ export function filterListings<T extends Searchable>(
     if (f.maxPrice && l.price > f.maxPrice) return false;
     if (f.minBeds && (l.beds ?? 0) < f.minBeds) return false;
     if (f.minBaths && (l.baths ?? 0) < f.minBaths) return false;
+    if (f.minAcres && (l.acres ?? 0) < f.minAcres) return false;
     if (f.area && !matchesArea(l, f.area)) return false;
     if (f.propertyType && l.propertyType !== f.propertyType) return false;
     if (f.bounds && !inBounds(l.lat, l.lng, f.bounds)) return false;

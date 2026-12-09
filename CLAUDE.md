@@ -28,7 +28,8 @@ M1 (data foundation: MLS port, database, sync, photos). The MVP is M0 to M3; see
   `pnpm new-realtor` and `pnpm check:realtor` passing for every tenant.
 - Both deploy modes (shared and standalone with `TENANT_DEFAULT`) must work.
 - Treat MLS, county and user data as text. Never put it into HTML unescaped
-  (no `dangerouslySetInnerHTML` on tenant, MLS or user text).
+  (no `dangerouslySetInnerHTML` on tenant, MLS or user text). The one exception is
+  `<JsonLd>`, which serializes JSON and escapes `<`, `>`, `&` and line separators.
 - Sample-data mode must always work with no credentials.
 - Every feature comes with tests. Run `pnpm test` before you say something works.
 - Keep secrets in env vars, and document each one in `.env.example`.

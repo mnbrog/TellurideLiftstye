@@ -179,6 +179,16 @@ describe("shareable URLs", () => {
     expect(filtersToParams(f, "newest", AREAS).get("max")).toBe("3000000");
   });
 
+  it("filters and shares a minimum lot size", () => {
+    const f = filtersFromParams({ acres: "2.5" }, AREAS);
+    expect(f.minAcres).toBe(2.5);
+    expect(filtersToParams(f).toString()).toBe("acres=2.5");
+    for (const l of filterListings(listings, { ...f, status: "any" })) {
+      expect(l.acres ?? 0).toBeGreaterThanOrEqual(2.5);
+    }
+    expect(describeFilters(f)).toBe("2.5+ acres");
+  });
+
   it("ignores junk values", () => {
     const f = filtersFromParams(
       { area: "nowhere", min: "-5", beds: "lots", type: "castle", status: "x", bounds: "1,2,3" },

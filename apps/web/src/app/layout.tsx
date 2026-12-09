@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { themeCssVars } from "@realtor/themes";
 import { currentTenant } from "@/lib/current-tenant";
+import { siteOrigin } from "@/lib/seo";
 import { instrumentSans, inter, newsreader, newsreaderItalic } from "./fonts";
 import "./globals.css";
 
@@ -10,6 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!tenant) return { title: "Site not found", robots: { index: false } };
   const { config } = tenant;
   return {
+    metadataBase: new URL(await siteOrigin()),
     title: {
       default: `${config.name} | ${config.region.city} real estate`,
       template: `%s | ${config.name}`,

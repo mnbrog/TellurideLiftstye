@@ -20,6 +20,7 @@ export function describeFilters(
   if (f.propertyType) parts.push(TYPE_WORDS[f.propertyType]);
   if (f.minBeds) parts.push(`${f.minBeds}+ beds`);
   if (f.minBaths) parts.push(`${f.minBaths}+ baths`);
+  if (f.minAcres) parts.push(`${f.minAcres}+ acres`);
   if (f.area) parts.push(`in ${areaName(f.area) ?? f.area}`);
   if (f.minPrice && f.maxPrice)
     parts.push(`${formatPriceShort(f.minPrice)}–${formatPriceShort(f.maxPrice)}`);

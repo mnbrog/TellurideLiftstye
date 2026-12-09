@@ -38,7 +38,7 @@ export default defineConfig({
     {
       command: `pnpm --filter @realtor/web exec next start -p ${SHARED}`,
       url: `http://127.0.0.1:${SHARED}/api/health`,
-      env: { TENANT_DOMAINS: "127.0.0.1=jw-group" },
+      env: { TENANT_DOMAINS: "127.0.0.1=jw-group", LEADS_DIR: "test-results/leads" },
       reuseExistingServer: !process.env.CI,
     },
     {

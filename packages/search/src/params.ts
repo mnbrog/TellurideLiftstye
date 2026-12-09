@@ -75,6 +75,8 @@ export function filtersFromParams(
   if (beds) f.minBeds = beds;
   const baths = positiveInt(get("baths"), 20);
   if (baths) f.minBaths = baths;
+  const acres = Number(get("acres"));
+  if (Number.isFinite(acres) && acres > 0) f.minAcres = Math.min(acres, 10_000);
   const type = TYPE_PARAM[get("type") ?? ""];
   if (type) f.propertyType = type;
   const status = get("status") as StatusFilter | undefined;
@@ -103,6 +105,7 @@ export function filtersToParams(
   if (differs("maxPrice")) p.set("max", String(f.maxPrice));
   if (differs("minBeds")) p.set("beds", String(f.minBeds));
   if (differs("minBaths")) p.set("baths", String(f.minBaths));
+  if (differs("minAcres")) p.set("acres", String(f.minAcres));
   if (differs("status") && f.status !== "active") p.set("status", f.status as string);
   if (f.bounds) p.set("bounds", f.bounds.map((n) => n.toFixed(4)).join(","));
   if (sort !== "newest") p.set("sort", sort);

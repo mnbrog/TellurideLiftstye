@@ -1,0 +1,108 @@
+import { expect, test } from "@playwright/test";
+
+const jw = "http://jw-group.localhost:3100";
+
+test.describe("search", () => {
+  test("filters update the results and a shareable URL", async ({ page }, testInfo) => {
+    await page.goto(`${jw}/search`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Homes for sale");
+    const cards = page.locator("[data-listing-id]");
+    await expect(cards.first()).toBeVisible();
+    await expect(cards.first().getByTestId("listing-attribution")).toContainText(
+      "Listing courtesy of",
+    );
+    await expect(page.getByTestId("idx-disclaimer")).toBeVisible();
+
+    if (testInfo.project.name === "phone")
+      await page.getByRole("button", { name: /^Filters/ }).click();
+    await page.locator(".filter-segmented").getByText("Condos", { exact: true }).click();
+    await expect(page).toHaveURL(/[?&]type=condo/);
+    await expect(page.getByRole("link", { name: "Remove filter: Condos" })).toBeVisible();
+    for (const label of await page.locator("[data-listing-id] .eyebrow").allTextContents()) {
+      expect(label.trim().toLowerCase()).toBe("condo");
+    }
+  });
+
+  test("a shared URL restores the search, and an impossible one explains itself", async ({
+    page,
+  }) => {
+    await page.goto(`${jw}/search?type=land&acres=2`);
+    await expect(page.getByRole("link", { name: "Remove filter: Land" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Remove filter: 2+ acres" })).toBeVisible();
+
+    await page.goto(`${jw}/search?min=30000000&max=250000`);
+    await expect(page.getByText("No homes match all of these filters")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Show all homes" })).toHaveAttribute(
+      "href",
+      "/search",
+    );
+  });
+
+  test("phones don't download the map until it's opened", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "phone", "the map pane is always visible on desktop");
+    await page.goto(`${jw}/search`);
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator(".maplibregl-canvas")).toHaveCount(0);
+    // Only now does the browser fetch the map code (a new script chunk).
+    const scripts: string[] = [];
+    page.on("request", (r) => r.resourceType() === "script" && scripts.push(r.url()));
+    await page.getByRole("button", { name: "Map" }).click();
+    await expect.poll(() => scripts.length).toBeGreaterThan(0);
+    await expect(page.locator(".maplibregl-canvas")).toHaveCount(1);
+    await expect(page.getByRole("region", { name: /Map of the results/ })).toBeVisible();
+  });
+});
+
+test.describe("listing page", () => {
+  test("shows facts, attribution, structured data and the photo viewer", async ({
+    page,
+  }, testInfo) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(`${jw}/search?type=home`);
+    await page.locator("[data-listing-id] h3 a").first().click();
+    await expect(page).toHaveURL(/\/homes\/S\d+\/[a-z0-9-]+$/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByTestId("listing-attribution").first()).toBeVisible();
+    await expect(page.getByText("This is a sample listing.")).toBeVisible();
+
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const types = ld.map((t) => JSON.parse(t)["@type"]);
+    expect(types).toContain("RealEstateAgent");
+    expect(types).toContain("RealEstateListing");
+
+    await page.getByRole("button", { name: /\d+ photos/ }).click();
+    const viewer = page.getByRole("dialog", { name: /^Photos of/ });
+    await expect(viewer).toBeVisible();
+    await expect(page).toHaveURL(/#photo-1$/);
+    await page.keyboard.press("Escape");
+    await expect(viewer).toBeHidden();
+
+    await page.screenshot({
+      path: `test-results/screens/listing-${testInfo.project.name}.png`,
+      fullPage: true,
+    });
+    expect(errors).toEqual([]);
+  });
+
+  test("a partial URL redirects to the listing's canonical address", async ({ page }) => {
+    await page.goto(`${jw}/search`);
+    const href = (await page.locator("[data-listing-id] h3 a").first().getAttribute("href"))!;
+    const mls = href.split("/")[2];
+    await page.goto(`${jw}/homes/${mls}`);
+    await expect(page).toHaveURL(`${jw}${href}`);
+  });
+
+  test("the inquiry form checks what's missing, then thanks the person", async ({ page }) => {
+    await page.goto(`${jw}/search?type=home`);
+    await page.locator("[data-listing-id] h3 a").first().click();
+    const form = page.locator("#inquire");
+    await form.getByRole("button", { name: "Send" }).click();
+    await expect(form.getByText("Please add your name.")).toBeVisible();
+    await form.getByLabel("Name", { exact: true }).fill("Test Person");
+    await form.getByLabel("Email", { exact: true }).fill("test@example.com");
+    await form.getByRole("checkbox").check();
+    await form.getByRole("button", { name: "Send" }).click();
+    await expect(form.getByRole("status")).toContainText("Thank you");
+  });
+});

@@ -4,9 +4,8 @@ import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { homeSeedSchema, tenantConfigSchema } from "@realtor/config";
+import { homeSeedSchema, teamSeedSchema, tenantConfigSchema } from "@realtor/config";
 import { HomePage } from "@/components/home-page";
-import { buildTenant } from "@/lib/build-tenant";
 import { SiteFooter } from "@/components/site-footer";
 import {
   checkRealtor,
@@ -53,13 +52,15 @@ describe("pnpm new-realtor, non-interactive", () => {
     const home = homeSeedSchema.parse(
       JSON.parse(await readFile(path.join(dir, "seed/home.json"), "utf8")),
     );
-    const team = JSON.parse(await readFile(path.join(dir, "seed/team.json"), "utf8"));
+    const team = teamSeedSchema.parse(
+      JSON.parse(await readFile(path.join(dir, "seed/team.json"), "utf8")),
+    );
     expect(config.compliance.leadConsent).toContain("Silverton Peak Homes");
     expect(home.hero.subheading).toContain("Silverton and Ophir");
 
     const html = renderToStaticMarkup(
       createElement("div", null, [
-        createElement(HomePage, { key: "h", tenant: buildTenant(config, { home, team }) }),
+        createElement(HomePage, { key: "h", tenant: { config, home, team } }),
         createElement(SiteFooter, { key: "f", config, year: 2026 }),
       ]),
     );
@@ -116,10 +117,10 @@ describe("helpers", () => {
     expect(out).toContain('import config1 from "../../../../tenants/b/config.ts";');
     expect(out).toContain('import sample0 from "../../../../tenants/a/sample/listings.json";');
     expect(out).toContain(
-      '{ slug: "a", config: config0, home: home0, team: team0, testimonials: testimonials0, areas: areas0, sample: sample0 },',
+      '{ slug: "a", config: config0, home: home0, team: team0, sample: sample0 },',
     );
     expect(out).toContain(
-      '{ slug: "b", config: config1, home: home1, team: team1, testimonials: testimonials1, areas: areas1, sample: null },',
+      '{ slug: "b", config: config1, home: home1, team: team1, sample: null },',
     );
   });
 });

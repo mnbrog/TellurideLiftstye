@@ -51,36 +51,10 @@ test.describe("JW Group first draft", () => {
     await expect(page).toHaveURL(/\/homes\/S4001\/118-sample-spur-ln-telluride$/);
   });
 
-  test("team page links to each person's bio", async ({ page }) => {
+  test("team page lists the team with license numbers", async ({ page }) => {
     await page.goto(`${jw}/team`);
+    await expect(page.getByText("Ben Jackson")).toBeVisible();
     await expect(page.getByText("License FA040006150")).toBeVisible();
-    await page.getByRole("link", { name: /Ben Jackson/ }).click();
-    await expect(page).toHaveURL(/\/team\/ben-jackson$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ben Jackson");
-    await expect(page.getByText("Freewheelin' Bike & Board")).toBeVisible();
-    await expect(page.getByRole("link", { name: "(970) 708-1495" }).first()).toBeVisible();
-  });
-
-  test("area pages show the guide and that area's homes", async ({ page }) => {
-    await page.goto(`${jw}/areas`);
-    await page.getByRole("link", { name: /Lawson Hill/ }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lawson Hill");
-    await expect(page.getByText("developed in 1992")).toBeVisible();
-    await expect(page.locator("article").first()).toContainText("Lawson");
-  });
-
-  test("an area without a guide still lists homes, and unknown areas 404", async ({
-    page,
-    request,
-  }) => {
-    await page.goto(`${jw}/areas/ridgway`);
-    await expect(
-      page.getByRole("heading", { level: 2, name: "Homes for sale in Ridgway" }),
-    ).toBeVisible();
-    const res = await request.get("http://localhost:3100/areas/atlantis", {
-      headers: { host: "jw-group.localhost:3100" },
-    });
-    expect(res.status()).toBe(404);
   });
 
   test("the contact form explains errors, then thanks the visitor", async ({ page }) => {

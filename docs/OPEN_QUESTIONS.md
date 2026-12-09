@@ -45,9 +45,9 @@ names what it blocks. The MVP is milestones M0 to M3 (see [PLAN.md](PLAN.md)).
 14. **Fonts:** is there a licensed brand serif? If not, I'll propose open-licensed pairings.
 15. **Photography:** licensed hero and area photos (Telluride, Mountain Village, seasons) and current team headshots.
 16. **Legal brokerage name** for ads and attribution: "Telluride Properties", "Telluride Real Estate Corp", or both?
-17. Which phone number is the main line? (The live team page, checked 2026-12-09, lists (970) 708-1495 for Ben and (970) 729-2112 for Drufur; the site uses Ben's for now.) Which email should leads go to?
+17. Which phone number is the main line, and which belongs to Ben and which to Drufur: (970) 708-1495 or (970) 729-2112? Which email should leads go to?
 18. **Stats as of when:** $282M sold / 135 closed sales since 2020 / "40 years". Are these current?
-19. Jill Alfond: bio, license number and headshot (her page now lists (970) 376-5860, but no bio). Updated bios for Ed and Will.
+19. Jill Alfond: bio, phone and headshot (her page is blank). Updated bios for Ed and Will.
 20. **Four Seasons:** what's the project's status, and can the brochure and renderings go on the web as a page?
 21. Keep or drop: `/remodeling`, `/buyer-agency-faqs`, `/ohio-exclusive`, `/kentucky-exclusive`, `/fly-fishing-contest`, the *Truly Telluride* magazine link.
 22. Do the testimonial authors consent to their words being reused?

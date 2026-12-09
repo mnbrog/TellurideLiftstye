@@ -14,7 +14,7 @@ check them before they go live.
 | Site title today | "JW Group \| Telluride Real Estate Team" |
 | Brokerage | Telluride Properties, which the bios call Telluride Real Estate Corp (TREC), an exclusive affiliate of **Forbes Global Properties**. Listing attribution on the IDX shows "Telluride Properties Main St." **(confirm the legal brokerage name for ads and IDX)** |
 | Office | 232 W Colorado Ave, PO Box 1739, Telluride, CO 81435 |
-| Phones in the site footer | (970) 708-1495 and (970) 729-2112. The team page (checked 2026-12-09) lists 708-1495 for Ben and 729-2112 for Drufur, and (970) 376-5860 for Jill. **(Confirm which is the main line)** |
+| Phones in the site footer | (970) 708-1495 and (970) 729-2112 **(confirm which is Ben's and which is Drufur's, and which is the main line)** |
 | Email | Each agent uses a personal webmail address today. They're left out of this public repo on purpose. Supply the address leads should go to. |
 | Social | facebook.com/JWGroupTelluride · instagram.com/jwgroup.telluride · tiktok.com/@jwgroup.telluride |
 | Analytics | GA4 `G-YFMB5QLEXD`; GTM `GTM-3DWXQFH5`, `GTM-T9SFQGHZ`; Meta Pixel `278814031039242` **(confirm which to keep)** |

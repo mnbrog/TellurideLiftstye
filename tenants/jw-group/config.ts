@@ -8,7 +8,7 @@ import type { TenantConfigInput } from "@realtor/config";
 const config = {
   slug: "jw-group",
   name: "JW Group",
-  tagline: "Telluride Real Estate Experts",
+  tagline: "Your Ticket to Telluride",
   brokerage: {
     // confirm: legal brokerage name for ads and IDX (OPEN_QUESTIONS #16)
     name: "Telluride Properties",

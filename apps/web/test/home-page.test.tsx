@@ -1,33 +1,25 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { tenantConfigSchema } from "@realtor/config";
+import { homeSeedSchema, teamSeedSchema, tenantConfigSchema } from "@realtor/config";
 import jwConfig from "../../../tenants/jw-group/config.ts";
-import jwAreas from "../../../tenants/jw-group/seed/areas.json";
 import jwHome from "../../../tenants/jw-group/seed/home.json";
 import jwTeam from "../../../tenants/jw-group/seed/team.json";
-import jwTestimonials from "../../../tenants/jw-group/seed/testimonials.json";
-import { buildTenant } from "@/lib/build-tenant";
 import { HomePage } from "@/components/home-page";
 import { SiteFooter } from "@/components/site-footer";
 import { telHref } from "@/lib/format";
 
-const tenant = buildTenant(tenantConfigSchema.parse(jwConfig), {
-  home: jwHome,
-  team: jwTeam,
-  testimonials: jwTestimonials,
-  areas: jwAreas,
-});
+const tenant = {
+  config: tenantConfigSchema.parse(jwConfig),
+  home: homeSeedSchema.parse(jwHome),
+  team: teamSeedSchema.parse(jwTeam),
+};
 
 describe("site shell", () => {
   it("renders JW Group's home page from config and seed", () => {
     const html = renderToStaticMarkup(<HomePage tenant={tenant} />);
-    expect(html).toContain("Your Ticket to Telluride");
+    expect(html).toContain("Telluride real estate");
     expect(html).toContain("Mountain Village Core");
     expect(html).toContain("Ben Jackson");
-    expect(html).toContain("$282M");
-    expect(html).toContain("Lee &amp; Molly");
-    expect(html).toContain('href="/areas/telluride"');
-    expect(html).toContain('href="/team/ben-jackson"');
     expect(html).toContain('data-hero="full-bleed"');
   });
 
@@ -47,11 +39,6 @@ describe("site shell", () => {
     const html = renderToStaticMarkup(<HomePage tenant={evil} />);
     expect(html).not.toContain("<script>");
     expect(html).toContain("&lt;script&gt;");
-  });
-
-  it("gives every person a slug and indexes area guides", () => {
-    expect(tenant.team.map((p) => p.slug)).toContain("andrew-drufur-williamson");
-    expect(tenant.guides["lawson-hill"]?.body.length).toBeGreaterThan(0);
   });
 
   it("builds tel: links from display numbers", () => {

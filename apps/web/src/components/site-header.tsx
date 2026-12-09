@@ -4,7 +4,6 @@ import { telHref } from "@/lib/format";
 
 const NAV = [
   { href: "/search", label: "Search homes" },
-  { href: "/areas", label: "Areas" },
   { href: "/team", label: "Team" },
   { href: "/contact", label: "Contact" },
 ];

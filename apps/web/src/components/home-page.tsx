@@ -64,22 +64,6 @@ export function HomePage({
         </section>
       ) : null}
 
-      {home.stats.length > 0 ? (
-        <section aria-label="By the numbers" className="mx-auto max-w-6xl px-5 pt-section">
-          <dl className="grid gap-6 border-y border-line py-8 sm:grid-cols-3">
-            {home.stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse text-center">
-                <dt className="text-sm text-muted">{s.label}</dt>
-                <dd className="font-heading text-4xl md:text-5xl">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          {home.statsNote ? (
-            <p className="mt-2 text-center text-xs text-muted">{home.statsNote}</p>
-          ) : null}
-        </section>
-      ) : null}
-
       {featured.length > 0 ? (
         <section aria-labelledby="new-heading" className="mx-auto max-w-6xl px-5 pt-section">
           <div className="flex items-end justify-between gap-4">
@@ -106,7 +90,7 @@ export function HomePage({
           {config.areas.map((area) => (
             <li key={area.slug}>
               <Link
-                href={`/areas/${area.slug}`}
+                href={`/search?area=${area.slug}`}
                 className="flex min-h-12 items-center justify-between rounded-theme border border-line bg-surface px-4 py-3 text-ink no-underline hover:border-accent"
               >
                 <span>{area.name}</span>
@@ -131,64 +115,9 @@ export function HomePage({
           </div>
           <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((person) => (
-              <li key={person.slug}>
-                <Link
-                  href={`/team/${person.slug}`}
-                  className="font-heading text-xl text-ink no-underline hover:text-accent"
-                >
-                  {person.name}
-                </Link>
+              <li key={person.name}>
+                <p className="font-heading text-xl">{person.name}</p>
                 {person.title ? <p className="text-muted">{person.title}</p> : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {home.services.length > 0 ? (
-        <section aria-labelledby="services-heading" className="mx-auto max-w-6xl px-5 pt-section">
-          <h2 id="services-heading" className="font-heading text-3xl">
-            How we work
-          </h2>
-          <ul className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {home.services.map((s) => (
-              <li key={s.title}>
-                <p className="font-heading text-xl">{s.title}</p>
-                <p className="mt-2 text-muted">{s.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {tenant.testimonials.length > 0 ? (
-        <section aria-labelledby="clients-heading" className="mx-auto max-w-6xl px-5 pt-section">
-          <h2 id="clients-heading" className="font-heading text-3xl">
-            What our clients say
-          </h2>
-          <ul className="mt-6 grid gap-6 md:grid-cols-2">
-            {tenant.testimonials.map((t) => (
-              <li key={t.author}>
-                <figure className="h-full rounded-theme border border-line bg-surface p-6">
-                  <blockquote className="line-clamp-6 leading-relaxed">“{t.quote}”</blockquote>
-                  <figcaption className="mt-4 text-sm text-muted">— {t.author}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {home.press.length > 0 ? (
-        <section aria-labelledby="press-heading" className="mx-auto max-w-6xl px-5 pt-section">
-          <h2 id="press-heading" className="font-heading text-3xl">
-            As seen in
-          </h2>
-          <ul className="mt-6 grid gap-6 md:grid-cols-3">
-            {home.press.map((p) => (
-              <li key={p.title} className="border-t border-line pt-4">
-                <p className="text-sm tracking-wide text-muted uppercase">{p.outlet}</p>
-                <p className="mt-1 font-heading text-lg">{p.title}</p>
               </li>
             ))}
           </ul>

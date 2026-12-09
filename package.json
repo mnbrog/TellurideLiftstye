@@ -8,8 +8,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm build:tenants && pnpm --filter @realtor/web dev",
-    "build": "pnpm build:tenants && pnpm --filter @realtor/web build",
+    "dev": "pnpm --filter @realtor/web dev",
+    "build": "pnpm --filter @realtor/web build",
     "start": "pnpm --filter @realtor/web start",
     "build:tenants": "tsx scripts/build-tenant-registry.ts",
     "new-realtor": "tsx scripts/new-realtor.ts",

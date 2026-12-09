@@ -37,6 +37,22 @@ jobs:
         run: npm test
         working-directory: poc
 
+  windows:
+    # Realtors' operators develop on Windows too: the registry and the scripts must work there.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Tenant registry is generated
+        run: pnpm build:tenants && node -e "require('fs').accessSync('apps/web/src/generated/tenants.ts')"
+      - run: pnpm test
+      - run: pnpm build
+
   e2e:
     runs-on: ubuntu-latest
     needs: check

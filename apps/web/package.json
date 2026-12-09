@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "pnpm --workspace-root build:tenants && next dev",
+    "build": "pnpm --workspace-root build:tenants && next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit"
   },

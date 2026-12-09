@@ -5,6 +5,7 @@
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { checkRealtor, listTenantSlugs, printCheck, repoRoot } from "./lib/realtor.ts";
 
 export const registryPath = path.join(repoRoot, "apps/web/src/generated/tenants.ts");
@@ -45,7 +46,8 @@ export async function buildRegistry(): Promise<string[]> {
   return slugs;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Run directly (not imported). pathToFileURL keeps this right on Windows paths.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const slugs = await buildRegistry();
     console.log(`Tenant registry: ${slugs.join(", ") || "(none)"}`);

@@ -3,22 +3,32 @@
  *
  * Order:
  *  1. Standalone mode: TENANT_DEFAULT names the only tenant this deployment serves.
- *  2. Outside production, `?tenant=<slug>` switches tenants for local work.
+ *  2. Where switching is allowed (local work and Vercel preview deployments),
+ *     `?tenant=<slug>` picks a tenant.
  *  3. Shared mode: the host is looked up in TENANT_DOMAINS, then in each tenant's `domains`.
- *  4. `<slug>.localhost` for local work.
- *  5. Outside production, the tenant last picked with `?tenant=` (a cookie the
+ *  4. `<slug>.<base>` for each base in TENANT_WILDCARD_DOMAINS (a wildcard domain).
+ *  5. `<slug>.localhost` for local work.
+ *  6. Where switching is allowed, the tenant last picked with `?tenant=` (a cookie the
  *     proxy sets), so links keep working on plain localhost.
+ *  7. TENANT_FALLBACK, then (on Vercel previews only) the first tenant, so a
+ *     deployment never shows the "no site here" page for an unknown host.
  */
 
 export interface ResolveInput {
   host: string | null | undefined;
   searchTenant?: string | null;
-  /** The dev cookie set by an earlier `?tenant=` (ignored in production). */
+  /** The cookie set by an earlier `?tenant=` (ignored where switching isn't allowed). */
   cookieTenant?: string | null;
   env: {
     TENANT_DEFAULT?: string;
     TENANT_DOMAINS?: string;
+    /** Shared mode: the tenant to serve when nothing else matches. */
+    TENANT_FALLBACK?: string;
+    /** Comma-separated base domains: `<slug>.<base>` serves that tenant. */
+    TENANT_WILDCARD_DOMAINS?: string;
     NODE_ENV?: string;
+    /** Set by Vercel: "production", "preview" or "development". */
+    VERCEL_ENV?: string;
   };
   /** Known tenants and their configured production domains. */
   tenants: ReadonlyArray<{ slug: string; domains: readonly string[] }>;
@@ -28,7 +38,7 @@ export type ResolveResult =
   | {
       slug: string;
       mode: "standalone" | "shared";
-      via: "default" | "query" | "domain" | "localhost" | "cookie";
+      via: "default" | "query" | "domain" | "wildcard" | "localhost" | "cookie" | "fallback";
     }
   | { slug: null; mode: "standalone" | "shared"; reason: string };
 
@@ -57,6 +67,26 @@ export function parseTenantDomains(value: string | undefined): Map<string, strin
   return map;
 }
 
+/**
+ * Whether `?tenant=` (and the cookie it sets) may switch tenants: in local
+ * work, and on Vercel preview deployments, which Vercel keeps behind its own
+ * login by default. Never on a production deployment.
+ */
+export function tenantSwitchingAllowed(env: { NODE_ENV?: string; VERCEL_ENV?: string }): boolean {
+  if (env.VERCEL_ENV === "preview") return true;
+  if (env.VERCEL_ENV === "production") return false;
+  return env.NODE_ENV !== "production";
+}
+
+/** Parses "a.com, *.b.com" into normalized base domains. */
+export function parseWildcardDomains(value: string | undefined): string[] {
+  if (!value) return [];
+  return value
+    .split(",")
+    .map((d) => normalizeHost(d.trim().replace(/^\*\./, "")))
+    .filter(Boolean);
+}
+
 export function resolveTenant(input: ResolveInput): ResolveResult {
   const known = new Set(input.tenants.map((t) => t.slug));
   const standalone = input.env.TENANT_DEFAULT?.trim();
@@ -71,9 +101,9 @@ export function resolveTenant(input: ResolveInput): ResolveResult {
         };
   }
 
-  const isProduction = input.env.NODE_ENV === "production";
+  const canSwitch = tenantSwitchingAllowed(input.env);
   const query = input.searchTenant?.trim();
-  if (!isProduction && query && known.has(query)) {
+  if (canSwitch && query && known.has(query)) {
     return { slug: query, mode: "shared", via: "query" };
   }
 
@@ -87,14 +117,28 @@ export function resolveTenant(input: ResolveInput): ResolveResult {
     }
   }
 
+  for (const base of parseWildcardDomains(input.env.TENANT_WILDCARD_DOMAINS)) {
+    if (host.endsWith(`.${base}`)) {
+      const sub = host.slice(0, -(base.length + 1));
+      if (known.has(sub)) return { slug: sub, mode: "shared", via: "wildcard" };
+    }
+  }
+
   if (host.endsWith(".localhost")) {
     const sub = host.slice(0, -".localhost".length);
     if (known.has(sub)) return { slug: sub, mode: "shared", via: "localhost" };
   }
 
   const remembered = input.cookieTenant?.trim();
-  if (!isProduction && remembered && known.has(remembered)) {
+  if (canSwitch && remembered && known.has(remembered)) {
     return { slug: remembered, mode: "shared", via: "cookie" };
+  }
+
+  const fallback = input.env.TENANT_FALLBACK?.trim();
+  if (fallback && known.has(fallback)) return { slug: fallback, mode: "shared", via: "fallback" };
+  const first = input.tenants[0]?.slug;
+  if (input.env.VERCEL_ENV === "preview" && first) {
+    return { slug: first, mode: "shared", via: "fallback" };
   }
 
   return { slug: null, mode: "shared", reason: `No site is set up for "${host || "(no host)"}"` };

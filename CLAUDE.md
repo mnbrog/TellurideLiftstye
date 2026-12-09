@@ -60,8 +60,11 @@ Planned (not built yet): `pnpm sync` and `pnpm check:mls` (M1).
 - **Host → tenant.** `apps/web/src/proxy.ts` (Next 16 renamed middleware to
   proxy) calls `resolveTenant()` from `packages/config/src/host.ts` and sets the
   `x-tenant-slug` request header, overwriting anything a client sent. Order:
-  `TENANT_DEFAULT` (standalone) → `?tenant=` outside production → `TENANT_DOMAINS`
-  → each config's `domains` → `<slug>.localhost`. Pages read it through
+  `TENANT_DEFAULT` (standalone) → `?tenant=` locally and on Vercel previews →
+  `TENANT_DOMAINS` → each config's `domains` → `<slug>.<base>` for each
+  `TENANT_WILDCARD_DOMAINS` base → `<slug>.localhost` → the `dev-tenant` cookie the
+  proxy set after a `?tenant=` (previews and local only) → `TENANT_FALLBACK` → on
+  Vercel previews, the first tenant. Pages read it through
   `currentTenant()` in `apps/web/src/lib/current-tenant.ts`.
 - **Config.** `packages/config/src/schema.ts` is the zod schema. Every error
   message is shown to an operator by `check:realtor`, so write them as plain
@@ -113,7 +116,8 @@ Planned (not built yet): `pnpm sync` and `pnpm check:mls` (M1).
 - `e2e/`: Playwright specs
 - Planned: `packages/db`, `packages/media`
   (M1), `packages/content` (M3), `packages/compliance`, `packages/geo`, `packages/ui`
-- `docs/PLAN.md`, `docs/OPEN_QUESTIONS.md`, `docs/NEW_REALTOR.md`: keep all current
+- `docs/PLAN.md`, `docs/OPEN_QUESTIONS.md`, `docs/NEW_REALTOR.md`, `docs/DEPLOY.md`: keep all current
+- `apps/web/vercel.json`: Vercel build settings (the Vercel project's Root Directory is `apps/web`)
 - `docs/existing-site/`: audit, content brief and page-by-page archive of JW
   Group's current telluridelifestyle.com. Read `CONTENT_BRIEF.md` before writing JW Group
   copy or config. The archived text predates the fair-housing linter: rewrite

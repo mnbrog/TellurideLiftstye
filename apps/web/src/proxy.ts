@@ -16,7 +16,10 @@ export function proxy(request: NextRequest) {
     env: {
       TENANT_DEFAULT: process.env.TENANT_DEFAULT,
       TENANT_DOMAINS: process.env.TENANT_DOMAINS,
+      TENANT_WILDCARD_DOMAINS: process.env.TENANT_WILDCARD_DOMAINS,
+      TENANT_FALLBACK: process.env.TENANT_FALLBACK,
       NODE_ENV: process.env.NODE_ENV,
+      VERCEL_ENV: process.env.VERCEL_ENV,
     },
     tenants: tenantDomains,
   });
@@ -27,7 +30,7 @@ export function proxy(request: NextRequest) {
   if (result.slug) headers.set(TENANT_HEADER, result.slug);
 
   const response = NextResponse.next({ request: { headers } });
-  // Remember a `?tenant=` pick outside production, so plain-localhost links keep the tenant.
+  // Remember a `?tenant=` pick (local work and Vercel previews), so links keep the tenant.
   if (result.slug && "via" in result && result.via === "query") {
     response.cookies.set(DEV_TENANT_COOKIE, result.slug, { path: "/", sameSite: "lax" });
   }

@@ -8,7 +8,7 @@ names what it blocks. The MVP is milestones M0 to M3 (see [PLAN.md](PLAN.md)).
 | # | Question | Blocks | Default until answered |
 |---|---|---|---|
 | P1 | **Who owns the hosting for a standalone realtor:** your Vercel/Neon account, or the realtor's own? | Standalone deploys | Your account |
-| P2 | **Domains:** will each realtor bring their own domain, or also get a subdomain of a platform domain (and which one)? | Shared deploy routing | Own domain; `<slug>.localhost` locally |
+| P2 | **Domains:** will each realtor bring their own domain, or also get a subdomain of a platform domain (and which one)? | Wildcard preview domain (`TENANT_WILDCARD_DOMAINS`, see [DEPLOY.md](DEPLOY.md)) | Own domain; `?tenant=` on Vercel previews; `<slug>.localhost` locally |
 | P3 | **Platform name** for the operator docs and the `/admin` login screen. | Nothing (a label) | "Realtor Sites" |
 | P4 | **Theme presets:** are editorial and modern the right first two, or do you have realtors in mind who need something else? | M0 presets | Editorial + modern |
 | P5 | **Email sender** for magic links and lead notifications (e.g. Resend, Postmark), one account for all realtors. | Realtor login and lead emails (M3) | Emails logged to the console |
@@ -18,7 +18,7 @@ names what it blocks. The MVP is milestones M0 to M3 (see [PLAN.md](PLAN.md)).
 | # | Question | Blocks | Default until answered |
 |---|---|---|---|
 | 1 | **MLS feed.** Has the Telluride Association of REALTORS® approved a RESO Web API feed for this site? The old site's slugs (`spark_tel-…`) point to Spark/Flexmls. We need the base URL, the token or OAuth client, and whether replication is allowed. | Live listings for JW Group (M1) | Sample data + fake RESO server |
-| 2 | **Hosting:** a Vercel team/project and a Neon (or Vercel Postgres) database. | Deploys, previews, cron | PGlite locally |
+| 2 | **Hosting:** a Vercel team/project (setup in [DEPLOY.md](DEPLOY.md); Pro plan needed for commercial use) and a Neon (or Vercel Postgres) database. | Deploys, previews, cron | PGlite locally |
 | 3 | **Map tiles key** (MapTiler or Stadia), plus a routing key (OpenRouteService) for travel times. | Production basemap and satellite (M2); travel times (M6, post-MVP) | AWS terrain + minimal GeoJSON style; fixture travel times |
 | 4 | **Anthropic API key** for the concierge and agents. | Live concierge and AI agents (M4/M5, post-MVP) | Recorded fixtures |
 | 5 | **SMS sender** (e.g. Twilio) for one-tap approval links and saved-search alerts. Email is P5 above. | M5/M6, post-MVP | Links shown in `/admin` only |

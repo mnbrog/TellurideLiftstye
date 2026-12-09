@@ -22,3 +22,34 @@ export function contrastRatio(a: string, b: string): number {
 
 /** AA for body text. */
 export const AA_TEXT = 4.5;
+
+/** Mixes two #rrggbb colors in sRGB; `amount` is the share of `b` (0–1). */
+export function mix(a: string, b: string, amount: number): string {
+  const pa = Number.parseInt(a.slice(1), 16);
+  const pb = Number.parseInt(b.slice(1), 16);
+  const ch = (n: number, shift: number) => (n >> shift) & 0xff;
+  const out = [16, 8, 0].map((s) =>
+    Math.round(ch(pa, s) * (1 - amount) + ch(pb, s) * amount)
+      .toString(16)
+      .padStart(2, "0"),
+  );
+  return `#${out.join("")}`;
+}
+
+/**
+ * Colors the themes derive from ink, accent and paper that carry text, so
+ * check:realtor can test them. packages/themes uses the same formulas.
+ */
+export function derivedColors(colors: { ink: string; accent: string; paper: string }) {
+  const { ink, accent, paper } = colors;
+  return {
+    /** Accent lifted toward paper, for labels on dark bands. */
+    accentOnInk: mix(accent, paper, 0.45),
+    /** Paper at 75% over ink: secondary text on dark bands. */
+    paperMutedOnInk: mix(paper, ink, 0.25),
+    /** Secondary text on the page. */
+    muted: mix(ink, paper, 0.3),
+    /** A deeper paper for alternating bands. */
+    sunken: mix(paper, ink, 0.05),
+  };
+}

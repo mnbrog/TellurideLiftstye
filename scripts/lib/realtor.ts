@@ -12,6 +12,7 @@ import {
   tenantConfigSchema,
   themePresetNames,
   type CheckResult,
+  type TenantConfig,
   type TenantConfigInput,
   type ThemePresetName,
 } from "@realtor/config";
@@ -269,6 +270,14 @@ export async function checkRealtor(
     }
   }
 
+  for (const file of logoFiles(result.config)) {
+    if (!existsSync(path.join(dir, file))) {
+      result.errors.push(
+        `The logo file ${file} isn't in tenants/${slug}/. Add it or fix the path.`,
+      );
+    }
+  }
+
   const compliancePath = path.join(dir, "compliance.md");
   if (!existsSync(compliancePath)) {
     result.beforeLaunch.push(
@@ -283,6 +292,13 @@ export async function checkRealtor(
   }
 
   return result;
+}
+
+/** The logo files a config points at, relative to its tenant folder. */
+export function logoFiles(config: TenantConfig | undefined): string[] {
+  const logo = config?.logo;
+  if (!logo) return [];
+  return [logo.src, logo.onDark?.src, logo.lockup?.src].filter((f): f is string => !!f);
 }
 
 export function printCheck(slug: string, r: CheckResult): void {

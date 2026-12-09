@@ -7,14 +7,18 @@
 @theme inline {
   --color-ink: var(--t-color-ink);
   --color-accent: var(--t-color-accent);
+  --color-accent-on-ink: var(--t-color-accent-on-ink);
   --color-paper: var(--t-color-paper);
   --color-muted: var(--t-color-muted);
   --color-line: var(--t-color-line);
   --color-surface: var(--t-color-surface);
+  --color-sunken: var(--t-color-sunken);
   --font-heading: var(--t-font-heading);
   --font-body: var(--t-font-body);
   --radius-theme: var(--t-radius);
   --spacing-section: var(--t-section-space);
+  --tracking-heading: var(--t-heading-tracking);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* In the base layer, so utilities like text-paper win over these defaults. */
@@ -24,6 +28,10 @@
     color: var(--t-color-ink, #111);
     font-family: var(--t-font-body, system-ui, sans-serif);
     -webkit-text-size-adjust: 100%;
+    /* Keeps in-page anchors clear of the sticky header. */
+    scroll-padding-top: 5rem;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -33,6 +41,12 @@
     font-family: var(--t-font-heading);
     font-weight: var(--t-heading-weight, 500);
     text-transform: var(--t-heading-case, none);
+    letter-spacing: var(--t-heading-tracking, normal);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   a {
@@ -44,9 +58,25 @@
     color: inherit;
   }
 
+  ::selection {
+    background: var(--t-color-accent);
+    color: var(--t-color-paper);
+  }
+
   :focus-visible {
     outline: 3px solid var(--t-color-accent);
     outline-offset: 2px;
+  }
+
+  /* On dark bands the accent can be too dark to see; use the lifted accent. */
+  .bg-ink :focus-visible {
+    outline-color: var(--t-color-accent-on-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -55,4 +85,26 @@
       transition: none !important;
     }
   }
+}
+
+/* Entrance for hero text: a short rise and fade. Off under reduced motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.9s var(--ease-out-soft) both;
+}
+
+/* Small uppercase label above a heading. */
+@utility eyebrow {
+  font-family: var(--t-font-body);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }

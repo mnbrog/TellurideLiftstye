@@ -35,9 +35,13 @@ names what it blocks. The MVP is milestones M0 to M3 (see [PLAN.md](PLAN.md)).
 
 ## JW Group: brand and content (from the team)
 
-13. **Logo files:** SVG or high-res PNG of the JW Group mark and the
-    JW Group / Telluride Properties / Forbes Global Properties lockup, dark and light.
-    The image sent in chat didn't arrive as a file. Please upload it as an attachment.
+13. **Logo files:** received the white PNG lockup (JW Group / Telluride
+    Properties / Forbes Global Properties, 960×138) in Dec 2026; it's live in the
+    footer. The header mark and the dark lockup on the home page are cut from it
+    and recolored to ink (`tenants/jw-group/assets/`). Still wanted: SVG
+    originals (sharper at every size) and the official dark versions, to
+    replace the recolored copies. Does Forbes Global Properties need to approve
+    how its mark appears in the lockup?
 14a. **Brand bronze:** the site's bronze `#897451` is too light for text and
     buttons on the paper color (3.8:1; accessibility needs 4.5:1). The build
     uses a darker bronze, `#735f40`, for links and buttons. OK, or would you
@@ -46,11 +50,11 @@ names what it blocks. The MVP is milestones M0 to M3 (see [PLAN.md](PLAN.md)).
 15. **Photography:** licensed hero and area photos (Telluride, Mountain Village, seasons) and current team headshots.
 16. **Legal brokerage name** for ads and attribution: "Telluride Properties", "Telluride Real Estate Corp", or both?
 17. Which phone number is the main line, and which belongs to Ben and which to Drufur: (970) 708-1495 or (970) 729-2112? Which email should leads go to?
-18. **Stats as of when:** $282M sold / 135 closed sales since 2020 / "40 years". Are these current?
+18. **Stats as of when:** $282M sold / 135 closed sales since 2020 / "40 years". Are these current? (They show on the dev home page from `seed/home.json`; confirm before launch.)
 19. Jill Alfond: bio, phone and headshot (her page is blank). Updated bios for Ed and Will.
 20. **Four Seasons:** what's the project's status, and can the brochure and renderings go on the web as a page?
 21. Keep or drop: `/remodeling`, `/buyer-agency-faqs`, `/ohio-exclusive`, `/kentucky-exclusive`, `/fly-fishing-contest`, the *Truly Telluride* magazine link.
-22. Do the testimonial authors consent to their words being reused?
+22. Do the testimonial authors consent to their words being reused? (Three are on the dev home page, from `seed/home.json`, lightly trimmed; confirm before launch.)
 23. Which analytics to keep: GA4 `G-YFMB5QLEXD`, two GTM containers, Meta Pixel?
 
 ## Things to act on now, outside the build

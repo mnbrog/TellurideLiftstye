@@ -21,7 +21,12 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
-  use: { trace: "off", launchOptions: { executablePath } },
+  // Reduced motion: screenshots catch the settled page, not an entrance animation.
+  use: {
+    trace: "off",
+    launchOptions: { executablePath },
+    contextOptions: { reducedMotion: "reduce" },
+  },
   projects: [
     { name: "phone", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
     {

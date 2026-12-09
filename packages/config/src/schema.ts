@@ -21,6 +21,17 @@ const fontStack = z
     "A font list may only use letters, digits, spaces, commas, quotes and dashes",
   );
 
+/** An image inside the tenant folder's assets/, like assets/logo.png. No "..", no URLs. */
+export const LOGO_PATH_PATTERN =
+  /^assets\/(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)*\.(?:png|svg|webp|jpe?g)$/;
+
+const logoPath = z
+  .string()
+  .regex(
+    LOGO_PATH_PATTERN,
+    "Put the logo in the tenant's assets/ folder and give its path, like assets/logo.png (PNG, SVG, WebP or JPEG)",
+  );
+
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const themePresetNames = ["editorial", "modern"] as const;
@@ -79,10 +90,30 @@ export const tenantConfigSchema = z.object({
       })
       .default({}),
   }),
+  /**
+   * Logo files in the tenant's assets/ folder. `src` sits on light backgrounds
+   * (the header); `onDark` is an optional light-colored version for dark bands
+   * (the footer). `lockup` is an optional full logo with the brokerage and
+   * affiliations, for light backgrounds; the home page shows it in place of
+   * the credentials line. The build imports them, so Next serves them with
+   * hashed URLs.
+   */
   logo: z
     .object({
-      src: nonEmpty("Add the logo file path"),
+      src: logoPath,
       alt: nonEmpty("Add the logo's alt text"),
+      onDark: z
+        .object({
+          src: logoPath,
+          alt: nonEmpty("Add alt text for the logo used on dark backgrounds"),
+        })
+        .optional(),
+      lockup: z
+        .object({
+          src: logoPath,
+          alt: nonEmpty("Add alt text for the full logo lockup"),
+        })
+        .optional(),
     })
     .optional(),
   /** Production hostnames for this realtor, e.g. ["example.com", "www.example.com"]. */

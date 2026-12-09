@@ -9,9 +9,9 @@ export default async function Page() {
   if (!tenant) notFound();
   return (
     <>
-      <SiteHeader config={tenant.config} />
+      <SiteHeader config={tenant.config} images={tenant.images} />
       <HomePage tenant={tenant} />
-      <SiteFooter config={tenant.config} year={new Date().getFullYear()} />
+      <SiteFooter config={tenant.config} year={new Date().getFullYear()} images={tenant.images} />
     </>
   );
 }

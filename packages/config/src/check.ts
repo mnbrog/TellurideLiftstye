@@ -1,5 +1,5 @@
 import { tenantConfigSchema, type TenantConfig } from "./schema.ts";
-import { AA_TEXT, contrastRatio } from "./contrast.ts";
+import { AA_TEXT, contrastRatio, derivedColors } from "./contrast.ts";
 import { mlsCredentialState } from "./env.ts";
 
 export interface CheckResult {
@@ -49,10 +49,17 @@ export function checkTenantConfig(
   }
 
   const { ink, accent, paper } = config.theme.colors;
+  const d = derivedColors(config.theme.colors);
   const pairs: Array<[string, string, string]> = [
     ["Text (ink) on the page background (paper)", ink, paper],
     ["Links and buttons (accent) on the page background (paper)", accent, paper],
     ["Button text (paper) on buttons (accent)", paper, accent],
+    // The theme derives these from the three colors above.
+    ["Secondary text (a mix of ink and paper) on the page background", d.muted, paper],
+    ["Secondary text on the shaded bands", d.muted, d.sunken],
+    ["Labels (accent) on the shaded bands", accent, d.sunken],
+    ["Labels on dark bands (accent lightened toward paper) on ink", d.accentOnInk, ink],
+    ["Small text on dark bands (paper at 75%) on ink", d.paperMutedOnInk, ink],
   ];
   for (const [label, fg, bg] of pairs) {
     const ratio = contrastRatio(fg, bg);

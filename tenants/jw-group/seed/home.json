@@ -3,5 +3,39 @@
     "heading": "Telluride real estate",
     "subheading": "Homes, condos and land in Telluride, Mountain Village and the valleys around them, from a team that has lived here for decades."
   },
-  "intro": "JW Group is a Telluride real estate team led by Ben Jackson and Andrew \"Drufur\" Williamson, with Telluride Properties, an affiliate of Forbes Global Properties. Tell us what you're looking for and we'll send you the homes that fit."
+  "intro": "JW Group is a Telluride real estate team led by Ben Jackson and Andrew “Drufur” Williamson, with Telluride Properties, an affiliate of Forbes Global Properties. Tell us what you're looking for and we'll send you the homes that fit.",
+  "stats": [
+    { "value": "$282M", "label": "in sales since 2020" },
+    { "value": "135", "label": "closed sales since 2020" },
+    { "value": "40 years", "label": "connecting clients to Telluride" }
+  ],
+  "credentials": ["Telluride Properties", "An exclusive affiliate of Forbes Global Properties"],
+  "services": [
+    {
+      "title": "Plain answers",
+      "body": "We start with what you want from Telluride, then tell you straight how the market looks for it: what's listed, what's sold and what things cost."
+    },
+    {
+      "title": "Local knowledge",
+      "body": "Decades in the valley and a wide network help us find the property others miss, and explain the rules that come with it, from HARC review to deed restrictions."
+    },
+    {
+      "title": "Help after closing",
+      "body": "We stay on after the sale: builders and remodelers, property managers, moving in, and getting to know the town."
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "JW Group did a fantastic job with the sale of our home in Telluride, Colorado. Ben and Andrew's professionalism, personality, attention to detail, responsiveness and the ability to close the deal were all outstanding.",
+      "name": "Lee & Molly"
+    },
+    {
+      "quote": "Making a purchase of a second home could've been challenging because Telluride is 1500 miles away from our primary residence and the market is vastly different from Tennessee, but Drufur and Ben made the process easy and the transaction was seamless.",
+      "name": "Lindsay, TN"
+    },
+    {
+      "quote": "He has been in the area since the 1980s and truly knows the market. He and his team have been excellent to work with and we have referred several other purchasers to him.",
+      "name": "Tim Y."
+    }
+  ]
 }

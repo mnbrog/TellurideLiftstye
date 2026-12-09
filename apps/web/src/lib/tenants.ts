@@ -18,6 +18,7 @@ function load(): Map<string, Tenant> {
       config: config.data,
       home: homeSeedSchema.parse(src.home),
       team: teamSeedSchema.parse(src.team),
+      images: src.images,
     });
   }
   return map;

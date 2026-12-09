@@ -54,7 +54,20 @@ const config = {
     },
     fonts: {},
   },
-  // logo: waiting on SVG files (OPEN_QUESTIONS #13)
+  // From the white PNG lockup the team sent (Dec 2026). The header mark is cut
+  // from it and recolored to ink. SVG originals still wanted (OPEN_QUESTIONS #13).
+  logo: {
+    src: "assets/logo-jw-ink.png",
+    alt: "JW Group",
+    onDark: {
+      src: "assets/logo-lockup-white.png",
+      alt: "JW Group, Telluride Properties and Forbes Global Properties",
+    },
+    lockup: {
+      src: "assets/logo-lockup-ink.png",
+      alt: "JW Group with Telluride Properties, an exclusive affiliate of Forbes Global Properties",
+    },
+  },
   domains: ["telluridelifestyle.com"],
   mls: {
     name: "Telluride Association of REALTORS® MLS",

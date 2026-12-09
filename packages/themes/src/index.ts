@@ -1,4 +1,4 @@
-import type { TenantConfig, ThemePresetName } from "@realtor/config";
+import { derivedColors, mix, type TenantConfig, type ThemePresetName } from "@realtor/config";
 
 /**
  * A theme preset sets layout and type. A tenant's colors and fonts override
@@ -19,11 +19,21 @@ export interface ThemePreset {
   headingWeight: number;
   /** Section spacing multiplier, applied to the base spacing. */
   sectionSpace: string;
+  /** Letter spacing for large headings. Serifs sit tighter than the sans. */
+  headingTracking: string;
+  /** Card style for team, areas and (from M2) listings. */
+  card: "flat" | "raised";
 }
 
-const serifStack = 'Newsreader, "Iowan Old Style", "Palatino Linotype", Georgia, serif';
+/*
+ * The app self-hosts Newsreader and Inter with next/font/local and exposes them
+ * as --font-newsreader and --font-inter (see apps/web/src/app/fonts.ts). The
+ * named families after them are fallbacks for anything rendered outside the app.
+ */
+const serifStack =
+  'var(--font-newsreader, Newsreader), "Iowan Old Style", "Palatino Linotype", Georgia, serif';
 const sansStack =
-  'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  'var(--font-inter, Inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
 export const presets: Record<ThemePresetName, ThemePreset> = {
   editorial: {
@@ -35,7 +45,9 @@ export const presets: Record<ThemePresetName, ThemePreset> = {
     hero: "full-bleed",
     headingCase: "none",
     headingWeight: 400,
-    sectionSpace: "6rem",
+    sectionSpace: "7rem",
+    headingTracking: "-0.015em",
+    card: "flat",
   },
   modern: {
     name: "modern",
@@ -46,7 +58,9 @@ export const presets: Record<ThemePresetName, ThemePreset> = {
     hero: "split",
     headingCase: "none",
     headingWeight: 650,
-    sectionSpace: "4.5rem",
+    sectionSpace: "5rem",
+    headingTracking: "-0.03em",
+    card: "raised",
   },
 };
 
@@ -54,18 +68,7 @@ export function getPreset(name: ThemePresetName): ThemePreset {
   return presets[name];
 }
 
-/** Mixes two #rrggbb colors; `amount` is the share of `b` (0–1). */
-export function mix(a: string, b: string, amount: number): string {
-  const pa = Number.parseInt(a.slice(1), 16);
-  const pb = Number.parseInt(b.slice(1), 16);
-  const ch = (n: number, shift: number) => (n >> shift) & 0xff;
-  const out = [16, 8, 0].map((s) =>
-    Math.round(ch(pa, s) * (1 - amount) + ch(pb, s) * amount)
-      .toString(16)
-      .padStart(2, "0"),
-  );
-  return `#${out.join("")}`;
-}
+export { mix };
 
 /**
  * CSS custom properties for a tenant: the preset's tokens, then the tenant's
@@ -74,18 +77,23 @@ export function mix(a: string, b: string, amount: number): string {
 export function themeCssVars(theme: TenantConfig["theme"]): Record<string, string> {
   const preset = getPreset(theme.preset);
   const { ink, accent, paper } = theme.colors;
+  const derived = derivedColors(theme.colors);
   return {
     "--t-color-ink": ink,
     "--t-color-accent": accent,
     "--t-color-paper": paper,
-    "--t-color-muted": mix(ink, paper, 0.35),
+    "--t-color-muted": derived.muted,
     "--t-color-line": mix(ink, paper, 0.85),
     "--t-color-surface": mix(paper, "#ffffff", 0.6),
+    "--t-color-sunken": derived.sunken,
+    /** Accent lifted toward paper, for rules and large numerals on ink backgrounds. */
+    "--t-color-accent-on-ink": derived.accentOnInk,
     "--t-font-heading": theme.fonts.heading ?? preset.fonts.heading,
     "--t-font-body": theme.fonts.body ?? preset.fonts.body,
     "--t-radius": preset.radius,
     "--t-heading-weight": String(preset.headingWeight),
     "--t-heading-case": preset.headingCase,
     "--t-section-space": preset.sectionSpace,
+    "--t-heading-tracking": preset.headingTracking,
   };
 }

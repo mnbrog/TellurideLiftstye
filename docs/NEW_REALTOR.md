@@ -23,7 +23,10 @@ Then `pnpm dev` and open `http://<slug>.localhost:3000`.
 
 ## 2. Collect from the realtor
 
-- [ ] Logo (SVG, dark and light), brand colors, any licensed fonts
+- [ ] Logo (SVG, dark and light), brand colors, any licensed fonts. Put the files in
+      `tenants/<slug>/assets/` and set `logo` in config: `src` (header, light
+      background), optional `onDark` (footer) and `lockup` (full logo with brokerage
+      and affiliations, shown on the home page under the stats)
 - [ ] Brokerage legal name and office address
 - [ ] Main phone and public email; where leads should go
 - [ ] Service areas

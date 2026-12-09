@@ -46,6 +46,23 @@ test.describe("shared mode: the host picks the realtor", () => {
     expect(res.status()).toBe(404);
   });
 
+  test("JW Group's logos load in the header, home page and footer", async ({ page }) => {
+    await page.goto(shared("jw-group.localhost"));
+    for (const name of [
+      "JW Group",
+      "JW Group with Telluride Properties, an exclusive affiliate of Forbes Global Properties",
+      "JW Group, Telluride Properties and Forbes Global Properties",
+    ]) {
+      const img = page.getByRole("img", { name, exact: true });
+      await img.scrollIntoViewIfNeeded(); // the footer logo loads lazily
+      await expect(img).toBeVisible();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete)).toBe(true);
+      expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(
+        true,
+      );
+    }
+  });
+
   test("the phone call button is a real tel: link with a 44px target", async ({ page }) => {
     await page.goto(shared("jw-group.localhost"));
     const call = page.getByRole("link", { name: /^Call / });

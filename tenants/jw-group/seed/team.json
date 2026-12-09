@@ -1,8 +1,33 @@
 [
-  { "name": "Ben Jackson", "title": "Principal", "license": "FA040006150" },
-  { "name": "Andrew \"Drufur\" Williamson", "title": "Co-Principal", "license": "FA100076317" },
-  { "name": "Ed Entner", "title": "Broker Associate", "license": "FA100090181" },
+  {
+    "name": "Ben Jackson",
+    "title": "Principal",
+    "license": "FA040006150",
+    "bio": "In Telluride for more than 30 years. Opened Freewheelin' Bike & Board in 1990 and has built custom homes in the Town of Telluride for over 20 years."
+  },
+  {
+    "name": "Andrew “Drufur” Williamson",
+    "title": "Co-Principal",
+    "license": "FA100076317",
+    "bio": "Moved to Telluride in 2010 and co-founded JW Group with Ben. Sits on the Telluride HARC and volunteers with San Miguel County Search & Rescue."
+  },
+  {
+    "name": "Ed Entner",
+    "title": "Broker Associate",
+    "license": "FA100090181",
+    "phone": "(970) 708-7715",
+    "bio": "A former local business owner and a founding board member of the Telluride Business Alliance."
+  },
   { "name": "Jill Alfond", "title": "Broker Associate" },
-  { "name": "Will Blount", "title": "Broker Associate" },
-  { "name": "Lisa Nielsen", "title": "Broker Associate" }
+  {
+    "name": "Will Blount",
+    "title": "Broker Associate",
+    "phone": "(970) 275-9689",
+    "bio": "Licensed since 2006. A skier, fly fisher and hockey coach who first came to town for the Midsummer Music Festival."
+  },
+  {
+    "name": "Lisa Nielsen",
+    "title": "Broker Associate",
+    "bio": "Brings a background in luxury property management and the local rental market. Has climbed 57 of Colorado's fourteeners."
+  }
 ]

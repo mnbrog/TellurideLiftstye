@@ -42,6 +42,31 @@ describe("checkTenantConfig", () => {
     expect(r.errors.some((e) => e.startsWith("Links and buttons (accent)"))).toBe(true);
   });
 
+  it("checks the colors the theme derives for secondary text and dark bands", () => {
+    const murky = structuredClone(valid);
+    murky.theme.colors.ink = "#6b6b6b"; // 5.3:1 on white, but white at 75% on it is 4.0:1
+    murky.theme.colors.paper = "#ffffff";
+    murky.theme.colors.accent = "#6b6b6b";
+    const r = checkTenantConfig(murky, { folderSlug: "acme" });
+    expect(r.errors.some((e) => e.startsWith("Small text on dark bands"))).toBe(true);
+    expect(r.errors.some((e) => e.startsWith("Labels on dark bands"))).toBe(true);
+  });
+
+  it("only accepts logo paths inside the tenant's assets folder", () => {
+    const withLogo = (src: string) =>
+      checkTenantConfig({ ...valid, logo: { src, alt: "Acme" } }, { folderSlug: "acme" });
+    expect(withLogo("assets/logo.png").errors).toEqual([]);
+    expect(withLogo("assets/brand/logo-dark.svg").errors).toEqual([]);
+    for (const bad of [
+      "../secret.png",
+      "assets/../../x.png",
+      "https://x.com/l.png",
+      "assets/logo.gif",
+    ]) {
+      expect(withLogo(bad).errors.join()).toMatch(/assets\/ folder/);
+    }
+  });
+
   it("rejects font lists that could break out of CSS", () => {
     const bad = structuredClone(valid) as { theme: { fonts: Record<string, string> } };
     bad.theme.fonts.heading = "Inter; background: url(x)";

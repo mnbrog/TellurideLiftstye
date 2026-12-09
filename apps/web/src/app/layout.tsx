@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { themeCssVars } from "@realtor/themes";
 import { currentTenant } from "@/lib/current-tenant";
+import { inter, newsreader } from "./fonts";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,12 +23,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang="en"
+      className={`${newsreader.variable} ${inter.variable}`}
       style={style}
       data-tenant={tenant?.config.slug}
       data-theme={tenant?.config.theme.preset}
       data-deploy-mode={mode}
     >
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="min-h-dvh bg-paper text-ink antialiased">{children}</body>
     </html>
   );
 }

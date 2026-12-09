@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createElement } from "react";
@@ -13,6 +13,7 @@ import {
   listInWords,
   listTenantSlugs,
   loadTenantConfig,
+  renderConfigFile,
   slugify,
 } from "../lib/realtor.ts";
 import { renderRegistry } from "../build-tenant-registry.ts";
@@ -85,6 +86,20 @@ describe("pnpm new-realtor, non-interactive", () => {
     expect(home.intro).toContain('Quote "Q" Realty');
   });
 
+  it("flags a logo path that points at a missing file", async () => {
+    const { slug, dir, config } = await createRealtor(
+      { name: "Logo Test Realty", city: "Silverton" },
+      { tenantsDir },
+    );
+    const withLogo = { ...config, logo: { src: "assets/logo.png", alt: "Logo Test Realty" } };
+    await writeFile(path.join(dir, "config.ts"), await renderConfigFile(withLogo));
+    const missing = await checkRealtor(slug, { tenantsDir, env: {} });
+    expect(missing.errors.join()).toMatch(/assets\/logo\.png isn't in tenants\/logo-test-realty/);
+
+    await writeFile(path.join(dir, "assets/logo.png"), "png");
+    expect((await checkRealtor(slug, { tenantsDir, env: {} })).errors).toEqual([]);
+  });
+
   it("rejects a bad map center", async () => {
     await expect(
       createRealtor({ name: "Nowhere", center: [Number.NaN, 1] }, { tenantsDir }),
@@ -112,9 +127,26 @@ describe("helpers", () => {
     expect(listInWords(["A", "B", "C"])).toBe("A, B and C");
   });
 
-  it("renderRegistry imports each tenant's config and seed", () => {
-    const out = renderRegistry(["a", "b"]);
+  it("renderRegistry imports each tenant's config, seed and logos", () => {
+    const out = renderRegistry([
+      { slug: "a" },
+      {
+        slug: "b",
+        logo: {
+          src: "assets/logo.png",
+          onDark: "assets/logo-white.png",
+          lockup: "assets/full.png",
+        },
+      },
+    ]);
     expect(out).toContain('import config1 from "../../../../tenants/b/config.ts";');
-    expect(out).toContain('{ slug: "b", config: config1, home: home1, team: team1 },');
+    expect(out).toContain('import logo1 from "../../../../tenants/b/assets/logo.png";');
+    expect(out).toContain('import logoOnDark1 from "../../../../tenants/b/assets/logo-white.png";');
+    expect(out).not.toContain("logo0");
+    expect(out).toContain('{ slug: "a", config: config0, home: home0, team: team0, images: {} },');
+    expect(out).toContain('import logoLockup1 from "../../../../tenants/b/assets/full.png";');
+    expect(out).toContain(
+      "images: { logo: logo1, logoOnDark: logoOnDark1, logoLockup: logoLockup1 } },",
+    );
   });
 });
